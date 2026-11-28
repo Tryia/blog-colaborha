@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Dados brutos da extração de design (7 MB, não usados pelo blog)
+design-system/styles.computed.json

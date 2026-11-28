@@ -1,0 +1,28 @@
+{
+  "url": "https://colaborha.com.br/",
+  "hostname": "colaborha.com.br",
+  "pathname": "/",
+  "viewport": {
+    "width": 1534,
+    "height": 903,
+    "dpr": 1
+  },
+  "document": {
+    "width": 1519,
+    "height": 9153
+  },
+  "counts": {
+    "elements": 1054,
+    "styleGroups": 691,
+    "references": 11
+  },
+  "truncated": false,
+  "files": {
+    "page.html": "DOM renderizado, elementos anotados com data-dm-id, <script> removidos",
+    "styles.raw.css": "CSS legível concatenado (inline + same-origin)",
+    "styles.computed.json": "grupos de estilo resolvidos (não-default), deduplicados, por data-dm-id",
+    "layout.json": "bounding box por data-dm-id (coordenadas do documento)",
+    "references.json": "URLs externas para buscar: CSS de CDN, imagens, fontes"
+  },
+  "capturedAt": "2026-11-28T11:14:25.361Z"
+}

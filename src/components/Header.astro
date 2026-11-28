@@ -1,0 +1,66 @@
+---
+import { COMPANY_URL, DIAGNOSTICO_URL } from '../consts';
+const path = Astro.url.pathname;
+const links = [
+  { href: '/', label: 'Início', active: path === '/' },
+  { href: '/blog/', label: 'Artigos', active: path.startsWith('/blog') },
+  { href: COMPANY_URL, label: 'Conheça a ColaboRHa', active: false, external: true },
+];
+---
+<a href="#conteudo" class="sr-only skip">Pular para o conteúdo</a>
+<header class="site-header" data-site-header>
+  <div class="container inner">
+    <a href="/" class="brand" aria-label="Blog ColaboRHa, página inicial">
+      <img src="/logo-colaborha.webp" alt="ColaboRHa" width="268" height="64" loading="eager" />
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-label">Blog</span>
+    </a>
+    <nav aria-label="Principal">
+      {links.map((l) => (
+        <a href={l.href} class:list={['nav-link', { active: l.active, 'hide-sm': l.external }]} aria-current={l.active ? 'page' : undefined} rel={l.external ? 'noopener' : undefined}>{l.label}</a>
+      ))}
+    </nav>
+    <a href={DIAGNOSTICO_URL} class="btn btn-primary btn-sm" rel="noopener">
+      <span class="hide-sm">Diagnóstico gratuito</span><span class="show-sm">Diagnóstico</span>
+    </a>
+  </div>
+</header>
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const onScroll = () => header?.toggleAttribute('data-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>
+<style>
+  .skip:focus { position: fixed; top: 12px; left: 12px; z-index: 60; width: auto; height: auto; clip: auto; margin: 0; padding: 12px 16px; background: var(--navy); color: var(--white); border-radius: var(--radius-control); }
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 300ms;
+  }
+  .site-header[data-scrolled] { border-bottom-color: var(--navy-line); }
+  .inner { display: flex; align-items: center; gap: 1.5rem; height: 4rem; }
+  .brand { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; flex-shrink: 0; }
+  .brand img { height: 2rem; width: auto; }
+  .brand-sep { width: 1px; height: 1.25rem; background: var(--navy-line); }
+  .brand-label { font-size: 0.9375rem; font-weight: 500; color: var(--navy-soft); }
+  nav { display: flex; gap: 0.25rem; margin-left: auto; }
+  .nav-link {
+    font-size: 0.875rem; padding: 0.5rem 0.75rem; border-radius: var(--radius-control);
+    color: var(--navy-soft); text-decoration: none; white-space: nowrap;
+    transition: background-color var(--fast), color var(--fast);
+  }
+  .nav-link:hover { background: var(--surface); color: var(--navy); }
+  .nav-link.active { color: var(--navy); }
+  .show-sm { display: none; }
+  @media (max-width: 640px) {
+    .inner { gap: 0.5rem; }
+    .brand img { height: 1.625rem; }
+    .brand-sep, .brand-label { display: none; }
+    .nav-link { padding: 0.5rem; }
+    .hide-sm { display: none; }
+    .show-sm { display: inline; }
+  }
+</style>

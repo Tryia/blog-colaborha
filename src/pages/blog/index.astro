@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { CATEGORIES, slugify } from '../../consts';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+<BaseLayout title="Artigos" description="Todos os artigos do Blog ColaboRHa sobre benefícios, saúde, legislação, gestão de RH e custos.">
+  <section class="container head">
+    <span class="eyebrow">Artigos</span>
+    <h1 class="text-headline-lg">Tudo sobre benefícios corporativos. <span class="soft">Filtre pelo assunto que importa agora.</span></h1>
+    <div class="filters" role="group" aria-label="Filtrar por categoria">
+      <button type="button" data-filter="todas" aria-pressed="true">Todas</button>
+      {CATEGORIES.map((c) => <button type="button" data-filter={slugify(c)} aria-pressed="false">{c}</button>)}
+    </div>
+  </section>
+  <section class="container">
+    <div class="grid" id="posts">{posts.map((post) => <PostCard post={post} />)}</div>
+    <p id="empty" class="empty muted" hidden>Ainda não há artigos nesta categoria. Em breve!</p>
+  </section>
+</BaseLayout>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('#posts [data-category]');
+  const empty = document.getElementById('empty')!;
+
+  function apply(filter: string) {
+    let visible = 0;
+    cards.forEach((c) => {
+      const show = filter === 'todas' || c.dataset.category === filter;
+      c.hidden = !show;
+      if (show) visible++;
+    });
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+    empty.hidden = visible > 0;
+  }
+
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.filter!;
+      apply(f);
+      const url = new URL(location.href);
+      if (f === 'todas') url.searchParams.delete('categoria');
+      else url.searchParams.set('categoria', f);
+      history.replaceState(null, '', url);
+    })
+  );
+
+  const initial = new URLSearchParams(location.search).get('categoria');
+  if (initial) apply(initial);
+</script>
+<style>
+  .head { padding-top: clamp(3rem, 6vw, 5rem); padding-bottom: 2.5rem; }
+  .head h1 { margin-top: 1rem; max-width: 52rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+  .filters button {
+    font: inherit; font-size: 0.875rem; padding: 0.5rem 1rem; cursor: pointer;
+    border-radius: 9999px; border: 1px solid var(--navy-line); background: var(--white); color: var(--navy-soft);
+    transition: background-color var(--fast), color var(--fast), border-color var(--fast);
+  }
+  .filters button:hover { background: var(--surface); color: var(--navy); }
+  .filters button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--white); }
+  .empty { padding: 3rem 0; text-align: center; }
+</style>

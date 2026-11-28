@@ -1,0 +1,131 @@
+---
+// Barra de compartilhamento dos artigos (mesmo padrão do blog-proxcel).
+// LinkedIn, WhatsApp, Facebook e X são links comuns e funcionam sem JavaScript.
+// O Instagram não aceita link de compartilhamento na web: no celular, o botão abre o menu de
+// compartilhar do sistema (Stories e Direct); no computador, copia o link para colar no Instagram.
+interface Props {
+  url: string;
+  title: string;
+  label?: string;
+  class?: string;
+}
+
+const { url, title, label = 'Compartilhar', class: className = '' } = Astro.props;
+const u = encodeURIComponent(url);
+const t = encodeURIComponent(title);
+
+const links = [
+  { name: 'LinkedIn', icon: 'linkedin', href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
+  { name: 'WhatsApp', icon: 'whatsapp', href: `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}` },
+  { name: 'Facebook', icon: 'facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
+  { name: 'X', icon: 'x', href: `https://x.com/intent/post?text=${t}&url=${u}` },
+] as const;
+---
+<div class:list={['share', className]} role="group" aria-label="Compartilhar este artigo" data-share-url={url} data-share-title={title}>
+  <p class="share-label" aria-hidden="true">{label}</p>
+  <ul>
+    {links.map((l) => (
+      <li>
+        <a href={l.href} target="_blank" rel="noopener" class="share-btn" aria-label={`Compartilhar no ${l.name} (abre em nova aba)`} title={`Compartilhar no ${l.name}`}>
+          {l.icon === 'linkedin' && (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
+          )}
+          {l.icon === 'whatsapp' && (
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></svg>
+          )}
+          {l.icon === 'facebook' && (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
+          )}
+          {l.icon === 'x' && (
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" /></svg>
+          )}
+        </a>
+      </li>
+    ))}
+    <li hidden data-share-js>
+      <button type="button" data-share="instagram" class="share-btn" aria-label="Compartilhar no Instagram" title="Compartilhar no Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><path d="M17.5 6.5h.01" /></svg>
+      </button>
+    </li>
+    <li hidden data-share-js>
+      <button type="button" data-share="copy" class="share-btn" aria-label="Copiar link do artigo" title="Copiar link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg>
+      </button>
+    </li>
+  </ul>
+  <p class="share-status" role="status" aria-live="polite"></p>
+</div>
+
+<script>
+  const timers = new WeakMap<Element, number>();
+
+  async function copy(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // Navegador antigo ou sem permissão: cópia pelo caminho clássico.
+      const input = document.createElement('textarea');
+      input.value = text;
+      input.setAttribute('readonly', '');
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.append(input);
+      input.select();
+      document.execCommand('copy');
+      input.remove();
+    }
+  }
+
+  function announce(bar: Element, message: string) {
+    const status = bar.querySelector('.share-status');
+    if (!status) return;
+    status.textContent = message;
+    clearTimeout(timers.get(bar));
+    timers.set(bar, window.setTimeout(() => (status.textContent = ''), 3000));
+  }
+
+  // Instagram e Copiar dependem de JavaScript: só aparecem quando ele roda.
+  document.querySelectorAll('[data-share-js]').forEach((item) => item.removeAttribute('hidden'));
+
+  document.addEventListener('click', async (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('[data-share]');
+    const bar = button?.closest<HTMLElement>('.share');
+    if (!button || !bar) return;
+    const url = bar.dataset.shareUrl ?? location.href;
+    const title = bar.dataset.shareTitle ?? document.title;
+
+    if (button.dataset.share === 'instagram') {
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+        try {
+          await navigator.share({ title, url });
+          return;
+        } catch (error) {
+          if ((error as DOMException).name === 'AbortError') return;
+        }
+      }
+      await copy(url);
+      announce(bar, 'Link copiado. É só colar no Instagram.');
+      return;
+    }
+
+    await copy(url);
+    announce(bar, 'Link copiado.');
+  });
+</script>
+
+<style>
+  .share { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1rem; row-gap: 0.5rem; }
+  .share-label { margin: 0; font-size: 0.875rem; font-weight: 500; color: var(--navy-soft); }
+  ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .share-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 2.75rem; height: 2.75rem; padding: 0;
+    border-radius: 9999px; border: 1px solid var(--navy-line);
+    background: var(--white); color: var(--navy); cursor: pointer;
+    transition: background-color var(--fast) var(--ease-out), border-color var(--fast) var(--ease-out), color var(--fast) var(--ease-out);
+  }
+  .share-btn:hover { background: var(--navy); border-color: var(--navy); color: var(--white); }
+  .share-btn svg { width: 18px; height: 18px; }
+  .share-status { margin: 0; font-size: 0.875rem; color: var(--navy-soft); min-height: 1.25rem; }
+  @media print { .share { display: none; } }
+</style>

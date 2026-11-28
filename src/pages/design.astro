@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const colors = [
+  { name: 'Navy', token: '--navy', hex: '#17304f', use: 'Marca, texto, títulos, superfícies escuras', dark: true },
+  { name: 'Navy deep', token: '--navy-deep', hex: '#11243b', use: 'Hover de superfícies escuras', dark: true },
+  { name: 'Navy soft', token: '--navy-soft', hex: 'navy 70%', use: 'Texto de apoio', dark: true },
+  { name: 'Lime', token: '--lime', hex: '#8acb1a', use: 'Ação principal (CTA), destaques' },
+  { name: 'Lime dark', token: '--lime-dark', hex: '#75ac16', use: 'Hover do CTA' },
+  { name: 'Surface', token: '--surface', hex: '#f1f5f9', use: 'Fundo de cards e blocos' },
+  { name: 'Line', token: '--navy-line', hex: 'navy 10%', use: 'Bordas e divisores' },
+  { name: 'White', token: '--white', hex: '#ffffff', use: 'Fundo da página' },
+];
+
+const type = [
+  { cls: 'text-hero', label: 'Hero · 44→60px / 400' },
+  { cls: 'text-headline-lg', label: 'Headline LG · 36→48px / 400' },
+  { cls: 'text-headline-md', label: 'Headline MD · 32→40px / 400' },
+  { cls: 'text-headline-sm', label: 'Headline SM · 24→28px / 400' },
+];
+---
+<BaseLayout title="Design system" description="Design system do Blog ColaboRHa: cores, tipografia, botões e cards." noindex>
+  <section class="container head">
+    <span class="eyebrow">Design system</span>
+    <h1 class="text-headline-lg">ColaboRHa. <span class="soft">A referência visual do blog.</span></h1>
+    <p class="lead muted">Extraído de colaborha.com.br. Fonte única de verdade: <code>design-system/DESIGN.md</code>. Toda página e todo artigo novo devem seguir estas regras.</p>
+  </section>
+
+  <section class="container block">
+    <h2 class="text-headline-sm">Cores</h2>
+    <div class="swatches">
+      {colors.map((c) => (
+        <div class="swatch">
+          <div class="chip" style={`background: var(${c.token});`} class:list={{ bordered: !c.dark }}></div>
+          <strong>{c.name}</strong>
+          <code class="caption">{c.token} · {c.hex}</code>
+          <span class="caption muted">{c.use}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container block">
+    <h2 class="text-headline-sm">Tipografia · Instrument Sans</h2>
+    <div class="type">
+      {type.map((t) => (
+        <div class="type-row">
+          <span class="caption muted">{t.label}</span>
+          <p class={t.cls}>Gestão de benefícios. <span class="soft">Sem planilhas infinitas.</span></p>
+        </div>
+      ))}
+      <div class="type-row">
+        <span class="caption muted">Body LG · 18px / 400</span>
+        <p class="body-lg">Terceirize a operação de saúde, odonto, PAT, VT e seguros: um especialista dedicado cuida de tudo, todo mês.</p>
+      </div>
+      <div class="type-row">
+        <span class="caption muted">Eyebrow · 11px / 500 / uppercase</span>
+        <span class="eyebrow">Para o seu RH</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="container block">
+    <h2 class="text-headline-sm">Botões e chips</h2>
+    <div class="row">
+      <a href="#" class="btn btn-primary">Solicitar diagnóstico gratuito</a>
+      <a href="#" class="btn btn-dark">Botão escuro</a>
+      <a href="#" class="btn btn-ghost">Botão contorno</a>
+      <a href="#" class="btn btn-primary btn-sm">Pequeno</a>
+    </div>
+    <div class="row">
+      <span class="tag">Benefícios</span>
+      <span class="tag">Saúde e Bem-estar</span>
+      <span class="tag">Legislação e Compliance</span>
+    </div>
+  </section>
+
+  <section class="container block">
+    <h2 class="text-headline-sm">Cards</h2>
+    <div class="cards">
+      <div class="c c-surface"><span class="eyebrow">Card claro</span><p class="text-headline-sm">Fundo surface, raio 12px.</p></div>
+      <div class="c c-white"><span class="eyebrow">Card com borda</span><p class="text-headline-sm">Branco com borda navy 10%.</p></div>
+      <div class="c c-dark"><span class="eyebrow">Card escuro</span><p class="text-headline-sm">Navy com texto branco.</p></div>
+    </div>
+  </section>
+
+  <section class="container block">
+    <h2 class="text-headline-sm">Texto de artigo</h2>
+    <div class="prose sample">
+      <p>Parágrafo de artigo em 18px com <strong>destaque em medium</strong> e um <a href="#">link sublinhado em lime</a>.</p>
+      <h2>Subtítulo de seção</h2>
+      <ul><li>Item de lista com marcador lime</li><li>Outro item</li></ul>
+      <blockquote><p>Citação ou observação importante em bloco surface.</p></blockquote>
+    </div>
+  </section>
+
+  <section class="container block">
+    <h2 class="text-headline-sm">Regras</h2>
+    <ul class="rules">
+      <li>✅ Lime só na ação mais importante da tela. Texto sobre lime é sempre navy.</li>
+      <li>✅ Títulos grandes em peso 400; a segunda frase em 60% de opacidade.</li>
+      <li>✅ Bordas finas (navy 10%) em vez de sombras. Muito espaço em branco.</li>
+      <li>❌ Nada de negrito pesado em títulos, preto puro ou cinza neutro.</li>
+    </ul>
+  </section>
+</BaseLayout>
+<style>
+  .head { padding-top: clamp(3rem, 6vw, 5rem); }
+  .head h1 { margin-top: 1rem; }
+  .lead { margin: 1.25rem 0 0; max-width: 44rem; font-size: var(--text-body-lg); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85em; }
+  .block { padding-top: 4rem; }
+  .block > h2 { padding-bottom: 1.25rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--navy-line); }
+  .swatches { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+  .swatch { display: flex; flex-direction: column; gap: 0.25rem; }
+  .swatch strong { font-weight: 500; margin-top: 0.5rem; }
+  .chip { height: 88px; border-radius: var(--radius-card); }
+  .chip.bordered { border: 1px solid var(--navy-line); }
+  .type { display: grid; gap: 2rem; }
+  .type-row { display: grid; gap: 0.5rem; }
+  .type-row p { margin: 0; }
+  .body-lg { font-size: var(--text-body-lg); line-height: 1.65; max-width: 44rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+  .row + .row { margin-top: 1.25rem; }
+  .cards { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+  .c { border-radius: var(--radius-card); padding: 2rem; display: grid; gap: 0.75rem; }
+  .c p { margin: 0; }
+  .c-surface { background: var(--surface); }
+  .c-white { background: var(--white); border: 1px solid var(--navy-line); }
+  .c-dark { background: var(--navy); color: var(--white); }
+  .c-dark .eyebrow { color: rgba(255, 255, 255, 0.7); }
+  .sample { margin-inline: 0; }
+  .rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; font-size: var(--text-body-lg); }
+</style>

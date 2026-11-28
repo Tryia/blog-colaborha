@@ -1,0 +1,113 @@
+---
+import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import PostCard from '../../components/PostCard.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import { SITE_TITLE, slugify } from '../../consts';
+import { getPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, all: posts } }));
+}
+
+const { post, all } = Astro.props;
+const { Content } = await render(post);
+const { title, description, pubDate, updatedDate, category, author, cover, coverAlt, coverCredit, sourceName, sourceUrl, draft } = post.data;
+const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
+const shareImage = await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+
+const words = post.body?.split(/\s+/).length ?? 0;
+const minutes = Math.max(1, Math.round(words / 200));
+
+const related = all
+  .filter((p) => p.id !== post.id)
+  .sort((a, b) => Number(b.data.category === category) - Number(a.data.category === category) || b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
+  author: { '@type': 'Organization', name: author },
+  publisher: { '@type': 'Organization', name: 'ColaboRHa', logo: { '@type': 'ImageObject', url: new URL('/logo-colaborha.webp', Astro.site).href } },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+  image: new URL(shareImage.src, Astro.site).href,
+  isPartOf: { '@type': 'Blog', name: SITE_TITLE },
+};
+---
+<BaseLayout title={title} description={description} image={shareImage.src} type="article">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <article>
+    <header class="container head">
+      <nav class="crumbs caption" aria-label="Você está em">
+        <a href="/blog/">Artigos</a><span aria-hidden="true">/</span><a href={`/blog/?categoria=${slugify(category)}`}>{category}</a>
+      </nav>
+      {draft && <p class="draft-note caption">Rascunho: visível só no localhost. Para publicar, mude <code>draft: true</code> para <code>draft: false</code>.</p>}
+      <h1 class="text-headline-lg">{title}</h1>
+      <p class="lead muted">{description}</p>
+      <p class="meta caption muted">
+        <span>{author}</span><span aria-hidden="true">·</span>
+        <FormattedDate date={pubDate} />
+        {updatedDate && <><span aria-hidden="true">·</span><span>atualizado em <FormattedDate date={updatedDate} /></span></>}
+        <span aria-hidden="true">·</span><span>{minutes} min de leitura</span>
+      </p>
+      <ShareButtons url={shareUrl} title={title} class="share-top" />
+    </header>
+
+    <figure class="container cover-fig">
+      <Image class="cover" src={cover} alt={coverAlt} widths={[640, 960, 1440]} sizes="(min-width: 1200px) 1152px, 100vw" loading="eager" fetchpriority="high" />
+      <figcaption class="caption muted">
+        Foto: <a href={coverCredit.url} rel="noopener">{coverCredit.name}</a> ({coverCredit.license})
+      </figcaption>
+    </figure>
+
+    <div class="container">
+      <div class="prose body">
+        {sourceUrl && <p class="source caption">Baseado em <a href={sourceUrl} rel="noopener">{sourceName ?? sourceUrl}</a></p>}
+        <Content />
+        {sourceUrl && (
+          <p class="source-end caption muted">
+            Fonte original: <a href={sourceUrl} rel="noopener">{sourceName ?? sourceUrl}</a>
+          </p>
+        )}
+        <ShareButtons url={shareUrl} title={title} label="Achou útil? Compartilhe" class="share-end" />
+      </div>
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="container related">
+      <h2 class="text-headline-sm">Continue lendo</h2>
+      <div class="grid">{related.map((p) => <PostCard post={p} />)}</div>
+    </section>
+  )}
+</BaseLayout>
+<style>
+  .head { padding-top: clamp(2.5rem, 5vw, 4.5rem); max-width: calc(52rem + 3rem); }
+  .crumbs { display: flex; gap: 0.5rem; color: var(--navy-soft); }
+  .crumbs a { text-decoration: none; color: var(--navy-soft); }
+  .crumbs a:hover { color: var(--navy); }
+  .head h1 { margin-top: 1.25rem; }
+  .head :global(.share-top) { margin-top: 1.5rem; }
+  .body :global(.share-end) { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--navy-line); }
+  .draft-note { margin: 1.25rem 0 0; padding: 0.5rem 0.875rem; border-radius: var(--radius-control); background: #fef3c7; color: #78350f; display: inline-block; }
+  .lead { margin: 1.25rem 0 0; font-size: var(--text-body-lg); line-height: 1.6; max-width: 44rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0; }
+  .cover-fig { margin-top: 2.5rem; margin-bottom: 0; }
+  .cover { width: 100%; max-width: 72rem; margin: 0 auto; border-radius: var(--radius-card); aspect-ratio: 1200 / 630; object-fit: cover; background: var(--surface); }
+  .cover-fig figcaption { max-width: 72rem; margin: 0.625rem auto 0; }
+  .cover-fig figcaption a { color: var(--navy-soft); }
+  .body { margin-top: 3rem; }
+  .source { display: inline-flex; gap: 0.25rem; padding: 0.375rem 0.75rem; border-radius: var(--radius-control); background: var(--surface); }
+  .source a { color: var(--navy); }
+  .source-end { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--navy-line); }
+  .source-end a { color: var(--navy); }
+  .related { margin-top: var(--section-y); }
+  .related h2 { margin-bottom: 2rem; }
+</style>

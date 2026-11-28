@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { CATEGORIES, slugify } from '../consts';
+import { getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+const [featured, ...rest] = posts;
+const recent = rest.slice(0, 6);
+---
+<BaseLayout>
+  <section class="container hero">
+    <span class="eyebrow">Blog ColaboRHa</span>
+    <h1 class="text-hero">Benefícios corporativos, sem complicação. <span class="soft">Para quem cuida do RH e para quem usa no dia a dia.</span></h1>
+    <p class="lead muted">Saúde, odonto, PAT, VT, seguros, legislação e custos, explicados por quem faz a gestão de benefícios há mais de 20 anos.</p>
+    <nav class="chips" aria-label="Categorias">
+      {CATEGORIES.map((c) => <a class="tag" href={`/blog/?categoria=${slugify(c)}`}>{c}</a>)}
+    </nav>
+  </section>
+
+  {featured && (
+    <section class="container">
+      <PostCard post={featured} featured />
+    </section>
+  )}
+
+  {recent.length > 0 && (
+    <section class="container section-y">
+      <div class="section-head">
+        <h2 class="text-headline-sm">Artigos recentes</h2>
+        <a href="/blog/" class="btn btn-ghost btn-sm">Ver todos</a>
+      </div>
+      <div class="grid">{recent.map((post) => <PostCard post={post} />)}</div>
+    </section>
+  )}
+
+  {recent.length === 0 && (
+    <section class="container more-wrap">
+      <a href="/blog/" class="btn btn-ghost">Ver todos os artigos</a>
+    </section>
+  )}
+</BaseLayout>
+<style>
+  .hero { padding-top: clamp(3rem, 6vw, 5.5rem); padding-bottom: clamp(2.5rem, 4vw, 3.5rem); }
+  .hero h1 { margin-top: 1rem; max-width: 56rem; }
+  .lead { margin: 1.5rem 0 0; max-width: 40rem; font-size: var(--text-body-lg); line-height: 1.6; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+  .chips .tag { font-size: 0.8125rem; padding: 6px 14px; }
+  .section-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+  .more-wrap { margin-top: 2.5rem; }
+</style>
