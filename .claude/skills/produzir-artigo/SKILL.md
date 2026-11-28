@@ -3,7 +3,7 @@ name: produzir-artigo
 description: Escreve e prepara artigos para o Blog ColaboRHa (benefícios corporativos, RH, saúde, PAT, VT, seguros, legislação e custos), a partir de uma URL de fonte ou de um tema, no padrão de estrutura, tom, fontes e imagens do blog, incluindo a busca de capa com licença livre (Unsplash, Pexels, Wikimedia Commons). Use sempre que pedirem um artigo, post ou conteúdo novo para este blog, inclusive quando a pessoa colar só uma URL ou citar só um tema.
 ---
 
-# Produzir artigo — Blog ColaboRHa
+# Produzir artigo: Blog ColaboRHa
 
 Cada arquivo Markdown em `src/content/blog/` é um artigo. Modelos aprovados de estrutura, tom e formato:
 
