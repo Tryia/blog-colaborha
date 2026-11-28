@@ -88,7 +88,8 @@ html { accent-color: var(--navy); caret-color: var(--navy); }
 @media (min-width: 640px) { .container { padding-inline: 1.5rem; } }
 .section-y { padding-block: var(--section-y); }
 .muted { color: var(--navy-soft); }
-.soft { opacity: 0.6; }
+/* Complemento do título em dois tons: 60% da cor atual (tinta no claro, branco no escuro), sem afetar links ou seleção. */
+.soft { color: color-mix(in srgb, currentColor 60%, transparent); }
 .caption { font-size: var(--text-caption); line-height: 1.38; }
 /* Rótulo de grupo (ex.: colunas do rodapé). Nunca acima de um título. */
 .eyebrow {

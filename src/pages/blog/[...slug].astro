@@ -76,8 +76,9 @@ const jsonLd = {
             Fonte original: <a href={sourceUrl} rel="noopener">{sourceName ?? sourceUrl}</a>
           </p>
         )}
-        <ShareButtons url={shareUrl} title={title} label="Achou útil? Compartilhe" class="share-end" />
       </div>
+      <!-- Fora de .prose: as regras de lista do texto não podem alcançar a barra. -->
+      <ShareButtons url={shareUrl} title={title} label="Achou útil? Compartilhe" class="share-end" />
     </div>
   </article>
 
@@ -95,7 +96,7 @@ const jsonLd = {
   .crumbs a:hover { color: var(--navy); }
   .head h1 { margin-top: 1.25rem; }
   .head :global(.share-top) { margin-top: 1.5rem; }
-  .body :global(.share-end) { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--navy-line); }
+  .container > :global(.share-end) { max-width: 42rem; margin: 3rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--navy-line); }
   .draft-note { margin: 1.25rem 0 0; padding: 0.5rem 0.875rem; border-radius: var(--radius-control); background: var(--draft-bg); color: var(--draft-text); display: inline-block; }
   .lead { margin: 1.25rem 0 0; font-size: var(--text-body-lg); line-height: 1.6; max-width: 44rem; }
   .meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0; }
