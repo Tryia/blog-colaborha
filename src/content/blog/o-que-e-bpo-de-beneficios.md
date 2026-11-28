@@ -5,10 +5,10 @@ pubDate: 2026-11-28
 category: "Benefícios"
 audience: "Todos"
 cover: "../../assets/blog/o-que-e-bpo-de-beneficios.jpg"
-coverAlt: "Especialista de terno cinza confere um documento em uma prancheta, sentada à mesa com um cliente"
+coverAlt: "Pilhas altas de pastas e papéis com marcadores amarelos sobre uma mesa de escritório"
 coverCredit:
-  name: "Vitaly Gariev / Unsplash"
-  url: "https://unsplash.com/photos/woman-in-suit-reviews-document-with-man-nwmRGqPNu7M"
+  name: "Wesley Tingey / Unsplash"
+  url: "https://unsplash.com/photos/stacks-of-paper-documents-and-file-folders-snNHKZ-mGfE"
   license: "Unsplash License"
 summary:
   - "BPO de benefícios é terceirizar a operação mensal de saúde, odonto, VR, VA, VT e seguros. Os contratos com as operadoras continuam com a empresa."
