@@ -10,7 +10,7 @@
   --navy-line: rgba(23, 48, 79, 0.1);
   --navy-line-strong: rgba(23, 48, 79, 0.25); /* borda de card no hover */
   --on-dark-soft: rgba(255, 255, 255, 0.75);  /* texto de apoio sobre tinta */
-  --header-bg: rgba(255, 255, 255, 0.9);
+  --header-bg: rgba(255, 255, 255, 0.97);
   --draft-bg: #fef3c7;   /* só rascunho, visível no localhost */
   --draft-line: #fcd34d;
   --draft-text: #78350f;

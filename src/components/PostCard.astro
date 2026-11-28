@@ -7,14 +7,16 @@ interface Props { post: CollectionEntry<'blog'>; featured?: boolean; headingLeve
 // headingLevel 2 quando o card vem logo abaixo do H1 (ex.: destaque da home, lista de artigos), para manter a hierarquia de títulos.
 const { post, featured = false, headingLevel = 3 } = Astro.props;
 const Heading = headingLevel === 2 ? 'h2' : 'h3';
-const { title, description, pubDate, category, cover, coverAlt, coverFocus } = post.data;
+// O link do card é nomeado pelo título (leitor de tela não lê a foto, a data e a descrição como nome do link).
+const titleId = `t-${post.id}${featured ? '-destaque' : ''}`;
+const { title, description, pubDate, category, cover, coverFocus } = post.data;
 ---
 <article class:list={['card', { featured }]} data-category={slugify(category)}>
-  <a href={`/blog/${post.id}/`} class="link">
+  <a href={`/blog/${post.id}/`} class="link" aria-labelledby={titleId}>
     <div class="media">
       <Image
         src={cover}
-        alt={coverAlt}
+        alt=""
         widths={featured ? [480, 800, 1200] : [400, 640, 800]}
         sizes={featured ? '(min-width: 900px) 56vw, 100vw' : '(min-width: 1100px) 420px, (min-width: 700px) 50vw, 100vw'}
         loading={featured ? 'eager' : 'lazy'}
@@ -28,7 +30,7 @@ const { title, description, pubDate, category, cover, coverAlt, coverFocus } = p
         {post.data.draft && <span class="tag draft">Rascunho</span>}
         <span class="caption muted"><FormattedDate date={pubDate} /></span>
       </div>
-      <Heading class:list={[featured ? 'text-headline-md' : 'title']}>{title}</Heading>
+      <Heading id={titleId} class:list={[featured ? 'text-headline-md' : 'title']}>{title}</Heading>
       <p class="muted desc">{description}</p>
       <span class="more">Ler artigo <span aria-hidden="true">→</span></span>
     </div>

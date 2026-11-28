@@ -19,6 +19,7 @@ const categories = await getActiveCategories();
     )}
   </section>
   <section class="container">
+    <p id="filter-status" class="sr-only" role="status" aria-live="polite"></p>
     <div class="grid" id="posts">{posts.map((post) => <PostCard post={post} headingLevel={2} />)}</div>
     <div id="empty" class="empty" hidden>
       <p class="text-headline-sm">Ainda não há artigos neste assunto.</p>
@@ -45,6 +46,9 @@ const categories = await getActiveCategories();
     });
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
     empty.hidden = visible > 0;
+    const status = document.getElementById('filter-status');
+    const label = [...buttons].find((b) => b.dataset.filter === filter)?.firstChild?.textContent?.trim() ?? '';
+    if (status) status.textContent = `${visible} ${visible === 1 ? 'artigo' : 'artigos'}${filter === 'todas' ? '' : ` em ${label}`}.`;
   }
 
   buttons.forEach((b) =>
