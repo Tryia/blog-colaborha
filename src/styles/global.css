@@ -8,6 +8,12 @@
   --navy-deep: #11243b;
   --navy-soft: rgba(23, 48, 79, 0.7);
   --navy-line: rgba(23, 48, 79, 0.1);
+  --navy-line-strong: rgba(23, 48, 79, 0.25); /* borda de card no hover */
+  --on-dark-soft: rgba(255, 255, 255, 0.75);  /* texto de apoio sobre tinta */
+  --header-bg: rgba(255, 255, 255, 0.9);
+  --draft-bg: #fef3c7;   /* só rascunho, visível no localhost */
+  --draft-line: #fcd34d;
+  --draft-text: #78350f;
   --lime: #8acb1a;
   --lime-dark: #75ac16;
   --surface: #f1f5f9;
@@ -71,6 +77,10 @@ h1, h2, h3, h4 { font-weight: 400; margin: 0; text-wrap: balance; overflow-wrap:
 p { text-wrap: pretty; }
 /* Foco por teclado (igual ao colaborha.com.br): tinta sobre claro, acento sobre fundo escuro. */
 :focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+/* Superfícies do navegador no tom da marca. */
+::selection { background: rgba(138, 203, 26, 0.35); color: var(--navy); }
+.on-dark ::selection { background: var(--lime); color: var(--navy); }
+html { accent-color: var(--navy); caret-color: var(--navy); }
 .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--lime); }
 
 /* Utilitários */

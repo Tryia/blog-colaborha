@@ -10,7 +10,10 @@ colors:
   acento-hover: "#75ac16"
   superficie: "#f1f5f9"
   branco: "#ffffff"
+  linha-forte: "rgba(23, 48, 79, 0.25)"
+  sobre-escuro: "rgba(255, 255, 255, 0.75)"
   rascunho-fundo: "#fef3c7"
+  rascunho-linha: "#fcd34d"
   rascunho-texto: "#78350f"
 typography:
   display:
@@ -197,9 +200,13 @@ Paleta institucional da ColaboRHa, com um único acento e neutros derivados da t
 ### Neutral
 - **Tinta suave** (tinta a 70%): texto de apoio, datas, legendas, links de navegação, descrições de card.
 - **Linha** (tinta a 10%): bordas de card, chips, botões de contorno, divisores e borda do header ao rolar.
+- **Linha forte** (tinta a 25%): borda do card no hover.
+- **Sobre escuro** (branco a 75%): texto de apoio dentro de blocos em tinta.
 - **Superfície** (#f1f5f9): fundo de citações, selo de fonte, hover de botões e links, fundo de imagem enquanto carrega.
 - **Branco** (#ffffff): fundo da página e dos cards.
-- **Rascunho** (#fef3c7 com texto #78350f): só na etiqueta e no aviso de rascunho, visíveis apenas em `npm run dev`.
+- **Rascunho** (fundo #fef3c7, linha #fcd34d, texto #78350f): só na etiqueta e no aviso de rascunho, visíveis apenas em `npm run dev`.
+
+Seleção de texto em acento a 35% com texto tinta; `caret-color` e `accent-color` em tinta.
 
 ### Named Rules
 **The One Voice Rule.** O acento aparece em uma única ação por tela. Se dois botões verdes disputam a mesma dobra, um deles vira contorno.

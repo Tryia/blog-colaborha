@@ -2,14 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const colors = [
-  { name: 'Navy', token: '--navy', hex: '#17304f', use: 'Marca, texto, títulos, superfícies escuras', dark: true },
-  { name: 'Navy deep', token: '--navy-deep', hex: '#11243b', use: 'Hover de superfícies escuras', dark: true },
-  { name: 'Navy soft', token: '--navy-soft', hex: 'navy 70%', use: 'Texto de apoio', dark: true },
-  { name: 'Lime', token: '--lime', hex: '#8acb1a', use: 'Ação principal (CTA), destaques' },
-  { name: 'Lime dark', token: '--lime-dark', hex: '#75ac16', use: 'Hover do CTA' },
-  { name: 'Surface', token: '--surface', hex: '#f1f5f9', use: 'Fundo de cards e blocos' },
-  { name: 'Line', token: '--navy-line', hex: 'navy 10%', use: 'Bordas e divisores' },
-  { name: 'White', token: '--white', hex: '#ffffff', use: 'Fundo da página' },
+  { name: 'Tinta', token: '--navy', hex: '#17304f', use: 'Marca, texto, títulos, superfícies escuras', dark: true },
+  { name: 'Escuro', token: '--navy-deep', hex: '#11243b', use: 'Hover de superfícies escuras', dark: true },
+  { name: 'Tinta suave', token: '--navy-soft', hex: 'navy 70%', use: 'Texto de apoio', dark: true },
+  { name: 'Acento', token: '--lime', hex: '#8acb1a', use: 'Ação principal (CTA), foco sobre escuro, destaques' },
+  { name: 'Acento hover', token: '--lime-dark', hex: '#75ac16', use: 'Hover do CTA' },
+  { name: 'Superfície', token: '--surface', hex: '#f1f5f9', use: 'Fundo de cards e blocos' },
+  { name: 'Linha', token: '--navy-line', hex: 'navy 10%', use: 'Bordas e divisores' },
+  { name: 'Branco', token: '--white', hex: '#ffffff', use: 'Fundo da página' },
 ];
 
 const type = [
@@ -96,10 +96,10 @@ const type = [
   <section class="container block">
     <h2 class="text-headline-sm">Regras</h2>
     <ul class="rules">
-      <li>✅ Lime só na ação mais importante da tela. Texto sobre lime é sempre navy.</li>
-      <li>✅ Títulos grandes em peso 400; a segunda frase em 60% de opacidade.</li>
-      <li>✅ Bordas finas (navy 10%) em vez de sombras. Muito espaço em branco.</li>
-      <li>❌ Nada de negrito pesado em títulos, preto puro ou cinza neutro.</li>
+      <li><strong>Faça:</strong> acento só na ação mais importante da tela, sempre com texto tinta.</li>
+      <li><strong>Faça:</strong> títulos grandes em peso 400, com a segunda frase a 60%.</li>
+      <li><strong>Faça:</strong> bordas finas (tinta a 10%) em vez de sombras, com muito espaço em branco.</li>
+      <li><strong>Não faça:</strong> eyebrow acima de título, negrito pesado, preto puro ou cinza neutro.</li>
     </ul>
   </section>
 </BaseLayout>
@@ -126,7 +126,8 @@ const type = [
   .c-surface { background: var(--surface); }
   .c-white { background: var(--white); border: 1px solid var(--navy-line); }
   .c-dark { background: var(--navy); color: var(--white); }
-  .on-dark-soft { color: rgba(255, 255, 255, 0.75); }
+  .on-dark-soft { color: var(--on-dark-soft); }
   .sample { margin-inline: 0; }
+  .rules strong { font-weight: 500; }
   .rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; font-size: var(--text-body-lg); }
 </style>

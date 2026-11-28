@@ -93,6 +93,21 @@
         "role": "neutral",
         "displayName": "Rascunho (texto)",
         "canonical": "#78350f"
+      },
+      "linha-forte": {
+        "role": "neutral",
+        "displayName": "Linha forte",
+        "canonical": "rgba(23, 48, 79, 0.25)"
+      },
+      "sobre-escuro": {
+        "role": "neutral",
+        "displayName": "Sobre escuro",
+        "canonical": "rgba(255, 255, 255, 0.75)"
+      },
+      "rascunho-linha": {
+        "role": "neutral",
+        "displayName": "Rascunho (linha)",
+        "canonical": "#fcd34d"
       }
     },
     "typographyMeta": {
