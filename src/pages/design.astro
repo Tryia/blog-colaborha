@@ -21,7 +21,6 @@ const type = [
 ---
 <BaseLayout title="Design system" description="Design system do Blog ColaboRHa: cores, tipografia, botões e cards." noindex>
   <section class="container head">
-    <span class="eyebrow">Design system</span>
     <h1 class="text-headline-lg">ColaboRHa. <span class="soft">A referência visual do blog.</span></h1>
     <p class="lead muted">Extraído de colaborha.com.br. Fonte única de verdade: <code>DESIGN.md</code>. Toda página e todo artigo novo devem seguir estas regras.</p>
   </section>
@@ -54,8 +53,8 @@ const type = [
         <p class="body-lg">Terceirize a operação de saúde, odonto, PAT, VT e seguros: um especialista dedicado cuida de tudo, todo mês.</p>
       </div>
       <div class="type-row">
-        <span class="caption muted">Eyebrow · 11px / 500 / uppercase</span>
-        <span class="eyebrow">Para o seu RH</span>
+        <span class="caption muted">Label · 11px / 500 / maiúsculas · só como rótulo de grupo, nunca acima de título</span>
+        <span class="eyebrow">Categorias</span>
       </div>
     </div>
   </section>
@@ -78,9 +77,9 @@ const type = [
   <section class="container block">
     <h2 class="text-headline-sm">Cards</h2>
     <div class="cards">
-      <div class="c c-surface"><span class="eyebrow">Card claro</span><p class="text-headline-sm">Fundo surface, raio 12px.</p></div>
-      <div class="c c-white"><span class="eyebrow">Card com borda</span><p class="text-headline-sm">Branco com borda navy 10%.</p></div>
-      <div class="c c-dark"><span class="eyebrow">Card escuro</span><p class="text-headline-sm">Navy com texto branco.</p></div>
+      <div class="c c-surface"><p class="text-headline-sm">Card claro.</p><p class="muted">Fundo superfície, raio 12px.</p></div>
+      <div class="c c-white"><p class="text-headline-sm">Card com borda.</p><p class="muted">Branco com linha de 1px.</p></div>
+      <div class="c c-dark on-dark"><p class="text-headline-sm">Card escuro.</p><p class="on-dark-soft">Tinta com texto branco.</p></div>
     </div>
   </section>
 
@@ -106,7 +105,6 @@ const type = [
 </BaseLayout>
 <style>
   .head { padding-top: clamp(3rem, 6vw, 5rem); }
-  .head h1 { margin-top: 1rem; }
   .lead { margin: 1.25rem 0 0; max-width: 44rem; font-size: var(--text-body-lg); }
   code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85em; }
   .block { padding-top: 4rem; }
@@ -128,7 +126,7 @@ const type = [
   .c-surface { background: var(--surface); }
   .c-white { background: var(--white); border: 1px solid var(--navy-line); }
   .c-dark { background: var(--navy); color: var(--white); }
-  .c-dark .eyebrow { color: rgba(255, 255, 255, 0.7); }
+  .on-dark-soft { color: rgba(255, 255, 255, 0.75); }
   .sample { margin-inline: 0; }
   .rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; font-size: var(--text-body-lg); }
 </style>

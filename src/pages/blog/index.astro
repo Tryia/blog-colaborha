@@ -8,7 +8,6 @@ const posts = await getPosts();
 ---
 <BaseLayout title="Artigos" description="Todos os artigos do Blog ColaboRHa sobre benefícios, saúde, legislação, gestão de RH e custos.">
   <section class="container head">
-    <span class="eyebrow">Artigos</span>
     <h1 class="text-headline-lg">Tudo sobre benefícios corporativos. <span class="soft">Filtre pelo assunto que importa agora.</span></h1>
     <div class="filters" role="group" aria-label="Filtrar por categoria">
       <button type="button" data-filter="todas" aria-pressed="true">Todas</button>
@@ -52,7 +51,7 @@ const posts = await getPosts();
 </script>
 <style>
   .head { padding-top: clamp(3rem, 6vw, 5rem); padding-bottom: 2.5rem; }
-  .head h1 { margin-top: 1rem; max-width: 52rem; }
+  .head h1 { max-width: 52rem; }
   .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
   .filters button {
     font: inherit; font-size: 0.875rem; padding: 0.5rem 1rem; cursor: pointer;

@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "sfmono-regular",
+        "createdAt": "2026-11-28T12:45:39.509Z",
+        "reason": "Claude: fonte monoespaçada só nos nomes de tokens (<code>) da página interna /design, fora do índice; não é tipografia de interface"
+      }
+    ]
+  }
+}

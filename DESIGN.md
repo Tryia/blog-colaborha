@@ -171,7 +171,7 @@ Paleta institucional da ColaboRHa, com um único acento e neutros derivados da t
 - **Escuro** (#11243b): hover de superfícies em tinta.
 
 ### Secondary
-- **Acento** (#8acb1a): exclusivo da ação principal ("Diagnóstico gratuito", no header e no bloco do rodapé), do contorno de foco e de pequenos destaques de leitura (sublinhado de link e marcador de lista no artigo). Texto sobre acento é sempre tinta.
+- **Acento** (#8acb1a): exclusivo da ação principal ("Diagnóstico gratuito", no header e no bloco do rodapé), do contorno de foco sobre fundo escuro e de pequenos destaques de leitura (sublinhado de link e marcador de lista no artigo). Texto sobre acento é sempre tinta.
 - **Acento hover** (#75ac16): hover do botão de acento e marcador de lista.
 
 ### Neutral
@@ -202,10 +202,12 @@ Paleta institucional da ColaboRHa, com um único acento e neutros derivados da t
 - **Body LG** (400, 18px, 1.7): corpo do artigo e textos de abertura; coluna de no máximo ~42rem. No artigo, justificado com `hyphens: auto` (lang pt-BR).
 - **Body** (400, 16px, 1.5): interface geral.
 - **Caption** (400, 13px, 1.38): datas, crédito de foto, fonte, migalhas.
-- **Label** (500, 11px, 0.06em, maiúsculas): eyebrows e rótulos de grupo do rodapé.
+- **Label** (500, 11px, 0.06em, maiúsculas): só rótulo de grupo (colunas do rodapé). Nunca acima de um título.
 
 ### Named Rules
 **The Two-Tone Rule.** Títulos de abertura e de bloco se dividem em afirmação (tinta 100%) e complemento (tinta a 60%), como em "Nós assumimos o operacional. *Você assume a estratégia.*" O complemento a 60% só em texto grande.
+
+**The No Eyebrow Rule.** Nenhum rótulo em maiúsculas acima de um título, como no colaborha.com.br. O título carrega o próprio peso; se a informação importa, ela entra no título ou no texto de apoio.
 
 **The Regular Weight Rule.** Títulos sempre em 400. Peso 500 só em botões, rótulos, `strong` do artigo e cabeçalhos de tabela. Nunca 700/800.
 
@@ -234,7 +236,7 @@ Discretos até o momento da ação.
 - **Primary (acento):** fundo acento, texto tinta, peso 500, altura 52px e 24px de padding lateral (36px e 14px na versão pequena). Usado só para o diagnóstico.
 - **Dark:** fundo tinta, texto branco; hover escuro. Ação secundária forte (ex.: "Ver artigos" no 404).
 - **Ghost:** fundo branco com borda linha; hover superfície. "Ver todos", "Ir para o início".
-- **Hover / Focus:** troca de fundo em 150ms; foco por teclado com contorno 2px acento, offset 2px.
+- **Hover / Focus:** troca de fundo em 150ms. Foco por teclado global (não por componente): contorno 2px tinta, offset 3px; dentro de blocos escuros (`.on-dark`) o contorno vira acento.
 
 ### Chips
 - **Style:** pílula branca com borda linha, texto tinta 12–13px.
@@ -259,7 +261,7 @@ A coluna do artigo é o coração do blog. Corpo 18px com entrelinha 1.7, justif
 Rótulo em tinta suave + círculos de 44px com borda linha e ícone 18px (LinkedIn, WhatsApp, Facebook, X, Instagram, Copiar link). Hover inverte para tinta com ícone branco. Aparece abaixo dos metadados e no fim do artigo; mensagem de status ("Link copiado.") anunciada para leitores de tela.
 
 ### Footer CTA Block
-Bloco em tinta, raio 12px, padding fluido de 32 a 56px: label em branco a 70%, título headline-md em dois tons, texto de apoio em branco a 75% e o botão de acento alinhado à base à direita (quebra para baixo no celular).
+Bloco em tinta, raio 12px, padding fluido de 32 a 56px: título headline-md em dois tons (sem label acima), texto de apoio em branco a 75% e o botão de acento alinhado à base à direita (quebra para baixo no celular).
 
 ## Do's and Don'ts
 
@@ -276,3 +278,5 @@ Bloco em tinta, raio 12px, padding fluido de 32 a 56px: label em branco a 70%, t
 - **Don't** usar preto puro, cinzas neutros ou cores fora da paleta (The No Black Rule).
 - **Don't** colocar texto branco sobre acento nem texto pequeno em acento sobre branco.
 - **Don't** usar barra lateral grossa colorida em citações ou cards.
+- **Don't** colocar eyebrow (label em maiúsculas) acima de títulos (The No Eyebrow Rule).
+- **Don't** criar anéis de foco por componente; o foco é global (tinta, ou acento sobre escuro).

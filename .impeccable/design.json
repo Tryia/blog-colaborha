@@ -1,42 +1,173 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T12:50:00-03:00",
+  "generatedAt": "2026-11-28T13:05:00-03:00",
   "title": "Design System: Blog ColaboRHa",
   "extensions": {
     "colorMeta": {
-      "tinta": { "role": "primary", "displayName": "Tinta", "canonical": "#17304f", "tonalRamp": ["#0b1828", "#11243b", "#17304f", "#2c4a70", "#4d6a8e", "#7c93b0", "#b3c1d3", "#e3e9f1"] },
-      "escuro": { "role": "primary", "displayName": "Escuro", "canonical": "#11243b", "tonalRamp": ["#070f19", "#0c1a2b", "#11243b", "#223b5a", "#3f5876", "#6d829c", "#a6b4c6", "#dde4ec"] },
-      "acento": { "role": "secondary", "displayName": "Acento", "canonical": "#8acb1a", "tonalRamp": ["#2c430a", "#4a7110", "#75ac16", "#8acb1a", "#a6db4e", "#c1e783", "#dbf1b6", "#f1f9e3"] },
-      "acento-hover": { "role": "secondary", "displayName": "Acento hover", "canonical": "#75ac16" },
-      "tinta-suave": { "role": "neutral", "displayName": "Tinta suave", "canonical": "rgba(23, 48, 79, 0.7)" },
-      "linha": { "role": "neutral", "displayName": "Linha", "canonical": "rgba(23, 48, 79, 0.1)" },
-      "superficie": { "role": "neutral", "displayName": "Superfície", "canonical": "#f1f5f9", "tonalRamp": ["#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f1f5f9", "#f8fafc"] },
-      "branco": { "role": "neutral", "displayName": "Branco", "canonical": "#ffffff" },
-      "rascunho-fundo": { "role": "neutral", "displayName": "Rascunho (fundo)", "canonical": "#fef3c7" },
-      "rascunho-texto": { "role": "neutral", "displayName": "Rascunho (texto)", "canonical": "#78350f" }
+      "tinta": {
+        "role": "primary",
+        "displayName": "Tinta",
+        "canonical": "#17304f",
+        "tonalRamp": [
+          "#0b1828",
+          "#11243b",
+          "#17304f",
+          "#2c4a70",
+          "#4d6a8e",
+          "#7c93b0",
+          "#b3c1d3",
+          "#e3e9f1"
+        ]
+      },
+      "escuro": {
+        "role": "primary",
+        "displayName": "Escuro",
+        "canonical": "#11243b",
+        "tonalRamp": [
+          "#070f19",
+          "#0c1a2b",
+          "#11243b",
+          "#223b5a",
+          "#3f5876",
+          "#6d829c",
+          "#a6b4c6",
+          "#dde4ec"
+        ]
+      },
+      "acento": {
+        "role": "secondary",
+        "displayName": "Acento",
+        "canonical": "#8acb1a",
+        "tonalRamp": [
+          "#2c430a",
+          "#4a7110",
+          "#75ac16",
+          "#8acb1a",
+          "#a6db4e",
+          "#c1e783",
+          "#dbf1b6",
+          "#f1f9e3"
+        ]
+      },
+      "acento-hover": {
+        "role": "secondary",
+        "displayName": "Acento hover",
+        "canonical": "#75ac16"
+      },
+      "tinta-suave": {
+        "role": "neutral",
+        "displayName": "Tinta suave",
+        "canonical": "rgba(23, 48, 79, 0.7)"
+      },
+      "linha": {
+        "role": "neutral",
+        "displayName": "Linha",
+        "canonical": "rgba(23, 48, 79, 0.1)"
+      },
+      "superficie": {
+        "role": "neutral",
+        "displayName": "Superfície",
+        "canonical": "#f1f5f9",
+        "tonalRamp": [
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#e2e8f0",
+          "#f1f5f9",
+          "#f8fafc"
+        ]
+      },
+      "branco": {
+        "role": "neutral",
+        "displayName": "Branco",
+        "canonical": "#ffffff"
+      },
+      "rascunho-fundo": {
+        "role": "neutral",
+        "displayName": "Rascunho (fundo)",
+        "canonical": "#fef3c7"
+      },
+      "rascunho-texto": {
+        "role": "neutral",
+        "displayName": "Rascunho (texto)",
+        "canonical": "#78350f"
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "H1 da home." },
-      "headline-lg": { "displayName": "Headline LG", "purpose": "H1 de artigo, lista e 404." },
-      "headline-md": { "displayName": "Headline MD", "purpose": "Card em destaque e bloco de CTA do rodapé." },
-      "headline-sm": { "displayName": "Headline SM", "purpose": "H2 de seção e H2 no artigo." },
-      "title": { "displayName": "Title", "purpose": "Título dos cards de artigo." },
-      "body-lg": { "displayName": "Body LG", "purpose": "Corpo do artigo (justificado, hifenizado) e textos de abertura." },
-      "body": { "displayName": "Body", "purpose": "Interface geral." },
-      "caption": { "displayName": "Caption", "purpose": "Datas, crédito de foto, fonte, migalhas." },
-      "label": { "displayName": "Label", "purpose": "Eyebrows e rótulos de grupo, em maiúsculas." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "H1 da home."
+      },
+      "headline-lg": {
+        "displayName": "Headline LG",
+        "purpose": "H1 de artigo, lista e 404."
+      },
+      "headline-md": {
+        "displayName": "Headline MD",
+        "purpose": "Card em destaque e bloco de CTA do rodapé."
+      },
+      "headline-sm": {
+        "displayName": "Headline SM",
+        "purpose": "H2 de seção e H2 no artigo."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Título dos cards de artigo."
+      },
+      "body-lg": {
+        "displayName": "Body LG",
+        "purpose": "Corpo do artigo (justificado, hifenizado) e textos de abertura."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Interface geral."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Datas, crédito de foto, fonte, migalhas."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Só rótulo de grupo (colunas do rodapé). Nunca acima de um título."
+      }
     },
     "shadows": [],
     "motion": [
-      { "name": "fast", "value": "150ms", "purpose": "Hover de botões, links, chips e seta do card." },
-      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Zoom de 3% da imagem do card (600ms) e transições de compartilhar." },
-      { "name": "header-border", "value": "300ms", "purpose": "Borda inferior do header ao rolar." }
+      {
+        "name": "fast",
+        "value": "150ms",
+        "purpose": "Hover de botões, links, chips e seta do card."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Zoom de 3% da imagem do card (600ms) e transições de compartilhar."
+      },
+      {
+        "name": "header-border",
+        "value": "300ms",
+        "purpose": "Borda inferior do header ao rolar."
+      }
     ],
     "breakpoints": [
-      { "name": "sm", "value": "640px" },
-      { "name": "md", "value": "768px" },
-      { "name": "featured", "value": "900px" },
-      { "name": "lg", "value": "1024px" }
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "featured",
+        "value": "900px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
     ]
   },
   "components": [
@@ -46,7 +177,7 @@
       "refersTo": "button-primary",
       "description": "Ação principal (diagnóstico gratuito). Uma por tela.",
       "html": "<a class=\"ds-btn-primary\" href=\"#\">Solicitar diagnóstico gratuito</a>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; background: #8acb1a; color: #17304f; font-family: 'Instrument Sans', Arial, sans-serif; font-size: 16px; font-weight: 500; border-radius: 8px; text-decoration: none; transition: background-color 150ms; } .ds-btn-primary:hover { background: #75ac16; } .ds-btn-primary:focus-visible { outline: 2px solid #8acb1a; outline-offset: 2px; }"
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; background: #8acb1a; color: #17304f; font-family: 'Instrument Sans', Arial, sans-serif; font-size: 16px; font-weight: 500; border-radius: 8px; text-decoration: none; transition: background-color 150ms; } .ds-btn-primary:hover { background: #75ac16; } .ds-btn-primary:focus-visible { outline: 2px solid #17304f; outline-offset: 3px; }"
     },
     {
       "name": "Dark Button",
@@ -54,7 +185,7 @@
       "refersTo": "button-dark",
       "description": "Ação secundária forte.",
       "html": "<a class=\"ds-btn-dark\" href=\"#\">Ver artigos</a>",
-      "css": ".ds-btn-dark { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; background: #17304f; color: #fff; font-family: 'Instrument Sans', Arial, sans-serif; font-size: 16px; font-weight: 500; border-radius: 8px; text-decoration: none; transition: background-color 150ms; } .ds-btn-dark:hover { background: #11243b; } .ds-btn-dark:focus-visible { outline: 2px solid #8acb1a; outline-offset: 2px; }"
+      "css": ".ds-btn-dark { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; background: #17304f; color: #fff; font-family: 'Instrument Sans', Arial, sans-serif; font-size: 16px; font-weight: 500; border-radius: 8px; text-decoration: none; transition: background-color 150ms; } .ds-btn-dark:hover { background: #11243b; } .ds-btn-dark:focus-visible { outline: 2px solid #17304f; outline-offset: 3px; }"
     },
     {
       "name": "Ghost Button",
@@ -62,7 +193,7 @@
       "refersTo": "button-ghost",
       "description": "Ação terciária com contorno.",
       "html": "<a class=\"ds-btn-ghost\" href=\"#\">Ver todos</a>",
-      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; background: #fff; color: #17304f; border: 1px solid rgba(23,48,79,.1); font-family: 'Instrument Sans', Arial, sans-serif; font-size: 16px; font-weight: 500; border-radius: 8px; text-decoration: none; transition: background-color 150ms; } .ds-btn-ghost:hover { background: #f1f5f9; } .ds-btn-ghost:focus-visible { outline: 2px solid #8acb1a; outline-offset: 2px; }"
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; background: #fff; color: #17304f; border: 1px solid rgba(23,48,79,.1); font-family: 'Instrument Sans', Arial, sans-serif; font-size: 16px; font-weight: 500; border-radius: 8px; text-decoration: none; transition: background-color 150ms; } .ds-btn-ghost:hover { background: #f1f5f9; } .ds-btn-ghost:focus-visible { outline: 2px solid #17304f; outline-offset: 3px; }"
     },
     {
       "name": "Category Chip / Filter",
@@ -70,7 +201,7 @@
       "refersTo": "chip-filter-active",
       "description": "Filtro de categoria; o ativo em tinta.",
       "html": "<div class=\"ds-chips\"><button class=\"ds-chip is-active\">Todas</button><button class=\"ds-chip\">Benefícios</button><button class=\"ds-chip\">Custos e Reajustes</button></div>",
-      "css": ".ds-chips { display: flex; gap: 8px; flex-wrap: wrap; } .ds-chip { font-family: 'Instrument Sans', Arial, sans-serif; font-size: 14px; padding: 8px 16px; border-radius: 9999px; border: 1px solid rgba(23,48,79,.1); background: #fff; color: rgba(23,48,79,.7); cursor: pointer; transition: background-color 150ms, color 150ms; } .ds-chip:hover { background: #f1f5f9; color: #17304f; } .ds-chip.is-active { background: #17304f; border-color: #17304f; color: #fff; } .ds-chip:focus-visible { outline: 2px solid #8acb1a; outline-offset: 2px; }"
+      "css": ".ds-chips { display: flex; gap: 8px; flex-wrap: wrap; } .ds-chip { font-family: 'Instrument Sans', Arial, sans-serif; font-size: 14px; padding: 8px 16px; border-radius: 9999px; border: 1px solid rgba(23,48,79,.1); background: #fff; color: rgba(23,48,79,.7); cursor: pointer; transition: background-color 150ms, color 150ms; } .ds-chip:hover { background: #f1f5f9; color: #17304f; } .ds-chip.is-active { background: #17304f; border-color: #17304f; color: #fff; } .ds-chip:focus-visible { outline: 2px solid #17304f; outline-offset: 3px; }"
     },
     {
       "name": "Post Card",
@@ -78,7 +209,7 @@
       "refersTo": "card-post",
       "description": "Card de artigo: imagem 16:9, categoria, data, título, descrição e 'Ler artigo'.",
       "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-card-media\"></div><div class=\"ds-card-body\"><div class=\"ds-card-meta\"><span class=\"ds-tag\">Benefícios</span><span class=\"ds-date\">28 de novembro de 2026</span></div><h3 class=\"ds-card-title\">O que é BPO de benefícios e quando vale a pena terceirizar</h3><p class=\"ds-card-desc\">Terceirizar a operação de saúde, odonto, VR, VT e seguros muda a rotina do RH.</p><span class=\"ds-more\">Ler artigo <span>→</span></span></div></a>",
-      "css": ".ds-card { display: flex; flex-direction: column; max-width: 380px; border: 1px solid rgba(23,48,79,.1); border-radius: 12px; overflow: hidden; background: #fff; color: #17304f; text-decoration: none; font-family: 'Instrument Sans', Arial, sans-serif; transition: border-color 150ms; } .ds-card:hover { border-color: rgba(23,48,79,.25); } .ds-card-media { aspect-ratio: 16/9; background: linear-gradient(135deg,#e2e8f0,#f1f5f9); } .ds-card-body { display: flex; flex-direction: column; gap: 12px; padding: 24px; } .ds-card-meta { display: flex; gap: 12px; align-items: center; } .ds-tag { font-size: 12px; padding: 2px 10px; border-radius: 9999px; border: 1px solid rgba(23,48,79,.1); } .ds-date { font-size: 13px; color: rgba(23,48,79,.7); } .ds-card-title { margin: 0; font-size: 22px; font-weight: 400; line-height: 1.2; } .ds-card-desc { margin: 0; font-size: 15px; line-height: 1.55; color: rgba(23,48,79,.7); } .ds-more { font-size: 14px; font-weight: 500; } .ds-more span { display: inline-block; transition: transform 150ms; } .ds-card:hover .ds-more span { transform: translateX(3px); } .ds-card:focus-visible { outline: 2px solid #8acb1a; outline-offset: 2px; }"
+      "css": ".ds-card { display: flex; flex-direction: column; max-width: 380px; border: 1px solid rgba(23,48,79,.1); border-radius: 12px; overflow: hidden; background: #fff; color: #17304f; text-decoration: none; font-family: 'Instrument Sans', Arial, sans-serif; transition: border-color 150ms; } .ds-card:hover { border-color: rgba(23,48,79,.25); } .ds-card-media { aspect-ratio: 16/9; background: linear-gradient(135deg,#e2e8f0,#f1f5f9); } .ds-card-body { display: flex; flex-direction: column; gap: 12px; padding: 24px; } .ds-card-meta { display: flex; gap: 12px; align-items: center; } .ds-tag { font-size: 12px; padding: 2px 10px; border-radius: 9999px; border: 1px solid rgba(23,48,79,.1); } .ds-date { font-size: 13px; color: rgba(23,48,79,.7); } .ds-card-title { margin: 0; font-size: 22px; font-weight: 400; line-height: 1.2; } .ds-card-desc { margin: 0; font-size: 15px; line-height: 1.55; color: rgba(23,48,79,.7); } .ds-more { font-size: 14px; font-weight: 500; } .ds-more span { display: inline-block; transition: transform 150ms; } .ds-card:hover .ds-more span { transform: translateX(3px); } .ds-card:focus-visible { outline: 2px solid #17304f; outline-offset: 3px; }"
     },
     {
       "name": "Header Navigation",
@@ -94,15 +225,15 @@
       "refersTo": "share-button",
       "description": "Botões circulares de compartilhamento do artigo.",
       "html": "<div class=\"ds-share\"><span>Compartilhar</span><a class=\"ds-share-btn\" href=\"#\" aria-label=\"LinkedIn\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z\"/><rect x=\"2\" y=\"9\" width=\"4\" height=\"12\"/><circle cx=\"4\" cy=\"4\" r=\"2\"/></svg></a><a class=\"ds-share-btn\" href=\"#\" aria-label=\"Copiar link\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/></svg></a></div>",
-      "css": ".ds-share { display: flex; align-items: center; gap: 8px; font-family: 'Instrument Sans', Arial, sans-serif; } .ds-share span { margin-right: 8px; font-size: 14px; font-weight: 500; color: rgba(23,48,79,.7); } .ds-share-btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 9999px; border: 1px solid rgba(23,48,79,.1); background: #fff; color: #17304f; transition: background-color 150ms, color 150ms, border-color 150ms; } .ds-share-btn svg { width: 18px; height: 18px; } .ds-share-btn:hover { background: #17304f; border-color: #17304f; color: #fff; } .ds-share-btn:focus-visible { outline: 2px solid #8acb1a; outline-offset: 2px; }"
+      "css": ".ds-share { display: flex; align-items: center; gap: 8px; font-family: 'Instrument Sans', Arial, sans-serif; } .ds-share span { margin-right: 8px; font-size: 14px; font-weight: 500; color: rgba(23,48,79,.7); } .ds-share-btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 9999px; border: 1px solid rgba(23,48,79,.1); background: #fff; color: #17304f; transition: background-color 150ms, color 150ms, border-color 150ms; } .ds-share-btn svg { width: 18px; height: 18px; } .ds-share-btn:hover { background: #17304f; border-color: #17304f; color: #fff; } .ds-share-btn:focus-visible { outline: 2px solid #17304f; outline-offset: 3px; }"
     },
     {
       "name": "Footer CTA Block",
       "kind": "card",
       "refersTo": "card-cta-dark",
       "description": "Bloco escuro com título em dois tons e o CTA de diagnóstico.",
-      "html": "<div class=\"ds-cta-block\"><div><span class=\"ds-label\">Para o seu RH</span><h2>Nós assumimos o operacional. <span>Você assume a estratégia.</span></h2></div><a class=\"ds-cta-btn\" href=\"#\">Solicitar diagnóstico gratuito</a></div>",
-      "css": ".ds-cta-block { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px; padding: 48px; border-radius: 12px; background: #17304f; color: #fff; font-family: 'Instrument Sans', Arial, sans-serif; } .ds-label { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; color: rgba(255,255,255,.7); } .ds-cta-block h2 { margin: 12px 0 0; max-width: 560px; font-size: 40px; font-weight: 400; line-height: 1.08; letter-spacing: -.01em; } .ds-cta-block h2 span { opacity: .6; } .ds-cta-btn { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 8px; background: #8acb1a; color: #17304f; font-weight: 500; text-decoration: none; transition: background-color 150ms; } .ds-cta-btn:hover { background: #75ac16; }"
+      "html": "<div class=\"ds-cta-block\"><div><h2>Nós assumimos o operacional. <span>Você assume a estratégia.</span></h2></div><a class=\"ds-cta-btn\" href=\"#\">Solicitar diagnóstico gratuito</a></div>",
+      "css": ".ds-cta-block { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px; padding: 48px; border-radius: 12px; background: #17304f; color: #fff; font-family: 'Instrument Sans', Arial, sans-serif; } .ds-label { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; color: rgba(255,255,255,.7); } .ds-cta-block h2 { margin: 0; max-width: 560px; font-size: 40px; font-weight: 400; line-height: 1.08; letter-spacing: -.01em; } .ds-cta-block h2 span { opacity: .6; } .ds-cta-btn { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 8px; background: #8acb1a; color: #17304f; font-weight: 500; text-decoration: none; transition: background-color 150ms; } .ds-cta-btn:hover { background: #75ac16; }"
     }
   ],
   "narrative": {
@@ -116,11 +247,36 @@
       "Leitura em coluna de ~42rem, texto justificado com hifenização em português."
     ],
     "rules": [
-      { "name": "The One Voice Rule", "body": "O acento aparece em uma única ação por tela. Se dois botões verdes disputam a mesma dobra, um deles vira contorno.", "section": "colors" },
-      { "name": "The No Black Rule", "body": "Nenhum preto puro nem cinza neutro: todo tom escuro ou de apoio deriva da tinta (#17304f) por opacidade.", "section": "colors" },
-      { "name": "The Two-Tone Rule", "body": "Títulos de abertura e de bloco se dividem em afirmação (tinta 100%) e complemento (tinta a 60%). O complemento a 60% só em texto grande.", "section": "typography" },
-      { "name": "The Regular Weight Rule", "body": "Títulos sempre em 400. Peso 500 só em botões, rótulos, strong do artigo e cabeçalhos de tabela. Nunca 700/800.", "section": "typography" },
-      { "name": "The Flat Desk Rule", "body": "Nada flutua. Se um elemento precisa se destacar, ele troca de fundo ou ganha uma linha de 1px, nunca uma sombra.", "section": "elevation" }
+      {
+        "name": "The One Voice Rule",
+        "body": "O acento aparece em uma única ação por tela. Se dois botões verdes disputam a mesma dobra, um deles vira contorno.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Black Rule",
+        "body": "Nenhum preto puro nem cinza neutro: todo tom escuro ou de apoio deriva da tinta (#17304f) por opacidade.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Tone Rule",
+        "body": "Títulos de abertura e de bloco se dividem em afirmação (tinta 100%) e complemento (tinta a 60%). O complemento a 60% só em texto grande.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Eyebrow Rule",
+        "body": "Nenhum rótulo em maiúsculas acima de um título, como no colaborha.com.br. O título carrega o próprio peso; se a informação importa, ela entra no título ou no texto de apoio.",
+        "section": "typography"
+      },
+      {
+        "name": "The Regular Weight Rule",
+        "body": "Títulos sempre em 400. Peso 500 só em botões, rótulos, strong do artigo e cabeçalhos de tabela. Nunca 700/800.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Desk Rule",
+        "body": "Nada flutua. Se um elemento precisa se destacar, ele troca de fundo ou ganha uma linha de 1px, nunca uma sombra.",
+        "section": "elevation"
+      }
     ],
     "dos": [
       "Do usar Instrument Sans 400 em todos os títulos, com a segunda frase a 60% (The Two-Tone Rule).",
@@ -134,7 +290,9 @@
       "Don't usar negrito 700/800 em títulos.",
       "Don't usar preto puro, cinzas neutros ou cores fora da paleta (The No Black Rule).",
       "Don't colocar texto branco sobre acento nem texto pequeno em acento sobre branco.",
-      "Don't usar barra lateral grossa colorida em citações ou cards."
+      "Don't usar barra lateral grossa colorida em citações ou cards.",
+      "Don't colocar eyebrow (label em maiúsculas) acima de títulos (The No Eyebrow Rule).",
+      "Don't criar anéis de foco por componente; o foco é global (tinta, ou acento sobre escuro)."
     ]
   }
 }

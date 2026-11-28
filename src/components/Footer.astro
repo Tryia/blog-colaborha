@@ -5,9 +5,8 @@ import { COMPANY_URL, DIAGNOSTICO_URL, CATEGORIES, slugify } from '../consts';
 const year = new Date().getFullYear();
 ---
 <section class="container cta-wrap">
-  <div class="cta">
+  <div class="cta on-dark">
     <div>
-      <span class="eyebrow on-dark">Para o seu RH</span>
       <h2 class="text-headline-md">Nós assumimos o operacional. <span class="soft">Você assume a estratégia.</span></h2>
       <p class="lead">Saúde, odonto, PAT, VT e seguros: um especialista dedicado cuida da operação dos benefícios da sua empresa, todo mês.</p>
     </div>
@@ -45,8 +44,6 @@ const year = new Date().getFullYear();
     border-radius: var(--radius-card); padding: clamp(2rem, 4vw, 3.5rem);
   }
   .cta > div { max-width: 44rem; }
-  .cta h2 { margin-top: 0.75rem; }
-  .eyebrow.on-dark { color: rgba(255, 255, 255, 0.7); }
   .lead { margin: 1rem 0 0; color: rgba(255, 255, 255, 0.75); font-size: var(--text-body-lg); line-height: 1.6; }
   .site-footer { margin-top: 4rem; border-top: 1px solid var(--navy-line); }
   .cols { display: grid; gap: 2.5rem; grid-template-columns: 2fr 1fr 1fr; padding-block: 3.5rem; }
