@@ -5,6 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import PostCard from '../../components/PostCard.astro';
 import ShareButtons from '../../components/ShareButtons.astro';
+import ShareCompact from '../../components/ShareCompact.astro';
 import { SITE_TITLE, slugify } from '../../consts';
 import { getPosts } from '../../lib/posts';
 
@@ -57,7 +58,7 @@ const jsonLd = {
         {updatedDate && <><span aria-hidden="true">·</span><span>atualizado em <FormattedDate date={updatedDate} /></span></>}
         <span aria-hidden="true">·</span><span>{minutes} min de leitura</span>
       </p>
-      <ShareButtons url={shareUrl} title={title} class="share-top" />
+      <div class="share-top"><ShareCompact url={shareUrl} title={title} /></div>
     </header>
 
     <figure class="container cover-fig">
@@ -90,16 +91,18 @@ const jsonLd = {
   )}
 </BaseLayout>
 <style>
-  .head { padding-top: clamp(2.5rem, 5vw, 4.5rem); max-width: calc(52rem + 3rem); }
+  /* Cabeçalho do artigo no mesmo eixo da coluna de texto (42rem, centralizada); a capa abre simétrica, mais larga. */
+  .head > * { max-width: 42rem; margin-inline: auto; }
+  .head { padding-top: clamp(2.5rem, 5vw, 4.5rem); }
   .crumbs { display: flex; gap: 0.5rem; color: var(--navy-soft); }
   .crumbs a { text-decoration: none; color: var(--navy-soft); }
   .crumbs a:hover { color: var(--navy); }
-  .head h1 { margin-top: 1.25rem; }
-  .head :global(.share-top) { margin-top: 1.5rem; }
+  .head h1 { margin-top: 1.25rem; margin-bottom: 0; }
+  .head .share-top { margin-top: 1.25rem; }
   .container > :global(.share-end) { max-width: 42rem; margin: 3rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--navy-line); }
-  .draft-note { margin: 1.25rem 0 0; padding: 0.5rem 0.875rem; border-radius: var(--radius-control); background: var(--draft-bg); color: var(--draft-text); display: inline-block; }
-  .lead { margin: 1.25rem 0 0; font-size: var(--text-body-lg); line-height: 1.6; max-width: 44rem; }
-  .meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0; }
+  .head .draft-note { display: block; margin-top: 1.25rem; margin-bottom: 0; padding: 0.5rem 0.875rem; border-radius: var(--radius-control); background: var(--draft-bg); color: var(--draft-text); }
+  .head .lead { margin-top: 1.25rem; margin-bottom: 0; font-size: var(--text-body-lg); line-height: 1.6; }
+  .head .meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; margin-bottom: 0; }
   .cover-fig { margin-top: 2.5rem; margin-bottom: 0; }
   .cover { width: 100%; max-width: 72rem; margin: 0 auto; border-radius: var(--radius-card); aspect-ratio: 1200 / 630; object-fit: cover; background: var(--surface); }
   .cover-fig figcaption { max-width: 72rem; margin: 0.625rem auto 0; }

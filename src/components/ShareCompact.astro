@@ -1,0 +1,58 @@
+---
+// Compartilhar compacto (topo do artigo): um botão só.
+// No celular abre o menu nativo do sistema; sem ele, copia o link e avisa.
+// Depende de JavaScript, então nasce escondido; a barra completa fica no fim do artigo.
+interface Props { url: string; title: string; class?: string; }
+const { url, title, class: className = '' } = Astro.props;
+---
+<div class:list={['share-compact', className]} data-share-compact data-share-url={url} data-share-title={title} hidden>
+  <button type="button" class="share-compact-btn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
+    Compartilhar
+  </button>
+  <span class="share-compact-status" role="status" aria-live="polite"></span>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-share-compact]').forEach((box) => {
+    box.removeAttribute('hidden');
+    const status = box.querySelector('.share-compact-status')!;
+    let timer = 0;
+    box.querySelector('button')!.addEventListener('click', async () => {
+      const url = box.dataset.shareUrl ?? location.href;
+      const title = box.dataset.shareTitle ?? document.title;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, url });
+          return;
+        } catch (error) {
+          if ((error as DOMException).name === 'AbortError') return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        status.textContent = 'Link copiado.';
+      } catch {
+        status.textContent = 'Não foi possível copiar. Use os botões no fim do artigo.';
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => (status.textContent = ''), 3000);
+    });
+  });
+</script>
+
+<style>
+  .share-compact:not([hidden]) { display: inline-flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+  .share-compact-btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    min-height: 2.75rem; padding: 0 1rem;
+    font: inherit; font-size: var(--text-ui); font-weight: 500;
+    color: var(--navy); background: var(--white);
+    border: 1px solid var(--navy-line); border-radius: 9999px; cursor: pointer;
+    transition: background-color var(--fast) var(--ease-out), border-color var(--fast) var(--ease-out), color var(--fast) var(--ease-out);
+  }
+  .share-compact-btn:hover { background: var(--navy); border-color: var(--navy); color: var(--white); }
+  .share-compact-btn svg { width: 16px; height: 16px; }
+  .share-compact-status { font-size: var(--text-ui); color: var(--navy-soft); }
+  @media print { .share-compact { display: none !important; } }
+</style>
