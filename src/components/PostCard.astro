@@ -3,8 +3,10 @@ import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import FormattedDate from './FormattedDate.astro';
 import { slugify } from '../consts';
-interface Props { post: CollectionEntry<'blog'>; featured?: boolean; }
-const { post, featured = false } = Astro.props;
+interface Props { post: CollectionEntry<'blog'>; featured?: boolean; headingLevel?: 2 | 3; }
+// headingLevel 2 quando o card vem logo abaixo do H1 (ex.: destaque da home, lista de artigos), para manter a hierarquia de títulos.
+const { post, featured = false, headingLevel = 3 } = Astro.props;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
 const { title, description, pubDate, category, cover, coverAlt, coverFocus } = post.data;
 ---
 <article class:list={['card', { featured }]} data-category={slugify(category)}>
@@ -26,7 +28,7 @@ const { title, description, pubDate, category, cover, coverAlt, coverFocus } = p
         {post.data.draft && <span class="tag draft">Rascunho</span>}
         <span class="caption muted"><FormattedDate date={pubDate} /></span>
       </div>
-      <h3 class:list={[featured ? 'text-headline-md' : 'title']}>{title}</h3>
+      <Heading class:list={[featured ? 'text-headline-md' : 'title']}>{title}</Heading>
       <p class="muted desc">{description}</p>
       <span class="more">Ler artigo <span aria-hidden="true">→</span></span>
     </div>

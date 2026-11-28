@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-colaborha.webp';
 import { COMPANY_URL, DIAGNOSTICO_URL, CATEGORIES, slugify } from '../consts';
 const year = new Date().getFullYear();
 ---
@@ -15,7 +17,7 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="container cols">
     <div>
-      <img src="/logo-colaborha.webp" alt="ColaboRHa" width="268" height="64" loading="lazy" class="logo" />
+      <Image src={logo} alt="ColaboRHa" height={32} densities={[1, 2]} loading="lazy" class="logo" />
       <p class="muted small">Há mais de 20 anos cuidando de benefícios corporativos. Tecnologia que agiliza. Pessoas que resolvem.</p>
     </div>
     <nav aria-label="Categorias">

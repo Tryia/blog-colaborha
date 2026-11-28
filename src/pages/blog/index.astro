@@ -16,7 +16,7 @@ const posts = await getPosts();
     </div>
   </section>
   <section class="container">
-    <div class="grid" id="posts">{posts.map((post) => <PostCard post={post} />)}</div>
+    <div class="grid" id="posts">{posts.map((post) => <PostCard post={post} headingLevel={2} />)}</div>
     <p id="empty" class="empty muted" hidden>Ainda não há artigos nesta categoria. Em breve!</p>
   </section>
 </BaseLayout>

@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Página não encontrada" description="Esta página não existe ou foi movida." noindex>
+  <section class="container nf">
+    <span class="eyebrow">Erro 404</span>
+    <h1 class="text-headline-lg">Página não encontrada. <span class="soft">Ela pode ter mudado de endereço.</span></h1>
+    <p class="lead muted">Confira o link ou veja os artigos mais recentes do blog.</p>
+    <div class="actions">
+      <a href="/blog/" class="btn btn-dark">Ver artigos</a>
+      <a href="/" class="btn btn-ghost">Ir para o início</a>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .nf { padding-top: clamp(3rem, 8vw, 6rem); }
+  .nf h1 { margin-top: 1rem; max-width: 44rem; }
+  .lead { margin: 1.25rem 0 0; font-size: var(--text-body-lg); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+</style>
