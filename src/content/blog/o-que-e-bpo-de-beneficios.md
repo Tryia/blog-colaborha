@@ -40,4 +40,4 @@ Alguns sinais aparecem antes da decisão:
 - o reajuste anual chega e ninguém tem os dados de uso para negociar;
 - os colaboradores reclamam da demora para resolver problemas com o plano ou com o vale.
 
-Dois desses sinais juntos costumam indicar que o custo da operação interna já é maior do que parece. O primeiro passo é medir quanto tempo o RH gasta com benefícios por mês e quanto a empresa pagou indevidamente nos últimos doze meses. Esse diagnóstico pode ser feito com a própria ColaboRHa, sem custo.
+Dois desses sinais juntos costumam indicar que o custo da operação interna já é maior do que parece. O primeiro passo é medir quanto tempo o RH gasta com benefícios por mês e quanto a empresa pagou indevidamente nos últimos doze meses. Esse [diagnóstico pode ser feito com a própria ColaboRHa](https://colaborha.com.br/#diagnostico), sem custo.

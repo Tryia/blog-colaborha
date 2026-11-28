@@ -42,7 +42,7 @@ const jsonLd = {
   isPartOf: { '@type': 'Blog', name: SITE_TITLE },
 };
 ---
-<BaseLayout title={title} description={description} image={shareImage.src} type="article">
+<BaseLayout title={title} description={description} image={shareImage.src} type="article" category={category}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
   <article>
     <header class="container head">

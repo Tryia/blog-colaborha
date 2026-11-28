@@ -1,14 +1,27 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-colaborha.webp';
-import { COMPANY_URL, DIAGNOSTICO_URL, CATEGORIES, slugify } from '../consts';
+import { COMPANY_URL, DIAGNOSTICO_URL, CATEGORIES, slugify, type Category } from '../consts';
+interface Props { category?: Category; }
+const { category } = Astro.props;
 const year = new Date().getFullYear();
+
+// Bloco de conversão ligado ao assunto lido. Só serviços descritos em colaborha.com.br, sem números.
+const ctas: Record<'default' | Category, { a: string; b: string; lead: string }> = {
+  default: { a: 'Nós assumimos o operacional.', b: 'Você assume a estratégia.', lead: 'Saúde, odonto, PAT, VT e seguros: um especialista dedicado cuida da operação dos benefícios da sua empresa, todo mês.' },
+  'Benefícios': { a: 'Nós assumimos o operacional.', b: 'Você assume a estratégia.', lead: 'Saúde, odonto, PAT, VT e seguros: um especialista dedicado cuida da operação dos benefícios da sua empresa, todo mês.' },
+  'Saúde e Bem-estar': { a: 'Plano de saúde, odonto e NR-1 em dia.', b: 'Sem planilha paralela.', lead: 'Movimentações, conferência de faturas e acompanhamento do reajuste ficam com uma especialista que já conhece os seus contratos.' },
+  'Legislação e Compliance': { a: 'Benefícios dentro das regras.', b: 'Comece pelo que está no contrato.', lead: 'Um diagnóstico gratuito olha a operação de PAT, VR, VA, VT e seguros da sua empresa e mostra o que precisa de atenção.' },
+  'Gestão de RH': { a: 'Nós assumimos o operacional.', b: 'Você assume a estratégia.', lead: 'Tire do RH a rotina de portais, faturas e movimentações. Um especialista dedicado cuida disso todo mês.' },
+  'Custos e Reajustes': { a: 'Faturas conferidas.', b: 'Reajustes negociados com dados.', lead: 'O financeiro recebe cada fatura de benefício conferida, e o reajuste anual chega com os números na mesa.' },
+};
+const cta = ctas[category ?? 'default'];
 ---
 <section class="container cta-wrap" data-footer-cta>
   <div class="cta on-dark">
     <div>
-      <h2 class="text-headline-md">Nós assumimos o operacional. <span class="soft">Você assume a estratégia.</span></h2>
-      <p class="lead">Saúde, odonto, PAT, VT e seguros: um especialista dedicado cuida da operação dos benefícios da sua empresa, todo mês.</p>
+      <h2 class="text-headline-md">{cta.a} <span class="soft">{cta.b}</span></h2>
+      <p class="lead">{cta.lead}</p>
     </div>
     <a href={DIAGNOSTICO_URL} class="btn btn-primary" rel="noopener">Solicitar diagnóstico gratuito</a>
   </div>

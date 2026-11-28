@@ -25,7 +25,7 @@ const links = [
       ))}
     </nav>
     <a href={DIAGNOSTICO_URL} class="btn btn-primary btn-sm" rel="noopener">
-      <span class="hide-sm">Diagnóstico gratuito</span><span class="show-sm">Diagnóstico</span>
+      <span class="hide-sm">Diagnóstico gratuito</span><span class="show-sm">Diagnóstico<span class="hide-xxs"> grátis</span></span>
     </a>
   </div>
 </header>
@@ -83,5 +83,8 @@ const links = [
   }
   @media (max-width: 400px) {
     .hide-xs { display: none; }
+  }
+  @media (max-width: 359px) {
+    .hide-xxs { display: none; }
   }
 </style>

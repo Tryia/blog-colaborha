@@ -48,7 +48,7 @@ A voz é a da ColaboRHa: **profissional e acolhedora, direta, frases curtas, sem
 - Quando o artigo for prático e houver passos reais a seguir, feche com um checklist numerado. Se não houver, termine com a informação mais útil que ainda não foi dita.
 - `title` diz exatamente o que o leitor vai encontrar. `description` tem até ~160 caracteres (aparece no Google).
 - Português do Brasil. O nome da empresa é sempre **ColaboRHa** (com "RH" maiúsculo).
-- **Não venda no meio do texto.** O convite para o diagnóstico já aparece no rodapé de todas as páginas. No máximo uma menção natural ao que a ColaboRHa faz, se fizer sentido no fecho.
+- **Não venda no meio do texto.** O bloco de diagnóstico do rodapé já muda conforme a categoria do artigo. No fecho, no máximo **uma** menção natural ao que a ColaboRHa faz, e ela pode ser um link para `https://colaborha.com.br/#diagnostico` no próprio texto (ex.: "esse [diagnóstico pode ser feito com a ColaboRHa](https://colaborha.com.br/#diagnostico), sem custo"). Nunca botão, nunca no meio do artigo.
 
 ## Sem "cara de IA"
 
