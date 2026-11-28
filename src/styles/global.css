@@ -19,8 +19,13 @@
   --text-headline-lg: clamp(2.25rem, 1.79rem + 1.9vw, 3rem);
   --text-headline-md: clamp(2rem, 1.69rem + 1.26vw, 2.5rem);
   --text-headline-sm: clamp(1.5rem, 1.35rem + 0.63vw, 1.75rem);
+  --text-title: 1.375rem;      /* título de card */
+  --text-subhead: 1.25rem;     /* H3 no artigo */
   --text-body-lg: 1.125rem;
+  --text-ui-lg: 0.9375rem;     /* descrição de card, links do rodapé, rótulo Blog */
+  --text-ui: 0.875rem;         /* botões pequenos, menu, filtros, compartilhar */
   --text-caption: 0.8125rem;
+  --text-small: 0.75rem;       /* chip de categoria */
   --text-eyebrow: 0.6875rem;
 
   /* Formas */
@@ -58,6 +63,7 @@ main { flex: 1; }
 a { color: inherit; }
 img { max-width: 100%; height: auto; display: block; }
 h1, h2, h3, h4 { font-weight: 400; margin: 0; text-wrap: balance; }
+p { text-wrap: pretty; }
 /* Foco por teclado (igual ao colaborha.com.br): tinta sobre claro, acento sobre fundo escuro. */
 :focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
 .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--lime); }
@@ -93,7 +99,7 @@ h1, h2, h3, h4 { font-weight: 400; margin: 0; text-wrap: balance; }
   border-radius: var(--radius-cta); border: 0; cursor: pointer; text-decoration: none;
   transition: background-color var(--fast), color var(--fast);
 }
-.btn-sm { height: 2.25rem; padding: 0 0.875rem; font-size: 0.875rem; border-radius: var(--radius-control); }
+.btn-sm { height: 2.25rem; padding: 0 0.875rem; font-size: var(--text-ui); border-radius: var(--radius-control); }
 .btn-primary { background: var(--lime); color: var(--navy); }
 .btn-primary:hover { background: var(--lime-dark); }
 .btn-dark { background: var(--navy); color: var(--white); }
@@ -104,7 +110,7 @@ h1, h2, h3, h4 { font-weight: 400; margin: 0; text-wrap: balance; }
 /* Chip / badge */
 .tag {
   display: inline-flex; align-items: center;
-  font-size: 0.75rem; line-height: 1.33; padding: 2px 10px;
+  font-size: var(--text-small); line-height: 1.33; padding: 2px 10px;
   border-radius: 9999px; border: 1px solid var(--navy-line);
   color: var(--navy); background: var(--white); text-decoration: none;
 }
@@ -117,16 +123,15 @@ a.tag:hover { background: var(--surface); }
 .prose { max-width: 42rem; margin-inline: auto; font-size: var(--text-body-lg); line-height: 1.7; }
 .prose > * + * { margin-top: 1.25em; }
 .prose p, .prose ul, .prose ol { margin-bottom: 0; }
-/* Texto justificado, com hifenização em português para evitar espaços grandes entre palavras. */
-.prose p, .prose li, .prose blockquote {
-  text-align: justify;
-  hyphens: auto;
-  -webkit-hyphens: auto;
-  hyphenate-limit-chars: 7 3 3;
+/* Parágrafos sem palavra sozinha na última linha. */
+.prose p, .prose li, .prose blockquote { text-wrap: pretty; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+/* Justificado só a partir de 640px: no celular a coluna é estreita e o justificado abre buracos entre as palavras. */
+@media (min-width: 640px) {
+  .prose p, .prose li, .prose blockquote { text-align: justify; }
 }
 .prose .caption, .prose figcaption { text-align: left; hyphens: manual; }
 .prose h2 { font-size: var(--text-headline-sm); line-height: 1.15; letter-spacing: -0.005em; margin-top: 2.5em; }
-.prose h3 { font-size: 1.25rem; font-weight: 500; margin-top: 2em; }
+.prose h3 { font-size: var(--text-subhead); font-weight: 500; margin-top: 2em; }
 .prose strong { font-weight: 500; }
 .prose a { color: var(--navy); text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .prose a:hover { text-decoration-color: var(--navy); }

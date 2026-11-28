@@ -118,7 +118,7 @@
       },
       "body-lg": {
         "displayName": "Body LG",
-        "purpose": "Corpo do artigo (justificado, hifenizado) e textos de abertura."
+        "purpose": "Corpo do artigo (hifenizado; justificado só a partir de 640px) e textos de abertura."
       },
       "body": {
         "displayName": "Body",
@@ -131,6 +131,22 @@
       "label": {
         "displayName": "Label",
         "purpose": "Só rótulo de grupo (colunas do rodapé). Nunca acima de um título."
+      },
+      "subhead": {
+        "displayName": "Subhead",
+        "purpose": "H3 no artigo."
+      },
+      "ui-lg": {
+        "displayName": "UI LG",
+        "purpose": "Descrição de card, links do rodapé, rótulo Blog."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Botões pequenos, menu, filtros, compartilhar."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Chip de categoria."
       }
     },
     "shadows": [],
@@ -244,7 +260,7 @@
       "Título em dois tons: afirmação em tinta, complemento a 60%.",
       "Paleta de marca: tinta + acento sobre branco e superfície.",
       "Plano, sem sombras; separação por linha 1px e por fundo.",
-      "Leitura em coluna de ~42rem, texto justificado com hifenização em português."
+      "Leitura em coluna de ~42rem, hifenizada em português; justificada só a partir de 640px."
     ],
     "rules": [
       {
@@ -268,6 +284,11 @@
         "section": "typography"
       },
       {
+        "name": "The Pretty Break Rule",
+        "body": "Todo parágrafo usa text-wrap: pretty e todo título text-wrap: balance: nenhuma palavra sozinha na última linha.",
+        "section": "typography"
+      },
+      {
         "name": "The Regular Weight Rule",
         "body": "Títulos sempre em 400. Peso 500 só em botões, rótulos, strong do artigo e cabeçalhos de tabela. Nunca 700/800.",
         "section": "typography"
@@ -282,7 +303,7 @@
       "Do usar Instrument Sans 400 em todos os títulos, com a segunda frase a 60% (The Two-Tone Rule).",
       "Do reservar o acento (#8acb1a) para uma única ação por tela, sempre com texto tinta.",
       "Do separar superfícies com borda 1px em tinta a 10% ou com troca para superfície #f1f5f9.",
-      "Do manter o corpo do artigo em 18px, coluna de ~42rem, justificado com hifenização.",
+      "Do manter o corpo do artigo em 18px, coluna de ~42rem, hifenizado; justificado só a partir de 640px.",
       "Do dar crédito à foto embaixo de toda capa (autor e licença) e usar capas 16:9 nos cards."
     ],
     "donts": [

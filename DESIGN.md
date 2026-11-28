@@ -47,16 +47,36 @@ typography:
     fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.7
+  subhead:
+    fontFamily: "Instrument Sans, Arial, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 500
+    lineHeight: 1.3
   body:
     fontFamily: "Instrument Sans, Arial, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
+  ui-lg:
+    fontFamily: "Instrument Sans, Arial, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  ui:
+    fontFamily: "Instrument Sans, Arial, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 500
+    lineHeight: 1.4
   caption:
     fontFamily: "Instrument Sans, Arial, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.38
+  small:
+    fontFamily: "Instrument Sans, Arial, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 400
+    lineHeight: 1.33
   label:
     fontFamily: "Instrument Sans, Arial, sans-serif"
     fontSize: "0.6875rem"
@@ -160,7 +180,7 @@ Os componentes são **discretos e precisos**: bordas de 1px, cantos suaves, esta
 - Título em dois tons: afirmação em tinta, complemento a 60%.
 - Paleta de marca: tinta + acento sobre branco e superfície.
 - Plano, sem sombras; separação por linha 1px e por fundo.
-- Leitura em coluna de ~42rem, texto justificado com hifenização em português.
+- Leitura em coluna de ~42rem, hifenizada em português; justificada só a partir de 640px.
 
 ## Colors
 
@@ -199,15 +219,21 @@ Paleta institucional da ColaboRHa, com um único acento e neutros derivados da t
 - **Headline MD** (400, clamp 32→40px, 1.08): título do card em destaque e do bloco de CTA do rodapé.
 - **Headline SM** (400, clamp 24→28px, 1.15): H2 de seção e H2 dentro do artigo.
 - **Title** (400, 22px, 1.2): título dos cards de artigo.
-- **Body LG** (400, 18px, 1.7): corpo do artigo e textos de abertura; coluna de no máximo ~42rem. No artigo, justificado com `hyphens: auto` (lang pt-BR).
+- **Subhead** (500, 20px, 1.3): H3 dentro do artigo.
+- **Body LG** (400, 18px, 1.7): corpo do artigo e textos de abertura; coluna de no máximo ~42rem. No artigo, hifenizado (`hyphens: auto`, lang pt-BR) e **justificado só a partir de 640px**; no celular, alinhado à esquerda.
 - **Body** (400, 16px, 1.5): interface geral.
+- **UI LG** (400, 15px, 1.55): descrição dos cards, links do rodapé, rótulo "Blog".
+- **UI** (500, 14px): botões pequenos, links do menu, filtros, rótulo de compartilhar, "Ler artigo".
 - **Caption** (400, 13px, 1.38): datas, crédito de foto, fonte, migalhas.
+- **Small** (400, 12px, 1.33): chip de categoria.
 - **Label** (500, 11px, 0.06em, maiúsculas): só rótulo de grupo (colunas do rodapé). Nunca acima de um título.
 
 ### Named Rules
 **The Two-Tone Rule.** Títulos de abertura e de bloco se dividem em afirmação (tinta 100%) e complemento (tinta a 60%), como em "Nós assumimos o operacional. *Você assume a estratégia.*" O complemento a 60% só em texto grande.
 
 **The No Eyebrow Rule.** Nenhum rótulo em maiúsculas acima de um título, como no colaborha.com.br. O título carrega o próprio peso; se a informação importa, ela entra no título ou no texto de apoio.
+
+**The Pretty Break Rule.** Todo parágrafo usa `text-wrap: pretty` e todo título `text-wrap: balance`: nenhuma palavra sozinha na última linha.
 
 **The Regular Weight Rule.** Títulos sempre em 400. Peso 500 só em botões, rótulos, `strong` do artigo e cabeçalhos de tabela. Nunca 700/800.
 
@@ -269,7 +295,7 @@ Bloco em tinta, raio 12px, padding fluido de 32 a 56px: título headline-md em d
 - **Do** usar Instrument Sans 400 em todos os títulos, com a segunda frase a 60% (The Two-Tone Rule).
 - **Do** reservar o acento (#8acb1a) para uma única ação por tela, sempre com texto tinta.
 - **Do** separar superfícies com borda 1px em tinta a 10% ou com troca para superfície #f1f5f9.
-- **Do** manter o corpo do artigo em 18px, coluna de ~42rem, justificado com hifenização.
+- **Do** manter o corpo do artigo em 18px, coluna de ~42rem, hifenizado; justificado só a partir de 640px.
 - **Do** dar crédito à foto embaixo de toda capa (autor e licença) e usar capas 16:9 nos cards.
 
 ### Don't:

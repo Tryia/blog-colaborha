@@ -54,7 +54,7 @@ const posts = await getPosts();
   .head h1 { max-width: 52rem; }
   .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
   .filters button {
-    font: inherit; font-size: 0.875rem; padding: 0.5rem 1rem; cursor: pointer;
+    font: inherit; font-size: var(--text-ui); padding: 0.5rem 1rem; cursor: pointer;
     border-radius: 9999px; border: 1px solid var(--navy-line); background: var(--white); color: var(--navy-soft);
     transition: background-color var(--fast), color var(--fast), border-color var(--fast);
   }
