@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COMPANY_URL, DIAGNOSTICO_URL } from '../consts';
+---
+<BaseLayout
+  pageType="AboutPage"
+  title="Sobre o Blog ColaboRHa: quem escreve e como checamos"
+  description="O Blog ColaboRHa é escrito pela equipe da ColaboRHa, consultoria de BPO de benefícios há mais de 20 anos. Veja como escolhemos temas e checamos fontes."
+>
+  <article class="container">
+    <header class="head">
+      <h1 class="text-headline-lg">Sobre o blog. <span class="soft">Quem escreve e como checamos.</span></h1>
+      <p class="lead muted">O Blog ColaboRHa explica benefícios corporativos sem complicação, para quem cuida do RH e para quem usa os benefícios no dia a dia.</p>
+    </header>
+
+    <div class="prose body">
+      <h2>Quem escreve</h2>
+      <p>Os artigos são da equipe da <a href={COMPANY_URL} rel="noopener">ColaboRHa</a>, consultoria de BPO de benefícios corporativos com mais de 20 anos de mercado. A empresa cuida da operação mensal de saúde, odonto, PAT, vale-transporte e seguros para RH e financeiro de empresas em todo o Brasil.</p>
+      <p>É dessa rotina que vêm os temas: movimentação de plano, conferência de fatura, reajuste, regras do PAT, NR-1. O que aparece aqui é o que o RH pergunta para a gente todo mês.</p>
+
+      <h2>Como escolhemos os temas</h2>
+      <p>Cada artigo parte de um fato concreto: uma lei, um decreto, uma resolução da ANS, um índice ou uma pesquisa com números. Quando não há novidade, escrevemos sobre temas que não envelhecem, como coparticipação ou leitura de fatura.</p>
+
+      <h2>Como checamos as fontes</h2>
+      <ul>
+        <li>Prazos, valores, multas e regras vêm de fontes oficiais (gov.br, Ministério do Trabalho e Emprego, ANS, Receita Federal, Diário Oficial) e ficam com link no próprio trecho.</li>
+        <li>Quando o artigo parte de uma reportagem, a fonte aparece no começo e no fim do texto.</li>
+        <li>Opiniões e citações vêm sempre com o nome de quem disse.</li>
+        <li>Não usamos operadoras de vale nem plataformas de benefícios como fonte.</li>
+        <li>Se uma informação não pode ser confirmada, ela sai do texto.</li>
+        <li>Todo artigo é revisado pela equipe antes de ir ao ar.</li>
+      </ul>
+
+      <h2>Correções</h2>
+      <p>Encontrou um erro ou uma regra que mudou? <a href="/contato/">Fale com a gente</a>. Corrigimos o artigo e registramos a data da atualização no topo.</p>
+
+      <h2>Sobre a ColaboRHa</h2>
+      <p>Além do blog, a ColaboRHa oferece um <a href={DIAGNOSTICO_URL} rel="noopener">diagnóstico gratuito</a> da operação de benefícios da sua empresa. O conteúdo daqui é independente desse serviço: o objetivo é que você entenda o assunto, contrate ou não.</p>
+    </div>
+  </article>
+</BaseLayout>
+<style>
+  .head { max-width: 42rem; margin-inline: auto; padding-top: clamp(3rem, 6vw, 5rem); }
+  .lead { margin: 1.25rem 0 0; font-size: var(--text-body-lg); line-height: 1.6; }
+  .body { margin-top: 2.5rem; }
+  .body h2:first-child { margin-top: 0; }
+</style>

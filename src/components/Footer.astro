@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-colaborha.webp';
-import { COMPANY_URL, DIAGNOSTICO_URL, slugify, type Category } from '../consts';
+import { COMPANY_URL, DIAGNOSTICO_URL, SOCIAL, slugify, type Category } from '../consts';
 import { getActiveCategories } from '../lib/posts';
 interface Props { category?: Category; }
 const { category } = Astro.props;
@@ -44,6 +44,8 @@ const cta = ctas[category ?? 'default'];
     <nav aria-label="Institucional">
       <span class="eyebrow">Institucional</span>
       <ul>
+        <li><a href="/sobre/">Sobre o blog</a></li>
+        <li><a href="/contato/">Contato</a></li>
         <li><a href={COMPANY_URL} rel="noopener">Site institucional</a></li>
         <li><a href={DIAGNOSTICO_URL} rel="noopener">Diagnóstico gratuito</a></li>
       </ul>
@@ -51,6 +53,9 @@ const cta = ctas[category ?? 'default'];
   </div>
   <div class="container bottom">
     <p class="caption muted">© {year} ColaboRHa. Todos os direitos reservados.</p>
+    <ul class="social" aria-label="ColaboRHa nas redes">
+      {SOCIAL.map((s) => <li><a href={s.url} rel="noopener me">{s.name}</a></li>)}
+    </ul>
   </div>
 </footer>
 <style>
@@ -69,7 +74,10 @@ const cta = ctas[category ?? 'default'];
   ul { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.625rem; }
   nav a { color: var(--navy-soft); text-decoration: none; font-size: var(--text-ui-lg); }
   nav a:hover { color: var(--navy); }
-  .bottom { border-top: 1px solid var(--navy-line); padding-block: 1.5rem; }
+  .bottom { border-top: 1px solid var(--navy-line); padding-block: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; }
+  .social { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 0; }
+  .social a { color: var(--navy-soft); text-decoration: none; font-size: var(--text-caption); }
+  .social a:hover { color: var(--navy); }
   .bottom p { margin: 0; }
   @media (max-width: 768px) { .cols { grid-template-columns: 1fr 1fr; } .cols > div:first-child { grid-column: 1 / -1; } }
 </style>

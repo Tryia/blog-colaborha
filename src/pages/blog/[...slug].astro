@@ -42,7 +42,7 @@ const jsonLd = {
   inLanguage: 'pt-BR',
   articleSection: category,
   keywords: tags.join(', '),
-  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+  mainEntityOfPage: { '@id': `${new URL(Astro.url.pathname, Astro.site).href}#webpage` },
   image: new URL(shareImage.src, Astro.site).href,
   isPartOf: { '@type': 'Blog', name: SITE_TITLE },
 };

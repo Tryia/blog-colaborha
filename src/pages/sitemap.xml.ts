@@ -12,6 +12,8 @@ export const GET: APIRoute = async ({ site }) => {
   const entries = [
     { loc: url('/'), lastmod: latest },
     { loc: url('/blog/'), lastmod: latest },
+    { loc: url('/sobre/'), lastmod: latest },
+    { loc: url('/contato/'), lastmod: latest },
     ...posts.map((p) => ({ loc: url(`/blog/${p.id}/`), lastmod: p.data.updatedDate ?? p.data.pubDate })),
   ];
 

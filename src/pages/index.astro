@@ -10,7 +10,7 @@ const categories = await getActiveCategories();
 const [featured, ...rest] = posts;
 const recent = rest.slice(0, 6);
 ---
-<BaseLayout>
+<BaseLayout pageType="CollectionPage">
   <section class="container hero">
     <h1 class="text-hero">Benefícios corporativos, sem complicação. <span class="soft">Para quem cuida do RH e para quem usa no dia a dia.</span></h1>
     <p class="lead muted">Saúde, odonto, PAT, VT, seguros, legislação e custos, explicados por quem faz a gestão de benefícios há mais de 20 anos.</p>

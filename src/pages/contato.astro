@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COMPANY_URL, CONTATO_URL, DIAGNOSTICO_URL, CONTACT_EMAIL, WHATSAPP_NUMBER, WHATSAPP_URL, SOCIAL } from '../consts';
+---
+<BaseLayout
+  pageType="ContactPage"
+  title="Contato do Blog ColaboRHa: e-mail, WhatsApp e redes"
+  description="Fale com a ColaboRHa por e-mail, WhatsApp ou redes sociais. Tire dúvidas sobre um artigo, sugira um tema ou peça um diagnóstico gratuito dos seus benefícios."
+>
+  <section class="container">
+    <header class="head">
+      <h1 class="text-headline-lg">Contato. <span class="soft">Dúvida, sugestão ou correção.</span></h1>
+      <p class="lead muted">O blog é da ColaboRHa. Os canais abaixo são os mesmos do site institucional e chegam à mesma equipe.</p>
+    </header>
+
+    <ul class="channels">
+      <li class="channel">
+        <h2 class="channel-title">E-mail</h2>
+        <p class="muted">Para dúvidas sobre um artigo, sugestões de tema e correções.</p>
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      </li>
+      <li class="channel">
+        <h2 class="channel-title">WhatsApp</h2>
+        <p class="muted">Para falar com a equipe da ColaboRHa.</p>
+        <a href={WHATSAPP_URL} rel="noopener">{WHATSAPP_NUMBER}</a>
+      </li>
+      <li class="channel">
+        <h2 class="channel-title">Redes</h2>
+        <p class="muted">Novidades e conteúdos da ColaboRHa.</p>
+        <span class="links">{SOCIAL.map((s) => <a href={s.url} rel="noopener me">{s.name}</a>)}</span>
+      </li>
+      <li class="channel">
+        <h2 class="channel-title">Site institucional</h2>
+        <p class="muted">Serviços, formulário de contato e diagnóstico gratuito.</p>
+        <span class="links"><a href={CONTATO_URL} rel="noopener">Página de contato</a><a href={DIAGNOSTICO_URL} rel="noopener">Diagnóstico gratuito</a><a href={COMPANY_URL} rel="noopener">colaborha.com.br</a></span>
+      </li>
+    </ul>
+  </section>
+</BaseLayout>
+<style>
+  .head { max-width: 42rem; padding-top: clamp(3rem, 6vw, 5rem); }
+  .lead { margin: 1.25rem 0 0; font-size: var(--text-body-lg); line-height: 1.6; }
+  .channels { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+  .channel { display: grid; align-content: start; gap: 0.5rem; padding: 1.5rem; border: 1px solid var(--navy-line); border-radius: var(--radius-card); }
+  .channel-title { font-size: var(--text-title); line-height: 1.2; }
+  .channel p { margin: 0; font-size: var(--text-ui-lg); }
+  .channel a { color: var(--navy); font-weight: 500; text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 2px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .channel a:hover { text-decoration-color: var(--navy); }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+</style>

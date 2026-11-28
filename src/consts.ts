@@ -6,6 +6,17 @@ export const SITE_DESCRIPTION =
 export const DEFAULT_OG_IMAGE = '/og-default.png';
 export const COMPANY_URL = 'https://colaborha.com.br/';
 export const DIAGNOSTICO_URL = 'https://colaborha.com.br/#diagnostico';
+export const CONTATO_URL = 'https://colaborha.com.br/contato';
+
+// Canais oficiais, os mesmos publicados em colaborha.com.br.
+export const CONTACT_EMAIL = 'contato@colaborha.com.br';
+export const WHATSAPP_NUMBER = '+55 11 97373-4772';
+export const WHATSAPP_URL = 'https://wa.me/5511973734772';
+export const SOCIAL = [
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/company/colaborha-br/' },
+  { name: 'Instagram', url: 'https://www.instagram.com/colaborha.br/' },
+  { name: 'Facebook', url: 'https://www.facebook.com/colaborha.br' },
+] as const;
 
 export const CATEGORIES = [
   'Benefícios',

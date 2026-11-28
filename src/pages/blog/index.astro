@@ -8,7 +8,7 @@ const posts = await getPosts();
 // Filtros só para categorias com artigo, com a contagem; com menos de duas categorias, não há o que filtrar.
 const categories = await getActiveCategories();
 ---
-<BaseLayout title="Artigos sobre benefícios corporativos" description="Artigos sobre plano de saúde, odonto, PAT, VR, VA, VT, seguros, legislação e reajustes, escritos por quem faz a gestão de benefícios há mais de 20 anos.">
+<BaseLayout pageType="CollectionPage" title="Artigos sobre benefícios corporativos" description="Artigos sobre plano de saúde, odonto, PAT, VR, VA, VT, seguros, legislação e reajustes, escritos por quem faz a gestão de benefícios há mais de 20 anos.">
   <section class="container head">
     <h1 class="text-headline-lg">Benefícios corporativos, explicados. <span class="soft">Um assunto de cada vez.</span></h1>
     {categories.length > 1 && (

@@ -25,6 +25,8 @@ ${sections.join('\n')}
 ## Páginas
 
 - [Todos os artigos](${url('/blog/')})
+- [Sobre o blog: quem escreve e como checamos as fontes](${url('/sobre/')})
+- [Contato](${url('/contato/')})
 - [Sitemap](${url('/sitemap.xml')})
 `;
 

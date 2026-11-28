@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION, HOME_TITLE, DEFAULT_OG_IMAGE, COMPANY_URL, type Category } from '../consts';
+import { SITE_TITLE, SITE_DESCRIPTION, HOME_TITLE, DEFAULT_OG_IMAGE, COMPANY_URL, CONTACT_EMAIL, WHATSAPP_NUMBER, SOCIAL, type Category } from '../consts';
 
 interface Props {
   title?: string;
@@ -13,8 +13,10 @@ interface Props {
   noindex?: boolean;
   category?: Category;
   article?: { published: Date; modified?: Date; section: string; tags?: string[] };
+  /** Tipo schema.org da página (WebPage, CollectionPage, AboutPage, ContactPage). */
+  pageType?: 'WebPage' | 'CollectionPage' | 'AboutPage' | 'ContactPage';
 }
-const { title, description = SITE_DESCRIPTION, image, imageAlt, type = 'website', noindex = false, category, article } = Astro.props;
+const { title, description = SITE_DESCRIPTION, image, imageAlt, type = 'website', noindex = false, category, article, pageType = 'WebPage' } = Astro.props;
 
 // Título no Google com até 60 caracteres: tenta "Título | Blog ColaboRHa", depois "Título | ColaboRHa", depois só o título.
 const withSuffix = (t: string) => [`${t} | ${SITE_TITLE}`, `${t} | ColaboRHa`, t].find((c) => c.length <= 60) ?? t;
@@ -35,6 +37,16 @@ const siteLd = {
       url: COMPANY_URL,
       logo: new URL('/logo-colaborha.webp', Astro.site).href,
       description: 'Consultoria de BPO de benefícios corporativos: saúde, odonto, PAT, VT e seguros.',
+      email: CONTACT_EMAIL,
+      sameAs: SOCIAL.map((s) => s.url),
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer service',
+        email: CONTACT_EMAIL,
+        telephone: WHATSAPP_NUMBER.replace(/[\s-]/g, ''),
+        areaServed: 'BR',
+        availableLanguage: 'pt-BR',
+      },
     },
     {
       '@type': 'WebSite',
@@ -44,6 +56,17 @@ const siteLd = {
       inLanguage: 'pt-BR',
       description: SITE_DESCRIPTION,
       publisher: { '@id': `${COMPANY_URL}#organization` },
+    },
+    {
+      '@type': pageType,
+      '@id': `${canonical.href}#webpage`,
+      url: canonical.href,
+      name: fullTitle,
+      description,
+      inLanguage: 'pt-BR',
+      isPartOf: { '@id': `${siteUrl}#website` },
+      about: { '@id': `${COMPANY_URL}#organization` },
+      primaryImageOfPage: { '@type': 'ImageObject', url: ogImage },
     },
   ],
 };
