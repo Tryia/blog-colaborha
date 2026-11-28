@@ -1,10 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-colaborha.webp';
-import { COMPANY_URL, DIAGNOSTICO_URL, CATEGORIES, slugify, type Category } from '../consts';
+import { COMPANY_URL, DIAGNOSTICO_URL, slugify, type Category } from '../consts';
+import { getActiveCategories } from '../lib/posts';
 interface Props { category?: Category; }
 const { category } = Astro.props;
 const year = new Date().getFullYear();
+const categories = await getActiveCategories();
 
 // Bloco de conversão ligado ao assunto lido. Só serviços descritos em colaborha.com.br, sem números.
 const ctas: Record<'default' | Category, { a: string; b: string; lead: string }> = {
@@ -32,16 +34,18 @@ const cta = ctas[category ?? 'default'];
       <Image src={logo} alt="ColaboRHa" height={32} densities={[1, 2]} loading="lazy" class="logo" />
       <p class="muted small">Há mais de 20 anos cuidando de benefícios corporativos. Tecnologia que agiliza. Pessoas que resolvem.</p>
     </div>
-    <nav aria-label="Categorias">
-      <span class="eyebrow">Categorias</span>
-      <ul>{CATEGORIES.map((c) => <li><a href={`/blog/?categoria=${slugify(c)}`}>{c}</a></li>)}</ul>
+    <nav aria-label="Assuntos">
+      <span class="eyebrow">Assuntos</span>
+      <ul>
+        {categories.map((c) => <li><a href={`/blog/?categoria=${slugify(c.name)}`}>{c.name}</a></li>)}
+        <li><a href="/blog/">Todos os artigos</a></li>
+      </ul>
     </nav>
     <nav aria-label="Institucional">
       <span class="eyebrow">Institucional</span>
       <ul>
         <li><a href={COMPANY_URL} rel="noopener">Site institucional</a></li>
         <li><a href={DIAGNOSTICO_URL} rel="noopener">Diagnóstico gratuito</a></li>
-        <li><a href="/blog/">Todos os artigos</a></li>
       </ul>
     </nav>
   </div>

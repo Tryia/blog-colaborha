@@ -1,22 +1,33 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
-import { CATEGORIES, slugify } from '../../consts';
-import { getPosts } from '../../lib/posts';
+import { DIAGNOSTICO_URL, slugify } from '../../consts';
+import { getPosts, getActiveCategories } from '../../lib/posts';
 
 const posts = await getPosts();
+// Filtros só para categorias com artigo, com a contagem; com menos de duas categorias, não há o que filtrar.
+const categories = await getActiveCategories();
 ---
 <BaseLayout title="Artigos" description="Todos os artigos do Blog ColaboRHa sobre benefícios, saúde, legislação, gestão de RH e custos.">
   <section class="container head">
-    <h1 class="text-headline-lg">Tudo sobre benefícios corporativos. <span class="soft">Filtre pelo assunto que importa agora.</span></h1>
-    <div class="filters" role="group" aria-label="Filtrar por categoria" hidden data-filters>
-      <button type="button" data-filter="todas" aria-pressed="true">Todas</button>
-      {CATEGORIES.map((c) => <button type="button" data-filter={slugify(c)} aria-pressed="false">{c}</button>)}
-    </div>
+    <h1 class="text-headline-lg">Benefícios corporativos, explicados. <span class="soft">Um assunto de cada vez.</span></h1>
+    {categories.length > 1 && (
+      <div class="filters" role="group" aria-label="Filtrar por categoria" hidden data-filters>
+        <button type="button" data-filter="todas" aria-pressed="true">Todas <span class="count">{posts.length}</span></button>
+        {categories.map((c) => <button type="button" data-filter={slugify(c.name)} aria-pressed="false">{c.name} <span class="count">{c.count}</span></button>)}
+      </div>
+    )}
   </section>
   <section class="container">
     <div class="grid" id="posts">{posts.map((post) => <PostCard post={post} headingLevel={2} />)}</div>
-    <p id="empty" class="empty muted" hidden>Ainda não há artigos nesta categoria. Em breve!</p>
+    <div id="empty" class="empty" hidden>
+      <p class="text-headline-sm">Ainda não há artigos neste assunto.</p>
+      <p class="muted">Veja o que já foi publicado ou fale com a ColaboRHa sobre a sua dúvida.</p>
+      <div class="empty-actions">
+        <a href="/blog/" class="btn btn-dark" data-reset-filter>Ver todos os artigos</a>
+        <a href={DIAGNOSTICO_URL} class="btn btn-ghost" rel="noopener">Diagnóstico gratuito</a>
+      </div>
+    </div>
   </section>
 </BaseLayout>
 <script>
@@ -63,5 +74,8 @@ const posts = await getPosts();
   }
   .filters button:hover { background: var(--surface); color: var(--navy); }
   .filters button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--white); }
-  .empty { padding: 3rem 0; text-align: center; }
+  .empty:not([hidden]) { display: grid; gap: 0.75rem; justify-items: start; padding: 2rem 0 1rem; }
+  .empty p { margin: 0; }
+  .empty-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+  .filters .count { margin-left: 0.25rem; color: inherit; opacity: 0.7; font-variant-numeric: tabular-nums; }
 </style>
