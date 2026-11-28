@@ -4,7 +4,8 @@ import logo from '../assets/logo-colaborha.webp';
 import { COMPANY_URL, DIAGNOSTICO_URL } from '../consts';
 const path = Astro.url.pathname;
 const links = [
-  { href: '/', label: 'Início', active: path === '/' },
+  // Em telas muito estreitas o "Início" sai: o logo já leva à home.
+  { href: '/', label: 'Início', active: path === '/', hideXs: true },
   { href: '/blog/', label: 'Artigos', active: path.startsWith('/blog') },
   { href: COMPANY_URL, label: 'Conheça a ColaboRHa', active: false, external: true },
 ];
@@ -20,7 +21,7 @@ const links = [
     </a>
     <nav aria-label="Principal">
       {links.map((l) => (
-        <a href={l.href} class:list={['nav-link', { active: l.active, 'hide-sm': l.external }]} aria-current={l.active ? 'page' : undefined} rel={l.external ? 'noopener' : undefined}>{l.label}</a>
+        <a href={l.href} class:list={['nav-link', { active: l.active, 'hide-sm': l.external, 'hide-xs': l.hideXs }]} aria-current={l.active ? 'page' : undefined} rel={l.external ? 'noopener' : undefined}>{l.label}</a>
       ))}
     </nav>
     <a href={DIAGNOSTICO_URL} class="btn btn-primary btn-sm" rel="noopener">
@@ -60,6 +61,10 @@ const links = [
   }
   .nav-link:hover { background: var(--surface); color: var(--navy); }
   .nav-link.active { color: var(--navy); }
+  /* Toque: links do menu com altura mínima de 44px. */
+  @media (pointer: coarse) {
+    .nav-link { min-height: 44px; display: inline-flex; align-items: center; }
+  }
   .show-sm { display: none; }
   @media (max-width: 640px) {
     .inner { gap: 0.5rem; }
@@ -68,5 +73,8 @@ const links = [
     .nav-link { padding: 0.5rem; }
     .hide-sm { display: none; }
     .show-sm { display: inline; }
+  }
+  @media (max-width: 400px) {
+    .hide-xs { display: none; }
   }
 </style>
