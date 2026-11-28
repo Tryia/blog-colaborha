@@ -42,7 +42,7 @@ Conteúdo escrito do ponto de vista de quem faz a operação mensal de benefíci
 - Nome sempre **ColaboRHa** ("RH" maiúsculo).
 - Voz do site institucional: profissional e acolhedora, direta, frases curtas, sem juridiquês ("Tecnologia que agiliza. Pessoas que resolvem."; "Nós assumimos o operacional. Você assume a estratégia."). No blog, com didática: termo técnico explicado na primeira ocorrência.
 - Texto sem "cara de IA" (regras na skill `produzir-artigo`), incluindo nenhum travessão no meio de frase.
-- Identidade visual herdada de `colaborha.com.br` (ver `design-system/DESIGN.md`). Logo e favicon oficiais em `src/assets/` e `public/`.
+- Identidade visual herdada de `colaborha.com.br` (ver `DESIGN.md`). Logo e favicon oficiais em `src/assets/` e `public/`.
 - Não usar concorrentes (operadoras de vale e plataformas de benefícios) como fonte.
 
 ## Evidence on Hand

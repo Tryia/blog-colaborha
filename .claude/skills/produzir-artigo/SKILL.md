@@ -10,7 +10,7 @@ Cada arquivo Markdown em `src/content/blog/` é um artigo. Modelos aprovados de 
 - `src/content/blog/novas-regras-do-pat-o-que-o-rh-precisa-revisar.md` — artigo **adaptado de fonte externa**.
 - `src/content/blog/o-que-e-bpo-de-beneficios.md` — artigo **original** (conhecimento da ColaboRHa).
 
-Campos aceitos: `src/content.config.ts`. Categorias: `src/consts.ts`. Visual: `design-system/DESIGN.md`.
+Campos aceitos: `src/content.config.ts`. Categorias: `src/consts.ts`. Visual: `DESIGN.md` (raiz).
 
 ## O que a pessoa pode enviar
 
