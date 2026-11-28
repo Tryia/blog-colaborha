@@ -64,9 +64,24 @@ Há também o risco tributário. A Receita Federal pode questionar despesas lan�
 
 A Lei Complementar nº 224/2025 reduziu em 10% alguns incentivos fiscais federais, entre eles o do PAT. Pela orientação da Receita, a empresa passa a deduzir 90% do valor que poderia usar antes. A regra vale de 2026 a 2030 e continua restrita a quem é tributado pelo lucro real. Peça ao contábil para refazer a conta antes do fechamento do ano.
 
-## E para quem usa o cartão?
+## O que muda na prática
 
-A mudança protege o poder de compra do colaborador. O efeito mais visível pode ser outro: benefícios que antes vinham junto com o vale, como a academia, passarem a ter contrato separado ou mudarem de fornecedor. Se isso aconteceu na sua empresa, a explicação provavelmente está aqui.
+<section class="muda" aria-label="O que muda para o RH e para o colaborador">
+<div class="muda-col" data-lado="rh">
+
+### Para o RH
+
+O contrato de VR e VA precisa ser lido de novo: desconto, rebate, prazo de pagamento e qualquer vantagem paga pela operadora. Benefícios que vinham "de brinde" ganham contrato e orçamento próprios, e o incentivo fiscal de 2026 precisa ser recalculado.
+
+</div>
+<div class="muda-col" data-lado="colaborador">
+
+### Para o colaborador
+
+A mudança protege o poder de compra do vale. O efeito mais visível pode ser outro: benefícios que antes vinham junto com o cartão, como a academia, passarem a ter contrato separado ou mudarem de fornecedor. Se isso aconteceu na sua empresa, a explicação provavelmente está aqui.
+
+</div>
+</section>
 
 ## Checklist de revisão do contrato
 

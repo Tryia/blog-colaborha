@@ -265,6 +265,14 @@
       "description": "Bloco escuro com título em dois tons e o CTA de diagnóstico.",
       "html": "<div class=\"ds-cta-block\"><div><h2>Nós assumimos o operacional. <span>Você assume a estratégia.</span></h2></div><a class=\"ds-cta-btn\" href=\"#\">Solicitar diagnóstico gratuito</a></div>",
       "css": ".ds-cta-block { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px; padding: 48px; border-radius: 12px; background: #17304f; color: #fff; font-family: 'Instrument Sans', Arial, sans-serif; } .ds-label { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; color: rgba(255,255,255,.7); } .ds-cta-block h2 { margin: 0; max-width: 560px; font-size: 40px; font-weight: 400; line-height: 1.08; letter-spacing: -.01em; } .ds-cta-block h2 span { opacity: .6; } .ds-cta-btn { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 8px; background: #8acb1a; color: #17304f; font-weight: 500; text-decoration: none; transition: background-color 150ms; } .ds-cta-btn:hover { background: #75ac16; }"
+    },
+    {
+      "name": "O que muda na prática",
+      "kind": "custom",
+      "refersTo": "muda",
+      "description": "Assinatura do blog: RH e colaborador lado a lado.",
+      "html": "<section class=\"ds-muda\"><div class=\"ds-muda-col\"><h3>Para o RH</h3><p>O contrato de VR e VA precisa ser lido de novo: desconto, rebate e prazo de pagamento.</p></div><div class=\"ds-muda-col is-colab\"><h3>Para o colaborador</h3><p>A mudança protege o poder de compra do vale.</p></div></section>",
+      "css": ".ds-muda { display: grid; grid-template-columns: 1fr 1fr; max-width: 640px; border: 1px solid rgba(23,48,79,.1); border-radius: 12px; overflow: hidden; font-family: 'Instrument Sans', Arial, sans-serif; color: #17304f; } .ds-muda-col { padding: 24px; } .ds-muda-col + .ds-muda-col { border-left: 1px solid rgba(23,48,79,.1); } .ds-muda-col.is-colab { background: #f1f5f9; } .ds-muda h3 { margin: 0 0 12px; font-size: 14px; font-weight: 500; } .ds-muda h3::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 9999px; background: #75ac16; } .ds-muda p { margin: 0; font-size: 16px; line-height: 1.6; }"
     }
   ],
   "narrative": {
@@ -319,7 +327,9 @@
       "Do reservar o acento (#8acb1a) para uma única ação por tela, sempre com texto tinta.",
       "Do separar superfícies com borda 1px em tinta a 10% ou com troca para superfície #f1f5f9.",
       "Do manter o corpo do artigo em 18px, coluna de ~42rem, hifenizado; justificado só a partir de 640px.",
-      "Do dar crédito à foto embaixo de toda capa (autor e licença) e usar capas 16:9 nos cards."
+      "Do dar crédito à foto embaixo de toda capa (autor e licença) e usar capas 16:9 nos cards.",
+      "Do escolher capas que mostrem o benefício ou a rotina concreta do tema, nunca uma reunião genérica de terno.",
+      "Do usar o bloco \"O que muda na prática\" quando o assunto afeta RH e colaborador."
     ],
     "donts": [
       "Don't usar sombras em cards, botões ou blocos (The Flat Desk Rule).",

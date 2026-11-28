@@ -23,13 +23,24 @@ Na prática, o serviço cobre o ciclo mensal de cada benefício. Inclusões, exc
 
 A conferência de fatura é onde mais aparece dinheiro perdido. Colaborador desligado que continua no plano, dependente que saiu e não foi excluído, cobrança em duplicidade. Sem alguém olhando linha por linha, esses valores passam.
 
-## O que muda para o RH
+## O que muda na prática
+
+<section class="muda" aria-label="O que muda para o RH e para o colaborador">
+<div class="muda-col" data-lado="rh">
+
+### Para o RH
 
 O tempo que ia para portal de operadora e planilha volta para o trabalho que só o RH faz: contratação, desenvolvimento, clima, política de benefícios. A operação continua acontecendo, com uma pessoa responsável por ela e um processo que não depende de quem está de férias.
 
-## O que muda para o colaborador
+</div>
+<div class="muda-col" data-lado="colaborador">
+
+### Para o colaborador
 
 A dúvida sobre o benefício passa a ter um canal próprio. Em vez de esperar o RH ter um tempo livre para descobrir por que o dependente ainda não aparece no plano, o colaborador fala com quem cuida disso todos os dias.
+
+</div>
+</section>
 
 ## Quando faz sentido terceirizar
 

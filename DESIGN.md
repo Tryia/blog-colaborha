@@ -290,8 +290,11 @@ Discretos até o momento da ação.
 ### Article Reading Column (signature)
 A coluna do artigo é o coração do blog. Corpo 18px com entrelinha 1.7, justificado com hifenização; H2 em headline-sm com respiro de 2.5em acima; links sublinhados em acento (2px, offset 3px) que viram tinta no hover; marcadores de lista em acento-hover; citações em bloco superfície com 12px de raio, sem barra lateral; imagens internas com 12px. O selo "Baseado em" (superfície, 6px) abre o texto e a "Fonte original" fecha, acima da barra de compartilhamento.
 
+### "O que muda na prática" (signature)
+O componente que só este blog tem: RH e colaborador lado a lado, a promessa de falar com os dois públicos virando forma. Uma mesa com duas metades: borda 1px linha, raio 12px, divisor de 1px; a metade do RH em branco, a do colaborador em superfície. Cada metade abre com um rótulo em UI (14px/500) com ícone de traço em acento hover (pasta para o RH, pessoa para o colaborador) e texto em 16px, alinhado à esquerda. Duas colunas a partir de 640px; empilhado no celular. Vem sempre depois de um H2 "O que muda na prática" (ou equivalente) e aparece no máximo uma vez por artigo.
+
 ### Share Bar
-Rótulo em tinta suave + círculos de 44px com borda linha e ícone 18px (LinkedIn, WhatsApp, Facebook, X, Instagram, Copiar link). Hover inverte para tinta com ícone branco. Aparece abaixo dos metadados e no fim do artigo; mensagem de status ("Link copiado.") anunciada para leitores de tela.
+No topo do artigo, um único botão pílula "Compartilhar" (menu nativo do celular ou copiar link). No fim, a barra completa: rótulo em tinta suave + círculos de 44px com borda linha e ícone 18px (LinkedIn, WhatsApp, Facebook, X, Instagram, Copiar link). Hover inverte para tinta com ícone branco. Aparece abaixo dos metadados e no fim do artigo; mensagem de status ("Link copiado.") anunciada para leitores de tela.
 
 ### Footer CTA Block
 Bloco em tinta, raio 12px, padding fluido de 32 a 56px: título headline-md em dois tons (sem label acima), texto de apoio em branco a 75% e o botão de acento alinhado à base à direita (quebra para baixo no celular).
@@ -304,6 +307,8 @@ Bloco em tinta, raio 12px, padding fluido de 32 a 56px: título headline-md em d
 - **Do** separar superfícies com borda 1px em tinta a 10% ou com troca para superfície #f1f5f9.
 - **Do** manter o corpo do artigo em 18px, coluna de ~42rem, hifenizado; justificado só a partir de 640px.
 - **Do** dar crédito à foto embaixo de toda capa (autor e licença) e usar capas 16:9 nos cards.
+- **Do** escolher capas que mostrem o benefício ou a rotina concreta do tema (refeição do dia a dia, transporte, consulta, documento ou fatura sem dados legíveis), nunca uma reunião genérica de terno.
+- **Do** usar o bloco "O que muda na prática" quando o assunto afeta RH e colaborador.
 
 ### Don't:
 - **Don't** usar sombras em cards, botões ou blocos (The Flat Desk Rule).
