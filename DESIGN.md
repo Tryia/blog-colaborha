@@ -209,7 +209,7 @@ Paleta institucional da ColaboRHa, com um único acento e neutros derivados da t
 Seleção de texto em acento a 35% com texto tinta; `caret-color` e `accent-color` em tinta.
 
 ### Named Rules
-**The One Voice Rule.** O acento aparece em uma única ação por tela. Se dois botões verdes disputam a mesma dobra, um deles vira contorno.
+**The One Voice Rule.** O acento aparece em uma única ação por tela. Se dois botões verdes disputam a mesma dobra, um deles vira contorno. Na prática: quando o bloco de CTA do rodapé entra na tela, o botão do header passa a contorno.
 
 **The No Black Rule.** Nenhum preto puro nem cinza neutro: todo tom escuro ou de apoio deriva da tinta (#17304f) por opacidade.
 
@@ -281,6 +281,7 @@ Discretos até o momento da ação.
 - **Shadow Strategy:** nenhuma (ver Elevation & Depth).
 - **Border:** 1px linha; no hover escurece para tinta a 25%, a imagem amplia 3% em 600ms e a seta de "Ler artigo" anda 3px.
 - **Internal Padding:** 24px; 40px no card em destaque.
+- **Link:** o título é o link e se estende sobre o card inteiro (stretched link); a foto tem `alt` vazio e "Ler artigo" é decorativo. Foco por teclado desenha o contorno no card.
 
 ### Navigation
 - **Header:** logo oficial + divisor + "Blog"; links 14px em tinta suave que ficam tinta com fundo superfície no hover; página atual em tinta. CTA de acento pequeno à direita.
@@ -290,6 +291,12 @@ Discretos até o momento da ação.
 ### Article Reading Column (signature)
 A coluna do artigo é o coração do blog. Corpo 18px com entrelinha 1.7, justificado com hifenização; H2 em headline-sm com respiro de 2.5em acima; links sublinhados em acento (2px, offset 3px) que viram tinta no hover; marcadores de lista em acento-hover; citações em bloco superfície com 12px de raio, sem barra lateral; imagens internas com 12px. O selo "Baseado em" (superfície, 6px) abre o texto e a "Fonte original" fecha, acima da barra de compartilhamento.
 
+### Article Opening
+Ordem fixa no topo do artigo, toda no eixo da coluna de texto (42rem, centralizada): migalhas, H1, linha de apoio, metadados, **Em resumo** e a fila de ferramentas. O **Em resumo** é um bloco em superfície, raio 12px, com rótulo em UI (14px/500) e 2 ou 3 itens em 16px com marcador acento hover: a resposta antes da capa, inclusive no celular. A fila de ferramentas tem duas pílulas de 44px com borda linha: "Compartilhar" (menu nativo ou copiar link) e, quando o artigo tem 3 ou mais H2, "Neste artigo · N seções", um sumário recolhível com links para as seções.
+
+### Empty State
+Quando um filtro não tem artigos: título em headline-sm, uma linha de apoio em tinta suave e duas ações (botão escuro "Ver todos os artigos" e botão contorno "Diagnóstico gratuito"), alinhados à esquerda. Filtros e atalhos de categoria só listam assuntos com artigo, com a contagem; com menos de dois assuntos, não aparecem.
+
 ### "O que muda na prática" (signature)
 O componente que só este blog tem: RH e colaborador lado a lado, a promessa de falar com os dois públicos virando forma. Uma mesa com duas metades: borda 1px linha, raio 12px, divisor de 1px; a metade do RH em branco, a do colaborador em superfície. Cada metade abre com um rótulo em UI (14px/500) com ícone de traço em acento hover (pasta para o RH, pessoa para o colaborador) e texto em 16px, alinhado à esquerda. Duas colunas a partir de 640px; empilhado no celular. Vem sempre depois de um H2 "O que muda na prática" (ou equivalente) e aparece no máximo uma vez por artigo.
 
@@ -297,7 +304,7 @@ O componente que só este blog tem: RH e colaborador lado a lado, a promessa de 
 No topo do artigo, um único botão pílula "Compartilhar" (menu nativo do celular ou copiar link). No fim, a barra completa: rótulo em tinta suave + círculos de 44px com borda linha e ícone 18px (LinkedIn, WhatsApp, Facebook, X, Instagram, Copiar link). Hover inverte para tinta com ícone branco. Aparece abaixo dos metadados e no fim do artigo; mensagem de status ("Link copiado.") anunciada para leitores de tela.
 
 ### Footer CTA Block
-Bloco em tinta, raio 12px, padding fluido de 32 a 56px: título headline-md em dois tons (sem label acima), texto de apoio em branco a 75% e o botão de acento alinhado à base à direita (quebra para baixo no celular).
+Bloco em tinta, raio 12px, padding fluido de 32 a 56px: título headline-md em dois tons (sem label acima), com texto ligado à categoria do artigo, texto de apoio em branco a 75% e o botão de acento alinhado à base à direita (quebra para baixo no celular).
 
 ## Do's and Don'ts
 

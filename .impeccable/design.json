@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T13:05:00-03:00",
+  "generatedAt": "2026-11-28T13:40:00-03:00",
   "title": "Design System: Blog ColaboRHa",
   "extensions": {
     "colorMeta": {
@@ -288,7 +288,7 @@
     "rules": [
       {
         "name": "The One Voice Rule",
-        "body": "O acento aparece em uma única ação por tela. Se dois botões verdes disputam a mesma dobra, um deles vira contorno.",
+        "body": "O acento aparece em uma única ação por tela. Se dois botões verdes disputam a mesma dobra, um deles vira contorno. Na prática: quando o bloco de CTA do rodapé entra na tela, o botão do header passa a contorno.",
         "section": "colors"
       },
       {

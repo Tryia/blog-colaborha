@@ -7,12 +7,11 @@ interface Props { post: CollectionEntry<'blog'>; featured?: boolean; headingLeve
 // headingLevel 2 quando o card vem logo abaixo do H1 (ex.: destaque da home, lista de artigos), para manter a hierarquia de títulos.
 const { post, featured = false, headingLevel = 3 } = Astro.props;
 const Heading = headingLevel === 2 ? 'h2' : 'h3';
-// O link do card é nomeado pelo título (leitor de tela não lê a foto, a data e a descrição como nome do link).
-const titleId = `t-${post.id}${featured ? '-destaque' : ''}`;
+// O link é o próprio título e se estende sobre o card ("stretched link"): o nome do link é o título, igual ao texto visível.
 const { title, description, pubDate, category, cover, coverFocus } = post.data;
 ---
 <article class:list={['card', { featured }]} data-category={slugify(category)}>
-  <a href={`/blog/${post.id}/`} class="link" aria-labelledby={titleId}>
+  <div class="link">
     <div class="media">
       <Image
         src={cover}
@@ -30,17 +29,22 @@ const { title, description, pubDate, category, cover, coverFocus } = post.data;
         {post.data.draft && <span class="tag draft">Rascunho</span>}
         <span class="caption muted"><FormattedDate date={pubDate} /></span>
       </div>
-      <Heading id={titleId} class:list={[featured ? 'text-headline-md' : 'title']}>{title}</Heading>
+      <Heading class:list={[featured ? 'text-headline-md' : 'title']}><a href={`/blog/${post.id}/`} class="stretched">{title}</a></Heading>
       <p class="muted desc">{description}</p>
-      <span class="more">Ler artigo <span aria-hidden="true">→</span></span>
+      <span class="more" aria-hidden="true">Ler artigo <span>→</span></span>
     </div>
-  </a>
+  </div>
 </article>
 <style>
-  .card { border-radius: var(--radius-card); border: 1px solid var(--navy-line); background: var(--white); overflow: hidden; transition: border-color var(--fast); }
+  .card { position: relative; border-radius: var(--radius-card); border: 1px solid var(--navy-line); background: var(--white); overflow: hidden; transition: border-color var(--fast); }
   .card:hover { border-color: var(--navy-line-strong); }
   .card[hidden] { display: none; }
-  .link { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; }
+  .link { display: flex; flex-direction: column; height: 100%; }
+  .stretched { color: inherit; text-decoration: none; }
+  .stretched::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .stretched:focus-visible { outline: none; }
+  .card:has(.stretched:focus-visible) { outline: 2px solid var(--navy); outline-offset: 3px; }
+  .meta .tag { position: relative; }
   .media { aspect-ratio: 16 / 9; background: var(--surface); overflow: hidden; }
   .media img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
   .body { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.5rem; flex: 1; }
