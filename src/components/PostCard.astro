@@ -41,7 +41,6 @@ const { title, description, pubDate, category, cover, coverAlt, coverFocus } = p
   .link { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; }
   .media { aspect-ratio: 16 / 9; background: var(--surface); overflow: hidden; }
   .media img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
-  .card:hover .media img { transform: scale(1.03); }
   .body { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.5rem; flex: 1; }
   .meta { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
   .draft { background: #fef3c7; border-color: #fcd34d; color: #78350f; }
@@ -49,7 +48,11 @@ const { title, description, pubDate, category, cover, coverAlt, coverFocus } = p
   .desc { margin: 0; font-size: var(--text-ui-lg); line-height: 1.55; }
   .more { margin-top: auto; padding-top: 0.5rem; font-size: var(--text-ui); font-weight: 500; }
   .more span { display: inline-block; transition: transform var(--fast); }
-  .card:hover .more span { transform: translateX(3px); }
+  /* Movimento só com mouse e sem preferência por movimento reduzido; a borda escura continua indicando o hover. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .card:hover .media img { transform: scale(1.03); }
+    .card:hover .more span { transform: translateX(3px); }
+  }
 
   @media (min-width: 900px) {
     .featured .link { flex-direction: row; }

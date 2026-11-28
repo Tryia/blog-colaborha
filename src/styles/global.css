@@ -44,6 +44,9 @@
 @media (min-width: 1024px) {
   :root { --section-y: 8rem; }
 }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -62,7 +65,9 @@ body {
 main { flex: 1; }
 a { color: inherit; }
 img { max-width: 100%; height: auto; display: block; }
-h1, h2, h3, h4 { font-weight: 400; margin: 0; text-wrap: balance; }
+h1, h2, h3, h4 { font-weight: 400; margin: 0; text-wrap: balance; overflow-wrap: break-word; }
+/* Palavras ou URLs longas (ex.: nome de fonte sem título) quebram em vez de vazar da coluna. */
+.prose, .caption { overflow-wrap: anywhere; }
 p { text-wrap: pretty; }
 /* Foco por teclado (igual ao colaborha.com.br): tinta sobre claro, acento sobre fundo escuro. */
 :focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }

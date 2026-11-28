@@ -9,7 +9,7 @@ const posts = await getPosts();
 <BaseLayout title="Artigos" description="Todos os artigos do Blog ColaboRHa sobre benefícios, saúde, legislação, gestão de RH e custos.">
   <section class="container head">
     <h1 class="text-headline-lg">Tudo sobre benefícios corporativos. <span class="soft">Filtre pelo assunto que importa agora.</span></h1>
-    <div class="filters" role="group" aria-label="Filtrar por categoria">
+    <div class="filters" role="group" aria-label="Filtrar por categoria" hidden data-filters>
       <button type="button" data-filter="todas" aria-pressed="true">Todas</button>
       {CATEGORIES.map((c) => <button type="button" data-filter={slugify(c)} aria-pressed="false">{c}</button>)}
     </div>
@@ -20,6 +20,7 @@ const posts = await getPosts();
   </section>
 </BaseLayout>
 <script>
+  document.querySelector('[data-filters]')?.removeAttribute('hidden');
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
   const cards = document.querySelectorAll<HTMLElement>('#posts [data-category]');
   const empty = document.getElementById('empty')!;
@@ -46,13 +47,15 @@ const posts = await getPosts();
     })
   );
 
+  // Categoria inválida na URL: mostra todas em vez de uma lista vazia.
   const initial = new URLSearchParams(location.search).get('categoria');
-  if (initial) apply(initial);
+  if (initial && [...buttons].some((b) => b.dataset.filter === initial)) apply(initial);
 </script>
 <style>
   .head { padding-top: clamp(3rem, 6vw, 5rem); padding-bottom: 2.5rem; }
   .head h1 { max-width: 52rem; }
-  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+  .filters:not([hidden]) { display: flex; }
+  .filters { flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
   .filters button {
     font: inherit; font-size: var(--text-ui); padding: 0.5rem 1rem; cursor: pointer;
     border-radius: 9999px; border: 1px solid var(--navy-line); background: var(--white); color: var(--navy-soft);
