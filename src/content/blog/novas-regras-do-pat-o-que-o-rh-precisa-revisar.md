@@ -1,5 +1,6 @@
 ---
 title: "Novas regras do PAT: o que o RH precisa revisar no vale-refeição e no vale-alimentação"
+seoTitle: "Novas regras do PAT: o que o RH precisa revisar no VR e VA"
 description: "O Decreto 12.712/2025 proibiu o rebate, limitou as taxas das operadoras e restringiu o VR e o VA à alimentação. Veja o que revisar nos contratos."
 pubDate: 2026-11-29
 category: "Legislação e Compliance"

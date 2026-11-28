@@ -12,6 +12,8 @@ const blog = defineCollection({
     z
       .object({
         title: z.string(),
+        // Título para o Google quando o title passa de 60 caracteres (opcional).
+        seoTitle: z.string().max(60, 'seoTitle deve ter até 60 caracteres.').optional(),
         description: z.string(),
         pubDate: z.coerce.date(),
         updatedDate: z.coerce.date().optional(),

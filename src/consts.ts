@@ -1,6 +1,9 @@
 export const SITE_TITLE = 'Blog ColaboRHa';
+// Título da home (50 a 60 caracteres) e descrição padrão (120 a 160 caracteres).
+export const HOME_TITLE = 'Blog ColaboRHa | Benefícios corporativos sem complicação';
 export const SITE_DESCRIPTION =
-  'Benefícios corporativos sem complicação: conteúdo para quem cuida do RH e para quem usa os benefícios no dia a dia.';
+  'Saúde, odonto, PAT, VT, seguros e reajustes explicados sem complicação, para quem cuida do RH e para quem usa os benefícios no dia a dia.';
+export const DEFAULT_OG_IMAGE = '/og-default.png';
 export const COMPANY_URL = 'https://colaborha.com.br/';
 export const DIAGNOSTICO_URL = 'https://colaborha.com.br/#diagnostico';
 

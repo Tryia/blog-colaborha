@@ -2,13 +2,51 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION, type Category } from '../consts';
+import { SITE_TITLE, SITE_DESCRIPTION, HOME_TITLE, DEFAULT_OG_IMAGE, COMPANY_URL, type Category } from '../consts';
 
-interface Props { title?: string; description?: string; image?: string; type?: 'website' | 'article'; noindex?: boolean; category?: Category; }
-const { title, description = SITE_DESCRIPTION, image, type = 'website', noindex = false, category } = Astro.props;
-const fullTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  category?: Category;
+  article?: { published: Date; modified?: Date; section: string; tags?: string[] };
+}
+const { title, description = SITE_DESCRIPTION, image, imageAlt, type = 'website', noindex = false, category, article } = Astro.props;
+
+// Título no Google com até 60 caracteres: tenta "Título | Blog ColaboRHa", depois "Título | ColaboRHa", depois só o título.
+const withSuffix = (t: string) => [`${t} | ${SITE_TITLE}`, `${t} | ColaboRHa`, t].find((c) => c.length <= 60) ?? t;
+const fullTitle = title ? withSuffix(title) : HOME_TITLE;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = image ? new URL(image, Astro.site).href : undefined;
+const ogImage = new URL(image ?? DEFAULT_OG_IMAGE, Astro.site).href;
+const ogImageAlt = image ? (imageAlt ?? title ?? SITE_TITLE) : 'Blog ColaboRHa: benefícios corporativos, sem complicação';
+
+// Organization + WebSite: ajudam o Google a entender a marca (logo, nome do site).
+const siteUrl = new URL('/', Astro.site).href;
+const siteLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${COMPANY_URL}#organization`,
+      name: 'ColaboRHa',
+      url: COMPANY_URL,
+      logo: new URL('/logo-colaborha.webp', Astro.site).href,
+      description: 'Consultoria de BPO de benefícios corporativos: saúde, odonto, PAT, VT e seguros.',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}#website`,
+      name: SITE_TITLE,
+      url: siteUrl,
+      inLanguage: 'pt-BR',
+      description: SITE_DESCRIPTION,
+      publisher: { '@id': `${COMPANY_URL}#organization` },
+    },
+  ],
+};
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -21,15 +59,27 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE_TITLE} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="pt_BR" />
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    {article && <meta property="article:published_time" content={article.published.toISOString()} />}
+    {article && <meta property="article:modified_time" content={(article.modified ?? article.published).toISOString()} />}
+    {article && <meta property="article:section" content={article.section} />}
+    {article?.tags?.map((t) => <meta property="article:tag" content={t} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />
     <slot name="head" />
   </head>
   <body>

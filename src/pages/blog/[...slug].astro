@@ -18,7 +18,7 @@ const { post, all } = Astro.props;
 const { Content, headings } = await render(post);
 // Sumário só quando o artigo tem seções suficientes para navegar.
 const sections = headings.filter((h) => h.depth === 2);
-const { title, description, pubDate, updatedDate, category, author, cover, coverAlt, coverCredit, sourceName, sourceUrl, draft, summary } = post.data;
+const { title, seoTitle, description, pubDate, updatedDate, category, author, cover, coverAlt, coverCredit, sourceName, sourceUrl, draft, summary, tags } = post.data;
 const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
 const shareImage = await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 
@@ -38,13 +38,16 @@ const jsonLd = {
   datePublished: pubDate.toISOString(),
   dateModified: (updatedDate ?? pubDate).toISOString(),
   author: { '@type': 'Organization', name: author },
-  publisher: { '@type': 'Organization', name: 'ColaboRHa', logo: { '@type': 'ImageObject', url: new URL('/logo-colaborha.webp', Astro.site).href } },
+  publisher: { '@id': 'https://colaborha.com.br/#organization' },
+  inLanguage: 'pt-BR',
+  articleSection: category,
+  keywords: tags.join(', '),
   mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
   image: new URL(shareImage.src, Astro.site).href,
   isPartOf: { '@type': 'Blog', name: SITE_TITLE },
 };
 ---
-<BaseLayout title={title} description={description} image={shareImage.src} type="article" category={category}>
+<BaseLayout title={seoTitle ?? title} description={description} image={shareImage.src} imageAlt={coverAlt} type="article" category={category} article={{ published: pubDate, modified: updatedDate, section: category, tags }}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
   <article>
     <header class="container head">

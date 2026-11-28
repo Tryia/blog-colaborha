@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://blog.colaborha.com.br/sitemap.xml
 Sitemap: https://blog.colaborha.com.br/sitemap-index.xml
