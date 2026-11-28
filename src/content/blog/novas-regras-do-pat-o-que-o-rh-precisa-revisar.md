@@ -12,6 +12,10 @@ coverCredit:
   license: "Unsplash License"
 sourceName: "Mundo RH: Novas regras do PAT exigem atenção do RH aos benefícios"
 sourceUrl: "https://mundorh.com.br/novas-regras-do-pat-exigem-atencao-do-rh-aos-beneficios/"
+summary:
+  - "O Decreto 12.712/2025 proibiu o rebate e limitou a taxa cobrada dos estabelecimentos a 3,6%."
+  - "VR e VA só podem pagar alimentação. Academia, farmácia e outros benefícios precisam de contrato e orçamento próprios."
+  - "Sair do PAT não libera as práticas proibidas, e a multa vai de R$ 5 mil a R$ 50 mil."
 tags: ["pat", "vale-refeição", "vale-alimentação", "decreto 12.712", "compliance"]
 draft: true
 ---

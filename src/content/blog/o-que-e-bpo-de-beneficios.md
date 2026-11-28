@@ -10,6 +10,10 @@ coverCredit:
   name: "Vitaly Gariev / Unsplash"
   url: "https://unsplash.com/photos/woman-in-suit-reviews-document-with-man-nwmRGqPNu7M"
   license: "Unsplash License"
+summary:
+  - "BPO de benefícios é terceirizar a operação mensal de saúde, odonto, VR, VA, VT e seguros. Os contratos com as operadoras continuam com a empresa."
+  - "O serviço cobre movimentações, pedidos, conferência de faturas, atendimento ao colaborador e o acompanhamento do reajuste."
+  - "Faz sentido quando o RH gasta dias do mês com isso ou quando a empresa já pagou por quem não estava mais ativo."
 tags: ["bpo", "gestão de benefícios", "rh"]
 ---
 

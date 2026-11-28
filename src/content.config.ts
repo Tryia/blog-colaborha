@@ -27,6 +27,8 @@ const blog = defineCollection({
         // Fonte do artigo (quando adaptado de conteúdo externo).
         sourceName: z.string().optional(),
         sourceUrl: z.string().url().optional(),
+        // "Em resumo": 2 ou 3 frases com a resposta, mostradas logo abaixo da data.
+        summary: z.array(z.string().min(1)).min(2).max(3).optional(),
         tags: z.array(z.string()).default([]),
         // Rascunhos aparecem em `npm run dev`, mas nunca entram no site publicado.
         draft: z.boolean().default(false),

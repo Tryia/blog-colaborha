@@ -15,8 +15,10 @@ export async function getStaticPaths() {
 }
 
 const { post, all } = Astro.props;
-const { Content } = await render(post);
-const { title, description, pubDate, updatedDate, category, author, cover, coverAlt, coverCredit, sourceName, sourceUrl, draft } = post.data;
+const { Content, headings } = await render(post);
+// Sumário só quando o artigo tem seções suficientes para navegar.
+const sections = headings.filter((h) => h.depth === 2);
+const { title, description, pubDate, updatedDate, category, author, cover, coverAlt, coverCredit, sourceName, sourceUrl, draft, summary } = post.data;
 const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
 const shareImage = await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 
@@ -58,7 +60,21 @@ const jsonLd = {
         {updatedDate && <><span aria-hidden="true">·</span><span>atualizado em <FormattedDate date={updatedDate} /></span></>}
         <span aria-hidden="true">·</span><span>{minutes} min de leitura</span>
       </p>
-      <div class="share-top"><ShareCompact url={shareUrl} title={title} /></div>
+      {summary && (
+        <aside class="resumo" aria-labelledby="resumo-titulo">
+          <h2 id="resumo-titulo" class="resumo-titulo">Em resumo</h2>
+          <ul>{summary.map((item) => <li>{item}</li>)}</ul>
+        </aside>
+      )}
+      <div class="tools">
+        <ShareCompact url={shareUrl} title={title} />
+        {sections.length >= 3 && (
+          <details class="toc">
+            <summary>Neste artigo <span class="toc-count">{sections.length} seções</span></summary>
+            <ol>{sections.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </details>
+        )}
+      </div>
     </header>
 
     <figure class="container cover-fig">
@@ -98,7 +114,28 @@ const jsonLd = {
   .crumbs a { text-decoration: none; color: var(--navy-soft); }
   .crumbs a:hover { color: var(--navy); }
   .head h1 { margin-top: 1.25rem; margin-bottom: 0; }
-  .head .share-top { margin-top: 1.25rem; }
+  .resumo { margin-top: 1.5rem; padding: 1.25rem 1.5rem; border-radius: var(--radius-card); background: var(--surface); }
+  .resumo-titulo { font-size: var(--text-ui); font-weight: 500; line-height: 1.4; }
+  .resumo ul { margin: 0.625rem 0 0; padding-left: 1.125rem; display: grid; gap: 0.5rem; }
+  .resumo li { font-size: 1rem; line-height: 1.55; text-wrap: pretty; }
+  .resumo li::marker { color: var(--lime-dark); }
+  .head .tools { margin-top: 1.25rem; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.75rem; }
+  .toc { flex: 1 1 16rem; }
+  .toc summary {
+    display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1rem;
+    font-size: var(--text-ui); font-weight: 500; cursor: pointer; list-style: none;
+    border: 1px solid var(--navy-line); border-radius: 9999px;
+    transition: background-color var(--fast);
+  }
+  .toc summary::-webkit-details-marker { display: none; }
+  .toc summary::after { content: ""; width: 0.5rem; height: 0.5rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+  .toc[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+  .toc summary:hover { background: var(--surface); }
+  .toc-count { font-weight: 400; color: var(--navy-soft); }
+  .toc ol { margin: 0.75rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.375rem; font-size: var(--text-ui-lg); }
+  .toc ol a { color: var(--navy); text-decoration: none; }
+  .toc ol a:hover { text-decoration: underline; text-decoration-color: var(--lime); text-underline-offset: 3px; }
+  .toc li::marker { color: var(--navy-soft); }
   .container > :global(.share-end) { max-width: 42rem; margin: 3rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--navy-line); }
   .head .draft-note { display: block; margin-top: 1.25rem; margin-bottom: 0; padding: 0.5rem 0.875rem; border-radius: var(--radius-control); background: var(--draft-bg); color: var(--draft-text); }
   .head .lead { margin-top: 1.25rem; margin-bottom: 0; font-size: var(--text-body-lg); line-height: 1.6; }

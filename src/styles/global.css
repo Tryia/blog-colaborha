@@ -146,7 +146,7 @@ a.tag:hover { background: var(--surface); }
   .prose p, .prose li, .prose blockquote { text-align: justify; }
 }
 .prose .caption, .prose figcaption { text-align: left; hyphens: manual; }
-.prose h2 { font-size: var(--text-headline-sm); line-height: 1.15; letter-spacing: -0.005em; margin-top: 2.5em; }
+.prose h2 { scroll-margin-top: 5rem; font-size: var(--text-headline-sm); line-height: 1.15; letter-spacing: -0.005em; margin-top: 2.5em; }
 .prose h3 { font-size: var(--text-subhead); font-weight: 500; margin-top: 2em; }
 .prose strong { font-weight: 500; }
 .prose a { color: var(--navy); text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 2px; text-underline-offset: 3px; }
