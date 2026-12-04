@@ -24,10 +24,11 @@ Conteúdo escrito do ponto de vista de quem faz a operação mensal de benefíci
 ## Operating Context
 
 - Mantido por **uma pessoa**, que revisa e publica com ajuda de IA (Claude Code).
-- Artigos são arquivos Markdown em `src/content/blog/`, produzidos pelas skills locais `pesquisar-pautas` e `produzir-artigo` (`.claude/skills/`). Novos artigos entram como commit sem push; a pessoa revisa e publica.
+- Artigos são arquivos Markdown em `src/content/blog/`, produzidos pelas skills locais `pesquisar-pautas` e `produzir-artigo` (`.claude/skills/`). Feitos à mão, entram como commit sem push; a pessoa revisa e publica.
+- Todo artigo tem **no mínimo 1.500 palavras** e termina com "Perguntas frequentes". O `npm run build` roda antes o `npm run checar` e falha se um artigo publicado sair do padrão.
 - Rascunhos (`draft: true`) aparecem só no `npm run dev`.
 - Publicação: GitHub (`main`) → Cloudflare Pages, em `https://blog.colaborha.com.br`.
-- Automação diária: prevista, ainda não ativada.
+- Automação: tarefa agendada na nuvem (Claude Code) às terças e quintas, 7h (Brasília). Ela pesquisa a pauta (notícia forte ou o próximo item de `docs/pautas/perenes.md`), escreve o artigo e abre um pull request `artigo/<slug>`. Nada vai ao ar sem o merge da pessoa.
 
 ## Capabilities and Constraints
 
@@ -35,7 +36,7 @@ Conteúdo escrito do ponto de vista de quem faz a operação mensal de benefíci
 - Categorias fixas: Benefícios; Saúde e Bem-estar; Legislação e Compliance; Gestão de RH; Custos e Reajustes.
 - Todo artigo exige capa com licença livre (Unsplash, Pexels, Wikimedia Commons) e crédito; nunca imagem gerada por IA nem foto da fonte sem licença.
 - Português do Brasil.
-- Não decidido: newsletter, busca, páginas de categoria, automação agendada.
+- Não decidido: newsletter, busca, páginas de categoria.
 
 ## Brand Commitments
 
