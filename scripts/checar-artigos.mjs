@@ -33,6 +33,16 @@ function contarPalavras(corpo) {
   return (texto.match(/[\p{L}\p{N}]+(?:[-'’.,/][\p{L}\p{N}]+)*/gu) ?? []).length;
 }
 
+// Slugs publicados (draft diferente de true), para conferir os links internos.
+const publicados = new Set(
+  readdirSync(DIR)
+    .filter((f) => f.endsWith('.md'))
+    .filter((f) => !/^draft:\s*true\s*$/m.test(readFileSync(join(DIR, f), 'utf8')))
+    .map((f) => f.replace(/\.md$/, ''))
+);
+const MIN_LINKS = 2;
+const MAX_LINKS = 5;
+
 let erros = 0;
 const linhas = [];
 
@@ -67,6 +77,18 @@ for (const arquivo of arquivos) {
   if (travessoes.length) problemas.push(`${travessoes.length} linha(s) com travessão (—) fora de citação`);
 
   if (!/^## Perguntas frequentes\s*$/m.test(corpo)) problemas.push('falta a seção "## Perguntas frequentes"');
+
+  // Links internos: mínimo de 2 (ou todos os outros publicados, se houver menos), máximo de 5,
+  // e nenhum link para artigo inexistente ou em rascunho.
+  const slug = arquivo.replace(/\.md$/, '');
+  const alvos = [...new Set([...corpo.matchAll(/\]\(\/blog\/([a-z0-9-]+)\/?(?:#[^)]*)?\)/g)].map((x) => x[1]))].filter((s) => s !== slug);
+  const quebrados = alvos.filter((s) => !publicados.has(s));
+  if (quebrados.length) problemas.push(`link interno para artigo inexistente ou em rascunho: ${quebrados.join(', ')}`);
+  const outros = [...publicados].filter((s) => s !== slug).length;
+  const minimo = Math.min(MIN_LINKS, outros);
+  const validos = alvos.length - quebrados.length;
+  if (validos < minimo) problemas.push(`${validos} link(s) interno(s) para outros artigos (mínimo ${minimo})`);
+  if (validos > MAX_LINKS) problemas.push(`${validos} links internos para outros artigos (máximo ${MAX_LINKS})`);
 
   const status = problemas.length === 0 ? 'ok' : rascunho ? 'aviso (rascunho)' : 'ERRO';
   if (problemas.length && !rascunho) erros += problemas.length;

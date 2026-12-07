@@ -84,7 +84,9 @@ Não contam como conteúdo: a mesma ideia dita de novo com outras palavras, hist
 - **Resposta no começo.** O primeiro ou o segundo parágrafo responde a pergunta do título em 2 ou 3 frases que façam sentido sozinhas: é esse trecho que Google e IAs costumam extrair. O `summary` complementa, sem repetir.
 - **Subtítulos com as palavras que o RH busca.** Alguns `##` podem ser a própria pergunta que a pessoa digita ("Quem paga a coparticipação depois da demissão?"), desde que não sejam todos e não venham dois seguidos. Os demais são afirmativos e dizem o que a seção entrega.
 - **Tabela** sempre que houver comparação real (pelo menos 3 linhas e 2 colunas): Markdown simples, cabeçalho curto, sem negrito dentro.
-- **Links internos:** 1 a 3 links para outros artigos do blog que tratem de algo citado (`/blog/<slug>/`), no ponto do texto em que o assunto aparece. Só para artigos com `draft: false` na `main`.
+- **Links internos (obrigatório):** cada artigo publicado linka **pelo menos 2** outros artigos publicados do blog, ou todos os que existirem se houver menos de 2, e **no máximo 5**. Formato `[texto descritivo](/blog/<slug>/)`, no ponto do corpo em que o assunto aparece. Nunca em lista de "leia também", nunca só nas Perguntas frequentes, e o texto do link diz do que se trata (nada de "clique aqui" ou "neste artigo"). Só para artigos com `draft: false` na `main`.
+- **Links de volta:** depois de escrever o artigo novo, escolha **1 ou 2 artigos publicados** que tratem de assunto próximo e acrescente neles uma frase natural com link para o novo, no trecho em que o tema aparece. Inclua esses arquivos no mesmo commit e liste-os na entrega.
+- O `npm run checar` barra o build se um artigo publicado tiver menos links internos que o mínimo ou linkar um slug que não existe ou que ainda é rascunho.
 - **Ordem do fim:** `## O que muda na prática` (quando houver) → checklist (quando houver) → último parágrafo com a informação ou o próximo passo que ainda não foi dito → `## Perguntas frequentes`.
 
 ### Perguntas frequentes
