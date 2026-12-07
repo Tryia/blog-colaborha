@@ -17,7 +17,10 @@ import { COMPANY_URL, CONTATO_URL, DIAGNOSTICO_URL, CONTACT_EMAIL, WHATSAPP_NUMB
       <li class="channel">
         <h2 class="channel-title">E-mail</h2>
         <p class="muted">Para dúvidas sobre um artigo, sugestões de tema e correções.</p>
+        <!-- email_off: a Cloudflare não reescreve este e-mail (evita o link /cdn-cgi/ e o script extra só no blog). -->
+        <Fragment set:html="<!--email_off-->" />
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        <Fragment set:html="<!--/email_off-->" />
       </li>
       <li class="channel">
         <h2 class="channel-title">WhatsApp</h2>
