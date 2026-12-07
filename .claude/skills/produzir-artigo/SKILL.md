@@ -1,6 +1,6 @@
 ---
 name: produzir-artigo
-description: Escreve e prepara artigos para o Blog ColaboRHa (benefícios corporativos, RH, saúde, PAT, VT, seguros, legislação e custos), a partir de uma URL de fonte ou de um tema, no padrão de estrutura, tom, fontes e imagens do blog, incluindo a busca de capa com licença livre (Unsplash, Pexels, Wikimedia Commons). Use sempre que pedirem um artigo, post ou conteúdo novo para este blog, inclusive quando a pessoa colar só uma URL ou citar só um tema.
+description: Escreve e prepara artigos para o Blog ColaboRHa (benefícios corporativos, RH, saúde, PAT, VT, seguros, legislação e custos), a partir de uma URL de fonte ou de um tema, no padrão de estrutura, tom, fontes e imagens do blog, incluindo a busca de capa com licença livre (Unsplash, Pexels, Pixabay, Wikimedia Commons). Use sempre que pedirem um artigo, post ou conteúdo novo para este blog, inclusive quando a pessoa colar só uma URL ou citar só um tema.
 ---
 
 # Produzir artigo: Blog ColaboRHa
@@ -155,9 +155,9 @@ Nunca invente nem suponha:
 **Não use imagens geradas por IA.** Siga esta ordem:
 
 1. **Fotos da própria ColaboRHa,** quando a pessoa fornecer.
-2. **Unsplash ou Pexels** (licença gratuita):
-   - Busque pelas páginas públicas: `https://unsplash.com/s/photos/<termo-em-ingles>` e `https://www.pexels.com/search/<termo>/`. Não use endpoints internos ou não oficiais.
-   - **Abra a página individual da foto** e confirme a licença: no Unsplash, "Free to use under the Unsplash License"; **recuse Unsplash+**. No Pexels, "Free to use".
+2. **Unsplash, Pexels ou Pixabay** (licença gratuita):
+   - Busque pelas páginas públicas: `https://unsplash.com/s/photos/<termo-em-ingles>` e `https://www.pexels.com/search/<termo>/`. Não use endpoints internos ou não oficiais. Se a variável `PIXABAY_API_KEY` existir, busque também no Pixabay pela API (seção "Na nuvem").
+   - **Abra a página individual da foto** e confirme a licença: no Unsplash, "Free to use under the Unsplash License"; **recuse Unsplash+**. No Pexels, "Free to use". No Pixabay, toda foto da API está sob a Pixabay Content License.
    - **Baixe e olhe a imagem antes de usar.** Descarte se: não combinar com o texto; mostrar **logos ou marcas legíveis** (notebook, cartão de vale, fachada); tiver texto em outro idioma em destaque; mostrar cartões de benefício de marcas reais; parecer cena de outro contexto (ex.: entrevista de emprego para um artigo sobre faturas — só se não houver opção melhor).
    - Prefira **paisagem** e a **coisa concreta do tema**: refeição do dia a dia (VR/VA/PAT), transporte público (VT), consulta, exame ou farmácia (saúde), dentista (odonto), papelada, fatura ou planilha sem dados legíveis (custos, BPO). Evite reunião genérica de pessoas de terno: diz "consultoria", não "benefício".
 3. **Wikimedia Commons** ou outra fonte com licença livre (CC BY, CC BY-SA, domínio público), com autor e licença no crédito.
@@ -170,13 +170,18 @@ Nunca invente nem suponha:
 
 As páginas de busca do Unsplash e do Pexels barram acesso automático vindo da nuvem (verificação anti-robô, erro 401 ou 403). Na rotina, não tente essas páginas: busque pelas APIs oficiais, nesta ordem, com termos em inglês.
 
-1. **Pexels API**, quando a variável de ambiente `PEXELS_API_KEY` existir:
+Se uma API responder com erro de chave (400, 401 ou 403) ou não trouxer foto que sirva, passe para a próxima da lista. Isso não é bloqueio de rede e não é motivo para parar. Nunca escreva uma chave em arquivo, commit, PR ou resumo.
+
+1. **Pixabay API**, quando a variável de ambiente `PIXABAY_API_KEY` existir:
+   `curl -s "https://pixabay.com/api/?key=$PIXABAY_API_KEY&q=<termo+com+mais>&image_type=photo&orientation=horizontal&safesearch=true&min_width=1200&per_page=20"`
+   Cada resultado (`hits`) traz `pageURL` (página da foto, vai em `coverCredit.url`), `user` (vai em `coverCredit.name`, com " / Pixabay") e `largeImageURL` (até 1.280 px de largura: baixe esta). Toda foto da API está sob a Pixabay Content License. O Pixabay proíbe usar as URLs deles direto no site, por isso a foto sempre vai baixada para `src/assets/blog/`. Faça poucas buscas, no máximo umas 10 por artigo: a API pede uso moderado.
+2. **Pexels API**, quando a variável de ambiente `PEXELS_API_KEY` existir (o Pexels suspendeu a emissão de chaves novas; hoje o ambiente não tem esta):
    `curl -s -H "Authorization: $PEXELS_API_KEY" "https://api.pexels.com/v1/search?query=<termo>&orientation=landscape&per_page=15"`
-   Cada resultado traz `id`, `url` (página da foto, vai em `coverCredit.url`) e `photographer` (vai em `coverCredit.name`, com " / Pexels"). Toda foto da API está sob a Pexels License. Baixe pelo formato de "Como salvar". Nunca escreva a chave em arquivo, commit ou PR.
-2. **Wikimedia Commons API**, sem chave (mande o cabeçalho `User-Agent: BlogColaborhaBot/1.0 (https://blog.colaborha.com.br)`):
+   Cada resultado traz `id`, `url` (página da foto, vai em `coverCredit.url`) e `photographer` (vai em `coverCredit.name`, com " / Pexels"). Toda foto da API está sob a Pexels License. Baixe pelo formato de "Como salvar".
+3. **Wikimedia Commons API**, sem chave (mande o cabeçalho `User-Agent: BlogColaborhaBot/1.0 (https://blog.colaborha.com.br)`):
    `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=filetype:bitmap%20<termo>&gsrnamespace=6&gsrlimit=20&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=1800&format=json`
    A licença está em `extmetadata.LicenseShortName` e o autor em `extmetadata.Artist`. Aceite só domínio público, CC0, CC BY e CC BY-SA. Baixe pelo `thumburl` e use o `descriptionurl` no crédito.
-3. **Openverse API**, sem chave: `https://api.openverse.org/v1/images/?q=<termo>&license=cc0,pdm,by,by-sa&aspect_ratio=wide&page_size=20`. Use `license`, `creator` e `foreign_landing_url` no crédito e descarte imagens com menos de 1.200 px de largura.
+4. **Openverse API**, sem chave: `https://api.openverse.org/v1/images/?q=<termo>&license=cc0,pdm,by,by-sa&aspect_ratio=wide&page_size=20`. Use `license`, `creator` e `foreign_landing_url` no crédito e descarte imagens com menos de 1.200 px de largura.
 
 Em todos os casos, baixe e **olhe a imagem** antes de usar, com os mesmos critérios de descarte do item 2 acima. Fotos de arquivo histórico, ilustração antiga ou cena militar quase nunca servem para o tema do blog.
 
@@ -186,6 +191,7 @@ Baixe a versão grande e salve em `src/assets/blog/<slug>.jpg` (o Astro gera Web
 
 - Unsplash: `https://images.unsplash.com/photo-<id>?fm=jpg&q=80&w=1800&fit=crop`
 - Pexels: `https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&cs=tinysrgb&w=1800`
+- Pixabay: o `largeImageURL` que a API devolve (até 1.280 px de largura, suficiente para a capa)
 
 Preencha no frontmatter:
 
@@ -195,7 +201,7 @@ coverAlt: "Descrição do que realmente aparece na foto."
 coverCredit:
   name: "Nome do autor / Unsplash"
   url: "URL da página da foto"
-  license: "Unsplash License"   # ou "Pexels License", "CC BY 4.0", "Domínio público"
+  license: "Unsplash License"   # ou "Pexels License", "Pixabay Content License", "CC BY 4.0", "Domínio público"
 # opcional, se o corte 16:9 dos cards cortar o assunto:
 coverFocus: "50% 35%"
 ```
