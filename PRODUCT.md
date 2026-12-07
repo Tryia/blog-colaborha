@@ -34,7 +34,7 @@ Conteúdo escrito do ponto de vista de quem faz a operação mensal de benefíci
 
 - Astro 7, site estático, sem CMS. Home, lista com filtro por categoria, página de artigo, página `/design` (fora do índice), 404, sitemap, robots.txt, llms.txt.
 - Categorias fixas: Benefícios; Saúde e Bem-estar; Legislação e Compliance; Gestão de RH; Custos e Reajustes.
-- Todo artigo exige capa com licença livre (Unsplash, Pexels, Wikimedia Commons) e crédito; nunca imagem gerada por IA nem foto da fonte sem licença.
+- Todo artigo exige capa com licença livre (Unsplash, Pexels, Pixabay, Wikimedia Commons ou outra fonte com licença Creative Commons) e crédito; nunca imagem gerada por IA nem foto da fonte sem licença.
 - Português do Brasil.
 - Não decidido: newsletter, busca, páginas de categoria.
 
