@@ -8,6 +8,7 @@ import ShareButtons from '../../components/ShareButtons.astro';
 import ShareCompact from '../../components/ShareCompact.astro';
 import { SITE_TITLE, slugify } from '../../consts';
 import { getPosts } from '../../lib/posts';
+import { extractFaq } from '../../lib/faq';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -38,7 +39,13 @@ const jsonLd = {
   datePublished: pubDate.toISOString(),
   dateModified: (updatedDate ?? pubDate).toISOString(),
   author: { '@type': 'Organization', name: author },
-  publisher: { '@id': 'https://colaborha.com.br/#organization' },
+  // Nome e logo repetidos aqui (além do @id) para validadores que não juntam blocos JSON-LD.
+  publisher: {
+    '@type': 'Organization',
+    '@id': 'https://colaborha.com.br/#organization',
+    name: 'ColaboRHa',
+    logo: { '@type': 'ImageObject', url: new URL('/logo-colaborha.webp', Astro.site).href },
+  },
   inLanguage: 'pt-BR',
   articleSection: category,
   keywords: tags.join(', '),
@@ -46,9 +53,34 @@ const jsonLd = {
   image: new URL(shareImage.src, Astro.site).href,
   isPartOf: { '@type': 'Blog', name: SITE_TITLE },
 };
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+// Migalhas no schema: Blog ColaboRHa › Artigos › artigo (a categoria na tela é só um filtro, sem URL própria).
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: SITE_TITLE, item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: 'Artigos', item: new URL('/blog/', Astro.site).href },
+    { '@type': 'ListItem', position: 3, name: title, item: pageUrl },
+  ],
+};
+
+// FAQPage gerado da seção "Perguntas frequentes" do próprio artigo.
+const faq = extractFaq(post.body);
+const faqLd = faq.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+    }
+  : null;
 ---
 <BaseLayout title={seoTitle ?? title} description={description} image={shareImage.src} imageAlt={coverAlt} type="article" category={category} article={{ published: pubDate, modified: updatedDate, section: category, tags }}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(breadcrumbLd)} />
+  {faqLd && <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />}
   <article>
     <header class="container head">
       <nav class="crumbs caption" aria-label="Você está em">
