@@ -166,6 +166,20 @@ Nunca invente nem suponha:
 
 **Todo artigo precisa de capa.** O schema recusa artigo sem `cover`, `coverAlt` e `coverCredit`, e o build falha. Se nenhuma imagem servir, pare e peça uma foto à pessoa em vez de publicar com imagem errada.
 
+### Na nuvem (rotina agendada): busca pelas APIs
+
+As páginas de busca do Unsplash e do Pexels barram acesso automático vindo da nuvem (verificação anti-robô, erro 401 ou 403). Na rotina, não tente essas páginas: busque pelas APIs oficiais, nesta ordem, com termos em inglês.
+
+1. **Pexels API**, quando a variável de ambiente `PEXELS_API_KEY` existir:
+   `curl -s -H "Authorization: $PEXELS_API_KEY" "https://api.pexels.com/v1/search?query=<termo>&orientation=landscape&per_page=15"`
+   Cada resultado traz `id`, `url` (página da foto, vai em `coverCredit.url`) e `photographer` (vai em `coverCredit.name`, com " / Pexels"). Toda foto da API está sob a Pexels License. Baixe pelo formato de "Como salvar". Nunca escreva a chave em arquivo, commit ou PR.
+2. **Wikimedia Commons API**, sem chave (mande o cabeçalho `User-Agent: BlogColaborhaBot/1.0 (https://blog.colaborha.com.br)`):
+   `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=filetype:bitmap%20<termo>&gsrnamespace=6&gsrlimit=20&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=1800&format=json`
+   A licença está em `extmetadata.LicenseShortName` e o autor em `extmetadata.Artist`. Aceite só domínio público, CC0, CC BY e CC BY-SA. Baixe pelo `thumburl` e use o `descriptionurl` no crédito.
+3. **Openverse API**, sem chave: `https://api.openverse.org/v1/images/?q=<termo>&license=cc0,pdm,by,by-sa&aspect_ratio=wide&page_size=20`. Use `license`, `creator` e `foreign_landing_url` no crédito e descarte imagens com menos de 1.200 px de largura.
+
+Em todos os casos, baixe e **olhe a imagem** antes de usar, com os mesmos critérios de descarte do item 2 acima. Fotos de arquivo histórico, ilustração antiga ou cena militar quase nunca servem para o tema do blog.
+
 ### Como salvar
 
 Baixe a versão grande e salve em `src/assets/blog/<slug>.jpg` (o Astro gera WebP otimizado no build; não linke o site original):

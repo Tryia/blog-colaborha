@@ -92,7 +92,8 @@ Sem perguntas em nenhum momento. A revisão humana acontece no **pull request**:
 3. Siga a skill `produzir-artigo` integralmente, com estas regras fixas:
    - `draft: false` (o PR é o rascunho; nada vai ao ar sem merge);
    - `npm run build` passando, o que inclui o `npm run checar` (mínimo de 1.500 palavras e Perguntas frequentes);
-   - se nenhuma imagem servir, escolha outra pauta e registre o motivo. Se o download de imagens falhar por **bloqueio de rede** (erro de conexão ou proxy, não de conteúdo), não troque de pauta: pare e diga no resumo final que o ambiente da nuvem precisa liberar `images.unsplash.com`, `images.pexels.com` e `upload.wikimedia.org`.
+   - a capa vem das APIs de imagem (seção "Na nuvem" da `produzir-artigo`). Se nenhuma imagem servir, escolha outra pauta e registre o motivo;
+   - se as fontes de pesquisa ou as APIs de imagem falharem por **bloqueio de rede** (`ENOTFOUND`, `connect_rejected`, recusa do proxy), não troque de pauta nem escreva de memória: pare e diga no resumo final quais domínios falharam e que o ambiente da nuvem precisa de acesso à internet completo.
 4. Registre a execução no topo de `docs/pautas/historico.md` (data, pauta escolhida, fonte, slug, contagem de palavras, pautas descartadas e o motivo em uma linha cada) e, se a pauta veio do calendário, marque o item em `docs/pautas/perenes.md`.
 5. Faça um único commit com o artigo, a imagem, `historico.md` e `perenes.md`, mensagem `Add article: <título>`, e `git push -u origin artigo/<slug>`. **Nunca faça push na `main`, nunca faça merge e nunca use `--force`.**
 6. Abra um pull request de `artigo/<slug>` para `main`, com título `Artigo: <título>` e, no corpo:
