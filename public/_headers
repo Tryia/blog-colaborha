@@ -1,0 +1,20 @@
+# Cabeçalhos HTTP da Cloudflare Pages (https://developers.cloudflare.com/pages/configuration/headers/)
+
+# Todas as páginas: segurança básica.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# Arquivos com hash no nome (CSS, fontes, imagens otimizadas): mudam de nome a cada alteração,
+# então podem ficar 1 ano no cache do navegador.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Endereços *.pages.dev são cópias técnicas do blog: fora do Google.
+# O endereço oficial é https://blog.colaborha.com.br.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

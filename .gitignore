@@ -8,3 +8,6 @@ dist/
 
 # Dados brutos da extração de design (7 MB, não usados pelo blog)
 design-system/styles.computed.json
+
+# Auditorias de SEO (retrato de um dia, geradas de novo quando precisar)
+*-audit/
