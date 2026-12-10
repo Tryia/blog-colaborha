@@ -5,11 +5,11 @@ Temas que não envelhecem, usados pela skill `pesquisar-pautas` quando não houv
 Como usar:
 
 - Siga a **Fila** na ordem. Com a fila vazia, siga a **Reserva**, também na ordem.
-- Pule o item que já estiver em uma branch `artigo/*` aberta (pull request esperando revisão).
+- Pule o item que já tiver artigo publicado ou em qualquer branch `artigo/*`, esperando aprovação ou descartado. Assunto descartado não volta enquanto a branch existir.
 - Todo item vira artigo de **no mínimo 1.500 palavras**, com "Perguntas frequentes" no fim (regras na skill `produzir-artigo`).
 - A **fonte-âncora** é o ponto de partida da pesquisa, não verdade pronta: confirme a norma e os números vigentes na fonte oficial antes de usar.
 - Nada de número de mercado ou da ColaboRHa sem fonte. Exemplos numéricos são marcados como exemplo.
-- Ao usar um item, marque `- [x]` e acrescente ` · usado em AAAA-MM-DD → <slug>`.
+- A rotina automática **não marca** os itens aqui: ela registra o uso no arquivo de histórico da execução (`docs/pautas/historico/`, com `calendário editorial, item N`). Quem editar à mão pode marcar `- [x]` e acrescentar ` · usado em AAAA-MM-DD → <slug>` depois que o artigo for publicado.
 - Tema novo entra no fim da Reserva, no mesmo formato.
 
 Formato: `título provisório · categoria · funil · fonte-âncora · ângulo`.
