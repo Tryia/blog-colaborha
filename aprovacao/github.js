@@ -1,0 +1,57 @@
+// Cliente mínimo da API REST do GitHub para a aprovação de artigos.
+
+import { REPO } from './regras.js';
+
+const API = `https://api.github.com/repos/${REPO}`;
+
+export class ErroGithub extends Error {
+  constructor(status, mensagem) {
+    super(`GitHub ${status}: ${mensagem}`);
+    this.name = 'ErroGithub';
+    this.status = status;
+  }
+}
+
+/**
+ * @param {{ token: string, fetch: typeof fetch }} opcoes
+ */
+export function criarGithub({ token, fetch }) {
+  async function chamar(caminho, { method = 'GET', accept = 'application/vnd.github+json', corpo } = {}) {
+    const resposta = await fetch(`${API}${caminho}`, {
+      method,
+      headers: {
+        Accept: accept,
+        Authorization: `Bearer ${token}`,
+        'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'blog-colaborha-aprovacao',
+        ...(corpo ? { 'Content-Type': 'application/json' } : {}),
+      },
+      body: corpo ? JSON.stringify(corpo) : undefined,
+    });
+    if (!resposta.ok) {
+      let mensagem = resposta.statusText;
+      try {
+        mensagem = (await resposta.json()).message ?? mensagem;
+      } catch {}
+      throw new ErroGithub(resposta.status, mensagem);
+    }
+    return resposta.json();
+  }
+
+  return {
+    lerPr: (n) => chamar(`/pulls/${n}`, { accept: 'application/vnd.github.html+json' }),
+
+    async listarArquivos(n) {
+      const nomes = [];
+      for (let page = 1; ; page++) {
+        const lote = await chamar(`/pulls/${n}/files?per_page=100&page=${page}`);
+        nomes.push(...lote.map((a) => a.filename));
+        if (lote.length < 100) return nomes;
+      }
+    },
+
+    mesclar: (n, sha) => chamar(`/pulls/${n}/merge`, { method: 'PUT', corpo: { merge_method: 'merge', sha } }),
+
+    fechar: (n) => chamar(`/pulls/${n}`, { method: 'PATCH', corpo: { state: 'closed' } }),
+  };
+}
