@@ -78,7 +78,7 @@ ${resumoHtml || ''}
 <p><a class="botao secundario" href="${escaparHtml(urlPrevia)}" target="_blank" rel="noopener noreferrer">Ler o artigo como vai ficar</a></p>
 ${revisarHtml ? `<h2>Pontos para conferir</h2>\n<div class="revisar">${revisarHtml}</div>` : ''}
 <div class="acoes">
-<form method="post" action="/aprovar/${numero}">
+<form method="post" action="/aprovar/${numero}" onsubmit="this.querySelector('button').disabled=true">
 <input type="hidden" name="t" value="${t}">
 <input type="hidden" name="sha" value="${escaparHtml(sha)}">
 <input type="hidden" name="acao" value="publicar">

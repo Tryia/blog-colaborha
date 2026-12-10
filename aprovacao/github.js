@@ -45,7 +45,9 @@ export function criarGithub({ token, fetch }) {
       const nomes = [];
       for (let page = 1; ; page++) {
         const lote = await chamar(`/pulls/${n}/files?per_page=100&page=${page}`);
-        nomes.push(...lote.map((a) => a.filename));
+        // Arquivo renomeado conta pelos dois nomes: mover um arquivo técnico para a pasta de
+        // artigos também é mudança técnica.
+        nomes.push(...lote.flatMap((a) => [a.filename, a.previous_filename].filter(Boolean)));
         if (lote.length < 100) return nomes;
       }
     },

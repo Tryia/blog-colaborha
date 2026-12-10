@@ -41,6 +41,11 @@ export function urlArtigo(branch) {
   return `https://${HOST}/blog/${branch.slice(PREFIXO.length)}/`;
 }
 
+/** O próprio artigo dentro da prévia (não a página inicial da prévia). */
+export function urlPreviaArtigo(branch) {
+  return `${urlPrevia(branch)}blog/${branch.slice(PREFIXO.length)}/`;
+}
+
 const semTags = (html) => html.replace(/<[^>]*>/g, '').trim().toLowerCase();
 
 /**

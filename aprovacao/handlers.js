@@ -3,7 +3,7 @@
 // POST /aprovar/:pr -> tratarAcao (publicar ou descartar)
 // POST /aprovar/aviso -> tratarWebhook (GitHub avisa que abriu um PR de artigo; envia o e-mail)
 
-import { HOST, ehPrDeArtigo, arquivosForaDasPastas, urlArtigo, urlPrevia, secaoHtml, estadoDoPr } from './regras.js';
+import { HOST, ehPrDeArtigo, arquivosForaDasPastas, urlArtigo, urlPreviaArtigo, secaoHtml, estadoDoPr } from './regras.js';
 import { assinarPr, conferirToken, webhookValido } from './token.js';
 import { criarGithub, ErroGithub } from './github.js';
 import { paginaArtigo, paginaConfirmarDescarte, paginaMensagem, emailAviso } from './paginas.js';
@@ -110,12 +110,35 @@ export async function tratarPagina({ request, env, params, fetch, esperar = espe
         titulo: tituloDoPr(pr),
         resumoHtml: secaoHtml(pr.body_html, 'Resumo'),
         revisarHtml: secaoHtml(pr.body_html, 'Pontos de atenção') ?? secaoHtml(pr.body_html, 'Para revisar'),
-        urlPrevia: urlPrevia(pr.head.ref),
+        urlPrevia: urlPreviaArtigo(pr.head.ref),
         token,
         sha: pr.head.sha,
       }),
     );
   });
+}
+
+/**
+ * O GitHub recusou o merge (405 ou 409). Relê o PR por alguns segundos para separar os casos:
+ * um clique duplo que já publicou, o artigo que mudou, um conflito, ou uma recusa do próprio
+ * GitHub (proteção de branch, rascunho, configuração), que precisa ser dita com clareza.
+ */
+async function depoisDaRecusa({ gh, n, sha, esperar, mudou }) {
+  let atual;
+  for (let tentativa = 0; tentativa < 3; tentativa++) {
+    if (tentativa > 0) await esperar(1500);
+    atual = await gh.lerPr(n);
+    if (atual.merged || atual.state === 'closed') break;
+  }
+  const estado = estadoDoPr(atual);
+  if (estado === 'publicado' || estado === 'descartado') return respostaDoEstado(atual, estado);
+  if (atual.head?.sha !== sha) return mudou();
+  if (estado === 'conflito') return respostaDoEstado(atual, estado);
+  return mensagem(
+    502,
+    'Não foi possível publicar',
+    'O GitHub não deixou publicar este artigo agora. Tente de novo em alguns minutos ou avise o Claude.',
+  );
 }
 
 export async function tratarAcao({ request, env, params, fetch, esperar = esperarPadrao }) {
@@ -154,14 +177,8 @@ export async function tratarAcao({ request, env, params, fetch, esperar = espera
     try {
       await gh.mesclar(n, pr.head.sha);
     } catch (e) {
-      if (!(e instanceof ErroGithub)) throw e;
-      if (e.status === 409) return mudou();
-      if (e.status === 405) {
-        const atual = await gh.lerPr(n);
-        const estadoAtual = estadoDoPr(atual);
-        return respostaDoEstado(atual, estadoAtual === 'pronto' ? 'calculando' : estadoAtual);
-      }
-      throw e;
+      if (!(e instanceof ErroGithub) || (e.status !== 405 && e.status !== 409)) throw e;
+      return depoisDaRecusa({ gh, n, sha: pr.head.sha, esperar, mudou });
     }
     return mensagem(200, 'Pronto!', 'Pronto! Em cerca de 2 minutos o artigo estará no ar.', {
       href: urlArtigo(pr.head.ref),

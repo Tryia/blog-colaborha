@@ -4,6 +4,7 @@ import {
   aliasPrevia,
   urlPrevia,
   urlArtigo,
+  urlPreviaArtigo,
   ehPrDeArtigo,
   arquivosForaDasPastas,
   secaoHtml,
@@ -15,6 +16,13 @@ test('aliasPrevia segue a regra do Cloudflare', () => {
   assert.equal(aliasPrevia('artigo/bpo-de-beneficios-ou-corretora'), 'artigo-bpo-de-beneficios-ou');
   assert.equal(urlPrevia('artigo/bpo-de-beneficios-ou-corretora'), 'https://artigo-bpo-de-beneficios-ou.blog-colaborha.pages.dev/');
   assert.equal(urlArtigo('artigo/conferir-fatura-plano-de-saude'), 'https://blog.colaborha.com.br/blog/conferir-fatura-plano-de-saude/');
+});
+
+test('urlPreviaArtigo abre o próprio artigo na prévia', () => {
+  assert.equal(
+    urlPreviaArtigo('artigo/bpo-de-beneficios-ou-corretora'),
+    'https://artigo-bpo-de-beneficios-ou.blog-colaborha.pages.dev/blog/bpo-de-beneficios-ou-corretora/',
+  );
 });
 
 test('ehPrDeArtigo exige artigo/* -> main no mesmo repositório', () => {

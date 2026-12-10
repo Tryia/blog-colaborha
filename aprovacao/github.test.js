@@ -34,6 +34,13 @@ test('listarArquivos percorre as páginas', async () => {
   assert.equal(fetch.chamadas[0].headers.accept, 'application/vnd.github+json');
 });
 
+test('listarArquivos inclui o nome antigo de arquivos renomeados', async () => {
+  const fetch = criarFetchFalso(() => ({
+    json: [{ filename: 'src/content/blog/x.md', status: 'renamed', previous_filename: 'public/_headers' }, { filename: 'src/assets/blog/x.jpg', status: 'added' }],
+  }));
+  assert.deepEqual(await criarGithub({ token: 'tk', fetch }).listarArquivos(5), ['src/content/blog/x.md', 'public/_headers', 'src/assets/blog/x.jpg']);
+});
+
 test('mesclar usa merge commit e o sha mostrado', async () => {
   const fetch = criarFetchFalso(() => ({ json: { merged: true } }));
   await criarGithub({ token: 'tk', fetch }).mesclar(5, 'abc');

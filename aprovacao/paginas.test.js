@@ -30,7 +30,7 @@ test('títulos são escapados em todas as saídas', () => {
 
 test('paginaArtigo traz o formulário de publicar com token e sha', () => {
   const html = artigo();
-  assert.match(html, /<form method="post" action="\/aprovar\/4">/);
+  assert.match(html, /<form method="post" action="\/aprovar\/4" onsubmit="this\.querySelector\('button'\)\.disabled=true">/);
   assert.match(html, /name="t" value="TOK_123"/);
   assert.match(html, /name="sha" value="abc"/);
   assert.match(html, /name="acao" value="publicar"/);

@@ -108,7 +108,7 @@ test('página pronta: formulário, prévia, pontos e cabeçalhos', async () => {
   assert.match(html, /name="sha" value="abc"/);
   assert.match(html, /Resumo do artigo/);
   assert.match(html, /<li>Prazo<\/li>/);
-  assert.match(html, /https:\/\/artigo-fim-da-escala-6x1-ben\.blog-colaborha\.pages\.dev\//);
+  assert.match(html, /href="https:\/\/artigo-fim-da-escala-6x1-ben\.blog-colaborha\.pages\.dev\/blog\/fim-da-escala-6x1-beneficios\/"/);
   assert.match(r.headers.get('content-type'), /text\/html/);
   assert.equal(r.headers.get('x-robots-tag'), 'noindex, nofollow');
   assert.equal(r.headers.get('cache-control'), 'no-store');
@@ -184,6 +184,43 @@ test('merge recusado pelo GitHub (405): relê e mostra o estado', async () => {
   const fetch = cenario({ prs: [prFalso(), prFalso({ mergeable: false })], merge: { status: 405, json: { message: 'not mergeable' } } });
   const r = await enviar(4, { t: await tk4(), acao: 'publicar', sha: 'abc' }, fetch);
   assert.match(await r.text(), /precisa de um ajuste técnico/);
+});
+
+test('PR com arquivo técnico renomeado para a pasta de artigos: Publicar recusado', async () => {
+  const fetch = criarFetchFalso(({ url, method }) => {
+    if (/\/files/.test(url)) return { json: [{ filename: 'src/content/blog/x.md', status: 'renamed', previous_filename: 'functions/aprovar/[pr].js' }] };
+    if (/\/pulls\/\d+$/.test(url) && method === 'GET') return { json: prFalso() };
+    return { json: {} };
+  });
+  const r = await enviar(4, { t: await tk4(), acao: 'publicar', sha: 'abc' }, fetch);
+  assert.match(await r.text(), /mudanças técnicas/);
+  assert.equal(mutacoes(fetch).length, 0);
+});
+
+test('GitHub recusa o merge (405) e o artigo continua pronto: diz que não deixou, sem pedir para recarregar', async () => {
+  const fetch = cenario({ merge: { status: 405, json: { message: 'At least 1 approving review is required' } } });
+  const r = await enviar(4, { t: await tk4(), acao: 'publicar', sha: 'abc' }, fetch);
+  assert.equal(r.status, 502);
+  const html = await r.text();
+  assert.match(html, /O GitHub não deixou publicar este artigo agora\./);
+  assert.doesNotMatch(html, /Recarregue/);
+});
+
+test('Review 3: clique duplo (405 ou 409 porque o primeiro já publicou): já publicado', async () => {
+  for (const status of [405, 409]) {
+    const fetch = cenario({ prs: [prFalso(), prFalso({ state: 'closed', merged: true })], merge: { status, json: { message: 'x' } } });
+    const r = await enviar(4, { t: await tk4(), acao: 'publicar', sha: 'abc' }, fetch);
+    assert.equal(r.status, 200);
+    assert.match(await r.text(), /Este artigo já foi publicado\./);
+  }
+});
+
+test('Review 2: GitHub recusa (409) porque o artigo mudou no meio: o artigo mudou', async () => {
+  const novo = prFalso({ head: { ref: 'artigo/fim-da-escala-6x1-beneficios', sha: 'novo', repo: { full_name: 'Tryia/blog-colaborha' } } });
+  const fetch = cenario({ prs: [prFalso(), novo], merge: { status: 409, json: { message: 'Head branch was modified' } } });
+  const r = await enviar(4, { t: await tk4(), acao: 'publicar', sha: 'abc' }, fetch);
+  assert.equal(r.status, 409);
+  assert.match(await r.text(), /O artigo mudou desde que você abriu a página\./);
 });
 
 test('Review 5: token do GitHub vencido: 502 com frase amigável', async () => {
