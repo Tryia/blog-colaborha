@@ -48,7 +48,7 @@ Já quem é demitido sem justa causa ou se aposenta e pagava parte da mensalidad
 
 Conferir uma fatura é comparar duas listas: quem a operadora cobrou e quem estava ativo naquele mês. Depois vem o valor de cada vida (titular ou dependente): faixa etária, reajuste do contrato e coparticipação, que é o valor cobrado a cada consulta ou exame nos planos que têm esse modelo.
 
-Um exemplo, com números ilustrativos. A empresa paga R$ 900 por vida. Três desligados seguem na fatura por quatro meses: 3 × R$ 900 × 4 = R$ 10.800. Se dois deles tinham um dependente cada, a conta chega a R$ 18.000, pagos por quem já não estava na empresa.
+Um exemplo, com números ilustrativos. A empresa paga R$ 900 por vida. Três desligados seguem na fatura por quatro meses: 3 × R$ 900 × 4 = R$ 10.800. Se dois deles tinham um dependente cada, a conta chega a R$ 18.000, pagos por quem já não estava na empresa. O método para fazer essa conferência vida por vida, com a tabela de faixas etárias e os erros mais comuns, está no guia sobre [como conferir a fatura do plano de saúde empresarial](/blog/conferir-fatura-plano-de-saude/).
 
 Achado o erro, a contestação vai para a operadora com a data do pedido de exclusão e o número do protocolo. **Sem o protocolo, a contestação vira a palavra da empresa contra a da operadora.**
 

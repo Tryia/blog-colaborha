@@ -45,7 +45,7 @@ A mesma janela afasta a cobertura parcial temporária (CPT), que pode limitar po
 
 A primeira é liberar o plano só depois do contrato de experiência, que pode durar até 90 dias ([CLT, art. 445](https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art445)). Quem entra no 91º dia pode ter carência. Confirme com a operadora como o contrato trata o caso.
 
-A segunda são os dependentes. A ANS admite cônjuge, companheiro e parentes até o 3º grau de sangue ou o 2º por afinidade, e o contrato pode restringir esse grupo. O mais seguro é incluí-los com o titular. Filho que nasce ou é adotado depois tem prazo próprio: nos planos com cobertura obstétrica, entra sem carência se for inscrito em até 30 dias do nascimento ou da adoção.
+A segunda são os dependentes. A ANS admite cônjuge, companheiro e parentes até o 3º grau de sangue ou o 2º por afinidade, e o contrato pode restringir esse grupo. O mais seguro é incluí-los com o titular. Filho que nasce ou é adotado depois tem prazo próprio: nos planos com cobertura obstétrica, entra sem carência se for inscrito em até 30 dias do nascimento ou da adoção. Esse cadastro de dependentes, com parentesco e data de nascimento, é o mesmo que o RH vai usar depois para [conferir a fatura do plano de saúde](/blog/conferir-fatura-plano-de-saude/) todo mês.
 
 ## Admissão perto da data de corte da operadora
 
