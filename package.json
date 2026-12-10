@@ -8,7 +8,8 @@
     "build": "node scripts/checar-artigos.mjs && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "checar": "node scripts/checar-artigos.mjs"
+    "checar": "node scripts/checar-artigos.mjs",
+    "test": "node --test \"aprovacao/*.test.js\""
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
