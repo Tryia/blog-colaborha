@@ -2,7 +2,7 @@
 title: "O que é BPO de benefícios e quando vale a pena terceirizar"
 description: "Terceirizar a operação de saúde, odonto, VR, VT e seguros muda a rotina do RH e o atendimento ao colaborador. Veja o que entra no serviço e quando faz sentido."
 pubDate: 2026-11-28
-updatedDate: 2026-12-04
+updatedDate: 2026-12-11
 category: "Benefícios"
 audience: "Todos"
 cover: "../../assets/blog/o-que-e-bpo-de-beneficios.jpg"
@@ -72,7 +72,7 @@ A divisão costuma ficar assim:
 
 O BPO aplica a política de benefícios, mas não a cria. Quem tem direito a qual benefício, a partir de quando, com qual participação no custo e o que acontece nos afastamentos são regras do RH, de preferência por escrito.
 
-O reajuste anual mostra bem essa divisão. Nos planos coletivos com 30 ou mais beneficiários, o percentual é negociado entre a empresa e a operadora, que precisa entregar a memória de cálculo com pelo menos 30 dias de antecedência da aplicação, segundo a [ANS](https://www.gov.br/ans/pt-br/assuntos/consumidor/reajuste-variacao-de-mensalidade/reajuste-anual-de-planos-coletivos). Nessa janela, o BPO compara o percentual pedido com os dados de uso e a sinistralidade (a relação entre o que a operadora gastou com atendimentos e o que recebeu em mensalidades).
+O reajuste anual mostra bem essa divisão. Nos planos coletivos com 30 ou mais beneficiários, o percentual é negociado entre a empresa e a operadora, que precisa entregar a memória de cálculo com pelo menos 30 dias de antecedência da aplicação, segundo a [ANS](https://www.gov.br/ans/pt-br/assuntos/consumidor/reajuste-variacao-de-mensalidade/reajuste-anual-de-planos-coletivos). Nessa janela, o BPO compara o percentual pedido com os dados de uso e a sinistralidade (a relação entre o que a operadora gastou com atendimentos e o que recebeu em mensalidades). O cálculo dessa relação, o papel da meta prevista no contrato e o cronograma da conversa com a operadora estão no guia sobre [como negociar o reajuste do plano de saúde empresarial](/blog/reajuste-plano-de-saude-sinistralidade/).
 
 ## Como funciona a implantação
 

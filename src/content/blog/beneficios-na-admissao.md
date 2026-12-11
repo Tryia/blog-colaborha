@@ -2,7 +2,7 @@
 title: "Benefícios na admissão: o que resolver nos primeiros 30 dias"
 description: "O que o RH precisa providenciar em plano de saúde, odonto, vale-transporte, VR, VA e seguro de vida para o novo colaborador não começar sem cobertura."
 pubDate: 2026-12-03
-updatedDate: 2026-12-04
+updatedDate: 2026-12-11
 category: "Benefícios"
 audience: "Todos"
 cover: "../../assets/blog/beneficios-na-admissao.jpg"
@@ -63,7 +63,7 @@ Por isso, o cadastro da admissão precisa registrar se há desconto de parte da 
 
 ## Quando o colaborador recusa o plano
 
-Há quem prefira ficar de fora, por já ser dependente do cônjuge ou para evitar o desconto. E o desconto só vale com autorização prévia e por escrito do empregado ([Súmula 342 do TST](https://www.lexml.gov.br/urn/urn:lex:br:tribunal.superior.trabalho:sumula:2003;342), sobre o [art. 462 da CLT](https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art462)).
+Há quem prefira ficar de fora, por já ser dependente do cônjuge ou para evitar o desconto. E o desconto só vale com autorização prévia e por escrito do empregado ([Súmula 342 do TST](https://www.lexml.gov.br/urn/urn:lex:br:tribunal.superior.trabalho:sumula:2003;342), sobre o [art. 462 da CLT](https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art462)). Vale explicar também que o valor desse desconto muda uma vez por ano, no aniversário do contrato da empresa, quando entra o [reajuste do plano de saúde empresarial](/blog/reajuste-plano-de-saude-sinistralidade/).
 
 Assim, cada plano gera um documento na admissão: a autorização de desconto ou a declaração de recusa. A recusa traz a data, o plano, os dependentes que também ficam de fora e a ciência de que um pedido depois dos 30 dias pode ter carência.
 
