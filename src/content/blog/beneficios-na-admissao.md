@@ -73,7 +73,7 @@ O vale-transporte é o benefício que a lei obriga a empresa a fornecer quando o
 
 Declaração falsa e uso indevido são falta grave. A informação precisa ser atualizada sempre que mudar, inclusive o endereço, sob pena de suspensão do benefício.
 
-O colaborador paga até 6% do salário básico, sem contar adicionais, e a empresa cobre o resto. Se o trajeto custar menos que esses 6%, o desconto é o valor do próprio vale.
+O colaborador paga até 6% do salário básico, sem contar adicionais, e a empresa cobre o resto. Se o trajeto custar menos que esses 6%, o desconto é o valor do próprio vale. A quantidade de passagens acompanha os dias de trabalho, por isso a [troca da escala 6x1 pela 5x2](/blog/fim-da-escala-6x1-beneficios/) muda o pedido do mês.
 
 O ponto que mais escapa é o primeiro mês. O vale é entregue antes do uso e não pode ser trocado por dinheiro, salvo no emprego doméstico. A única saída prevista é o ressarcimento na folha seguinte, quando a operadora não consegue fornecer o vale e o colaborador pagou a passagem. **Na prática, o pedido precisa sair antes do primeiro dia de trabalho.**
 
@@ -83,7 +83,7 @@ Vale-refeição, vale-alimentação, plano de saúde e seguro de vida não são 
 
 No VR e no VA, o primeiro crédito depende da data de corte do pedido, e quem é admitido depois do corte pode passar as primeiras semanas sem saldo. A política deve dizer como fica esse mês (crédito proporcional, pedido avulso ou acerto no mês seguinte), e o colaborador precisa saber disso no primeiro dia.
 
-No seguro de vida em grupo, confira na apólice o prazo e a forma de incluir quem chega.
+No seguro de vida em grupo, confira na apólice o prazo e a forma de incluir quem chega. Nesse seguro, a empresa costuma ser a estipulante e responde pelos dados cadastrais enviados à seguradora; quem faz cada etapa entre RH, corretora e operação mensal está em [BPO de benefícios ou corretora](/blog/bpo-de-beneficios-ou-corretora/).
 
 ## A admissão no eSocial e a data que vale
 

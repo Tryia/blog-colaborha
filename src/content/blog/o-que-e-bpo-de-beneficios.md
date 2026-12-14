@@ -34,7 +34,7 @@ Quem manda no calendário são as operadoras. Cada uma tem a sua data de corte, 
 
 1. Recebe do RH as mudanças do mês: admissões, desligamentos, afastamentos, mudanças de endereço e de dependentes.
 2. Envia as movimentações antes do corte e guarda o protocolo. Na admissão, a data do pedido de inclusão pode definir se haverá carência ([veja o que resolver nos primeiros 30 dias](/blog/beneficios-na-admissao/)).
-3. Faz os pedidos de VR, VA e VT pelo valor da política ou da convenção coletiva.
+3. Faz os pedidos de VR, VA e VT pelo valor da política ou da convenção coletiva, recalculando quando a escala muda (como na [troca da escala 6x1 pela 5x2](/blog/fim-da-escala-6x1-beneficios/)).
 4. Confere cada fatura e contesta os erros antes do pagamento.
 5. Monta a planilha de descontos da folha.
 6. Atende os colaboradores e registra cada chamado até a solução.
@@ -69,6 +69,8 @@ A divisão costuma ficar assim:
 | Folha | Processa os descontos | Entrega os valores conciliados por colaborador |
 | Atendimento | Trata exceções à política | Responde as dúvidas do dia a dia |
 | Reajuste anual | Decide aceitar, negociar ou trocar de operadora | Analisa o cálculo da operadora e os dados de uso |
+
+Quando a empresa também tem corretora, a tabela ganha uma terceira coluna; a divisão completa está em [BPO de benefícios ou corretora: quem faz o quê](/blog/bpo-de-beneficios-ou-corretora/).
 
 O BPO aplica a política de benefícios, mas não a cria. Quem tem direito a qual benefício, a partir de quando, com qual participação no custo e o que acontece nos afastamentos são regras do RH, de preferência por escrito.
 
