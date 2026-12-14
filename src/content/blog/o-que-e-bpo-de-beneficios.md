@@ -2,7 +2,7 @@
 title: "O que é BPO de benefícios e quando vale a pena terceirizar"
 description: "Terceirizar a operação de saúde, odonto, VR, VT e seguros muda a rotina do RH e o atendimento ao colaborador. Veja o que entra no serviço e quando faz sentido."
 pubDate: 2026-11-28
-updatedDate: 2026-12-04
+updatedDate: 2026-12-07
 category: "Benefícios"
 audience: "Todos"
 cover: "../../assets/blog/o-que-e-bpo-de-beneficios.jpg"
@@ -34,7 +34,7 @@ Quem manda no calendário são as operadoras. Cada uma tem a sua data de corte, 
 
 1. Recebe do RH as mudanças do mês: admissões, desligamentos, afastamentos, mudanças de endereço e de dependentes.
 2. Envia as movimentações antes do corte e guarda o protocolo. Na admissão, a data do pedido de inclusão pode definir se haverá carência ([veja o que resolver nos primeiros 30 dias](/blog/beneficios-na-admissao/)).
-3. Faz os pedidos de VR, VA e VT pelo valor da política ou da convenção coletiva.
+3. Faz os pedidos de VR, VA e VT pelo valor da política ou da convenção coletiva, recalculando quando a escala muda (como na [troca da escala 6x1 pela 5x2](/blog/fim-da-escala-6x1-beneficios/)).
 4. Confere cada fatura e contesta os erros antes do pagamento.
 5. Monta a planilha de descontos da folha.
 6. Atende os colaboradores e registra cada chamado até a solução.

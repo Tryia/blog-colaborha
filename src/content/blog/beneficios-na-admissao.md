@@ -2,7 +2,7 @@
 title: "Benefícios na admissão: o que resolver nos primeiros 30 dias"
 description: "O que o RH precisa providenciar em plano de saúde, odonto, vale-transporte, VR, VA e seguro de vida para o novo colaborador não começar sem cobertura."
 pubDate: 2026-12-03
-updatedDate: 2026-12-04
+updatedDate: 2026-12-07
 category: "Benefícios"
 audience: "Todos"
 cover: "../../assets/blog/beneficios-na-admissao.jpg"
@@ -73,7 +73,7 @@ O vale-transporte é o benefício que a lei obriga a empresa a fornecer quando o
 
 Declaração falsa e uso indevido são falta grave. A informação precisa ser atualizada sempre que mudar, inclusive o endereço, sob pena de suspensão do benefício.
 
-O colaborador paga até 6% do salário básico, sem contar adicionais, e a empresa cobre o resto. Se o trajeto custar menos que esses 6%, o desconto é o valor do próprio vale.
+O colaborador paga até 6% do salário básico, sem contar adicionais, e a empresa cobre o resto. Se o trajeto custar menos que esses 6%, o desconto é o valor do próprio vale. A quantidade de passagens acompanha os dias de trabalho, por isso a [troca da escala 6x1 pela 5x2](/blog/fim-da-escala-6x1-beneficios/) muda o pedido do mês.
 
 O ponto que mais escapa é o primeiro mês. O vale é entregue antes do uso e não pode ser trocado por dinheiro, salvo no emprego doméstico. A única saída prevista é o ressarcimento na folha seguinte, quando a operadora não consegue fornecer o vale e o colaborador pagou a passagem. **Na prática, o pedido precisa sair antes do primeiro dia de trabalho.**
 
