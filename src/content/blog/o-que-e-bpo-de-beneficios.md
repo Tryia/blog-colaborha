@@ -70,6 +70,8 @@ A divisão costuma ficar assim:
 | Atendimento | Trata exceções à política | Responde as dúvidas do dia a dia |
 | Reajuste anual | Decide aceitar, negociar ou trocar de operadora | Analisa o cálculo da operadora e os dados de uso |
 
+Quando a empresa também tem corretora, a tabela ganha uma terceira coluna; a divisão completa está em [BPO de benefícios ou corretora: quem faz o quê](/blog/bpo-de-beneficios-ou-corretora/).
+
 O BPO aplica a política de benefícios, mas não a cria. Quem tem direito a qual benefício, a partir de quando, com qual participação no custo e o que acontece nos afastamentos são regras do RH, de preferência por escrito.
 
 O reajuste anual mostra bem essa divisão. Nos planos coletivos com 30 ou mais beneficiários, o percentual é negociado entre a empresa e a operadora, que precisa entregar a memória de cálculo com pelo menos 30 dias de antecedência da aplicação, segundo a [ANS](https://www.gov.br/ans/pt-br/assuntos/consumidor/reajuste-variacao-de-mensalidade/reajuste-anual-de-planos-coletivos). Nessa janela, o BPO compara o percentual pedido com os dados de uso e a sinistralidade (a relação entre o que a operadora gastou com atendimentos e o que recebeu em mensalidades).

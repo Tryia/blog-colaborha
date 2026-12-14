@@ -83,7 +83,7 @@ Vale-refeição, vale-alimentação, plano de saúde e seguro de vida não são 
 
 No VR e no VA, o primeiro crédito depende da data de corte do pedido, e quem é admitido depois do corte pode passar as primeiras semanas sem saldo. A política deve dizer como fica esse mês (crédito proporcional, pedido avulso ou acerto no mês seguinte), e o colaborador precisa saber disso no primeiro dia.
 
-No seguro de vida em grupo, confira na apólice o prazo e a forma de incluir quem chega.
+No seguro de vida em grupo, confira na apólice o prazo e a forma de incluir quem chega. Nesse seguro, a empresa costuma ser a estipulante e responde pelos dados cadastrais enviados à seguradora; quem faz cada etapa entre RH, corretora e operação mensal está em [BPO de benefícios ou corretora](/blog/bpo-de-beneficios-ou-corretora/).
 
 ## A admissão no eSocial e a data que vale
 
