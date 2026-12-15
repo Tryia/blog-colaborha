@@ -101,7 +101,7 @@ Se o sistema de folha ainda não estiver atualizado para uma admissão feita dep
 
 ## Casos de borda que o RH vai encontrar
 
-**Escala 12x36 e jornadas especiais.** A emenda permite regimes compensatórios por convenção ou acordo coletivo, desde que as folgas fiquem dentro do mesmo mês e a média equivalha a duas por semana. Confira se a cláusula da sua categoria foi renegociada ou se perde efeito em 16 de dezembro.
+**Escala 12x36 e jornadas especiais.** A emenda permite regimes compensatórios por convenção ou acordo coletivo, desde que as folgas fiquem dentro do mesmo mês e a média equivalha a duas por semana. Confira se a cláusula da sua categoria foi renegociada ou se perde efeito em 16 de dezembro. Qualquer troca de escala também é mudança na organização do trabalho, o que pede revisão da avaliação de [riscos psicossociais exigida pela NR-1](/blog/nr-1-riscos-psicossociais-beneficios/).
 
 **Empregados com diploma e salário alto.** O art. 8º da emenda deixa de aplicar as regras de jornada e controle de ponto a quem tem nível superior e ganha pelo menos duas vezes e meia o teto do INSS, que em 2026 é de [R$ 8.475,55](https://www.gov.br/inss/pt-br/assuntos/com-reajuste-de-3-9-teto-do-inss-chega-a-r-8-475-55-em-2026). A exceção não vale para empregados públicos, e o acordo ou a convenção pode dizer o contrário.
 

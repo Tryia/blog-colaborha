@@ -1,0 +1,12 @@
+## 2026-12-15
+- Escolhida: NR-1 e riscos psicossociais: o que a empresa precisa documentar e onde os benefícios entram
+- Fonte: calendário editorial, item 4: NR-1 e riscos psicossociais: o que a empresa precisa documentar e onde os benefícios entram (fonte principal: perguntas e respostas do MTE sobre o capítulo 1.5 da NR-1, 1ª rodada de 30/04/2026; apoio: texto vigente da NR-1 no gov.br, Lei 14.831/2024 e LGPD no Planalto)
+- Slug: nr-1-riscos-psicossociais-beneficios
+- Palavras: 2.688
+- Links de volta: fim-da-escala-6x1-beneficios, reajuste-plano-de-saude-sinistralidade
+- Descartadas:
+  - portaria do MTE que estende a compensação de folgas a mais categorias (11/12/2026): mesmo tema do artigo sobre o fim da escala 6x1
+  - mudanças aprovadas pela CTPP nas NR-18 e NR-38 (11/12/2026): fora do tema de benefícios, sem ligação com a operação da ColaboRHa
+  - dados econômico-financeiros das operadoras do 3º trimestre (ANS, 08/12/2026): já usados no artigo de reajuste por sinistralidade
+  - beneficiários de planos em outubro (ANS, 11/12/2026): notícia estreita, sem fôlego para 1.500 palavras úteis
+  - notícias de PAT e VT da semana: nenhuma norma nova encontrada em fonte oficial
