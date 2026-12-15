@@ -138,6 +138,8 @@ Aceitar ou trocar de operadora não são as únicas saídas. As alternativas mai
 | Mudar a participação no custo | A empresa redistribui quanto cada um paga da mensalidade | Desconto em folha maior ou menor |
 | Programas de saúde | Acompanhamento de doentes crônicos, gestantes, saúde mental | Mais cuidado; efeito no custo leva tempo |
 
+Um programa de saúde mental funciona melhor quando a empresa também mexe nas causas que estão no trabalho, como metas e jornada. É o que a NR-1 passou a cobrar na [gestão dos riscos psicossociais](/blog/nr-1-riscos-psicossociais-beneficios/), e o plano de saúde entra ali como apoio, não como solução única.
+
 Mudanças no plano entram no contrato por aditivo. Mudanças no desconto em folha precisam respeitar a autorização do empregado, exigida pela [CLT, art. 462](https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm#art462), e o que a convenção coletiva disser. E trocar de operadora no meio de tratamentos longos exige atenção à portabilidade e às carências: vale conversar com a nova operadora sobre o aproveitamento delas antes de assinar.
 
 ## O efeito no bolso do colaborador
