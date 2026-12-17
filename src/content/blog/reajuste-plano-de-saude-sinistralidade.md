@@ -127,7 +127,7 @@ Na análise, três perguntas ajudam a separar o que é estrutural do que é pont
 
 ## Alternativas ao reajuste cheio
 
-Aceitar ou trocar de operadora não são as únicas saídas. As alternativas mais usadas mexem no desenho do plano, e cada uma tem um efeito para o colaborador que precisa ser comunicado antes:
+Aceitar ou trocar de operadora não são as únicas saídas. As alternativas mais usadas mexem no desenho do plano, e cada uma tem um efeito para o colaborador que precisa ser comunicado antes. Se a proposta for incluir ou rever a [coparticipação no plano de saúde](/blog/coparticipacao-plano-de-saude/), confira antes as regras da ANS e o que a empresa precisa para descontar o valor do salário.
 
 | Alternativa | O que muda | Efeito para o colaborador |
 |---|---|---|
