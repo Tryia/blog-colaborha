@@ -57,7 +57,7 @@ Exemplo ilustrativo: admissão em 18 de março, corte no dia 20 e vigência no d
 
 A regra de quem paga o plano, definida na admissão, tem efeito anos depois. Pelo [art. 30 da Lei 9.656](https://www.planalto.gov.br/ccivil_03/leis/l9656.htm#art30), o empregado que contribui para a mensalidade e é demitido sem justa causa pode continuar no plano, pagando o valor integral, por um terço do tempo em que ficou nele, com mínimo de seis meses e máximo de 24. Os dependentes inscritos têm o mesmo direito.
 
-Nos planos em que a empresa paga toda a mensalidade, a coparticipação (o valor que o colaborador paga a cada consulta ou exame) não conta como contribuição. Quem só paga coparticipação não tem o direito de permanecer.
+Nos planos em que a empresa paga toda a mensalidade, a coparticipação (o valor que o colaborador paga a cada consulta ou exame) não conta como contribuição. Quem só paga coparticipação não tem o direito de permanecer. Como a coparticipação é calculada, conferida e descontada na folha está no guia sobre [coparticipação no plano de saúde](/blog/coparticipacao-plano-de-saude/).
 
 Por isso, o cadastro da admissão precisa registrar se há desconto de parte da mensalidade. Na demissão, o ex-empregado tem 30 dias para decidir se fica no plano, contados da comunicação da empresa, segundo a [ANS](https://www.gov.br/ans/pt-br/assuntos/consumidor/aposentados-e-demitidos).
 
