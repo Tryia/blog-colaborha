@@ -9,11 +9,13 @@
     "preview": "astro preview",
     "astro": "astro",
     "checar": "node scripts/checar-artigos.mjs",
-    "test": "node --test \"aprovacao/*.test.js\""
+    "marcar": "node scripts/marcar-imagem.mjs",
+    "test": "node --test \"scripts/*.test.mjs\" \"aprovacao/*.test.js\""
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
     "@fontsource/instrument-sans": "^5.3.0",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "sharp": "^0.35.5"
   }
 }

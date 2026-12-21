@@ -8,7 +8,7 @@ import ShareButtons from '../../components/ShareButtons.astro';
 import ShareCompact from '../../components/ShareCompact.astro';
 import { SITE_TITLE, slugify } from '../../consts';
 import { getPosts } from '../../lib/posts';
-import { extractFaq } from '../../lib/faq';
+import { extractFaq } from '../../lib/faq.mjs';
 
 export async function getStaticPaths() {
   const posts = await getPosts();

@@ -26,6 +26,9 @@ const blog = defineCollection({
         coverCredit: link.extend({ license: z.string().default('Unsplash License') }),
         // Ponto de corte da capa nos cards (16:9), em object-position do CSS, ex.: '50% 35%'.
         coverFocus: z.string().regex(/^[\d.]+% [\d.]+%$/, 'Use o formato "50% 35%".').optional(),
+        // Palavra-chave principal (padrão a partir de 22/12/2026). A conferência exige que ela apareça
+        // no title ou no seoTitle, na description, no primeiro parágrafo e num subtítulo ##.
+        palavraChave: z.string().optional(),
         // Fonte do artigo (quando adaptado de conteúdo externo).
         sourceName: z.string().optional(),
         sourceUrl: z.string().url().optional(),
