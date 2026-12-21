@@ -1,8 +1,8 @@
 // Confere as regras editoriais que o schema do Astro não alcança (o corpo do texto).
 // Roda antes de todo build: um artigo publicado fora do padrão derruba o build
 // e não chega ao ar. Rascunhos (draft: true) só geram aviso.
-// Artigo com pubDate a partir de DATA_PADRAO segue também o padrão de 2026-12-22: até 2.500
-// palavras, palavra-chave, de 3 a 5 perguntas frequentes e imagens com a marca da ColaboRHa.
+// Artigo com pubDate a partir de DATA_PADRAO segue também o padrão de 2026-12-22: palavra-chave,
+// de 4 a 6 perguntas frequentes e imagens com a marca da ColaboRHa.
 // Spec: docs/superpowers/specs/2026-12-21-ajuste-padrao-marca-design.md
 //
 // Uso: npm run checar            (todos os artigos)
@@ -18,8 +18,7 @@ export const DATA_PADRAO = '2026-12-22';
 
 const DIR = 'src/content/blog';
 const MIN_PALAVRAS = 1500;
-const MAX_PALAVRAS = 2500; // só no padrão novo
-const PERGUNTAS = { min: 3, max: 5 }; // só no padrão novo
+const PERGUNTAS = { min: 4, max: 6 }; // só no padrão novo (regra da skill produzir-artigo)
 const MIN_LINKS = 2;
 const MAX_LINKS = 5;
 
@@ -116,7 +115,6 @@ export function conferirArtigo({ slug, fm, corpo, publicados, imagensSemMarca = 
 
   const palavras = contarPalavras(corpo);
   if (palavras < MIN_PALAVRAS) problemas.push(`${palavras} palavras no corpo (mínimo ${MIN_PALAVRAS})`);
-  else if (novo && palavras > MAX_PALAVRAS) problemas.push(`${palavras} palavras no corpo (máximo ${MAX_PALAVRAS})`);
 
   const title = campo(fm, 'title') ?? '';
   const seoTitle = campo(fm, 'seoTitle');

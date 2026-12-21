@@ -15,8 +15,8 @@ const CAMPOS = {
 };
 
 // Corpo no padrão: primeiro parágrafo com a palavra-chave, um ## com ela, 2 links internos,
-// 3 perguntas frequentes com resposta. O total de palavras é ajustado pelo enchimento.
-function corpoPadrao({ total = 1800, perguntas = 3, links = ['a', 'b'], chaveNoParagrafo = true, chaveNoSubtitulo = true } = {}) {
+// 4 perguntas frequentes com resposta. O total de palavras é ajustado pelo enchimento.
+function corpoPadrao({ total = 1800, perguntas = 4, links = ['a', 'b'], chaveNoParagrafo = true, chaveNoSubtitulo = true } = {}) {
   const abertura = chaveNoParagrafo ? 'A coparticipação no plano de saúde muda o desconto.' : 'O desconto muda.';
   const subtitulo = chaveNoSubtitulo ? '## Como funciona a coparticipação no plano de saúde' : '## Como funciona';
   const linksMd = links.map((s) => `[veja](/blog/${s}/)`).join(' ');
@@ -70,11 +70,10 @@ test('artigo do padrão novo completo não tem problemas', () => {
   assert.deepEqual(conferir({ campos: NOVO }), []);
 });
 
-test('padrão novo: de 1.500 a 2.500 palavras', () => {
-  assert.ok(algum(conferir({ campos: NOVO, corpo: corpoPadrao({ total: 2501 }) }), /2501 palavras.*máximo 2500/));
+test('padrão novo: mínimo de 1.500 palavras e sem máximo', () => {
   assert.ok(algum(conferir({ campos: NOVO, corpo: corpoPadrao({ total: 1499 }) }), /1499 palavras.*mínimo 1500/));
-  assert.deepEqual(conferir({ campos: NOVO, corpo: corpoPadrao({ total: 2500 }) }), []);
   assert.deepEqual(conferir({ campos: NOVO, corpo: corpoPadrao({ total: 1500 }) }), []);
+  assert.deepEqual(conferir({ campos: NOVO, corpo: corpoPadrao({ total: 3200 }) }), []);
 });
 
 test('padrão novo: palavraChave no título, descrição, primeiro parágrafo e num ##, sem diferença de acento', () => {
@@ -87,10 +86,10 @@ test('padrão novo: palavraChave no título, descrição, primeiro parágrafo e 
   assert.deepEqual(conferir({ campos: { ...NOVO, palavraChave: '"COPARTICIPACAO NO PLANO DE SAUDE"' } }), []);
 });
 
-test('padrão novo: de 3 a 5 perguntas frequentes, cada uma com "?" e resposta', () => {
-  assert.ok(algum(conferir({ campos: NOVO, corpo: corpoPadrao({ perguntas: 2 }) }), /2 perguntas frequentes/));
-  assert.ok(algum(conferir({ campos: NOVO, corpo: corpoPadrao({ perguntas: 6 }) }), /6 perguntas frequentes/));
-  assert.deepEqual(conferir({ campos: NOVO, corpo: corpoPadrao({ perguntas: 5 }) }), []);
+test('padrão novo: de 4 a 6 perguntas frequentes, cada uma com "?" e resposta', () => {
+  assert.ok(algum(conferir({ campos: NOVO, corpo: corpoPadrao({ perguntas: 3 }) }), /3 perguntas frequentes \(de 4 a 6\)/));
+  assert.ok(algum(conferir({ campos: NOVO, corpo: corpoPadrao({ perguntas: 7 }) }), /7 perguntas frequentes/));
+  assert.deepEqual(conferir({ campos: NOVO, corpo: corpoPadrao({ perguntas: 6 }) }), []);
   assert.ok(algum(conferir({ campos: NOVO, corpo: corpoPadrao().replace('### Pergunta 1?', '### Pergunta 1') }), /sem "\?" no fim/));
   assert.ok(algum(conferir({ campos: NOVO, corpo: corpoPadrao().replace('Resposta 2.', '') }), /sem resposta: "Pergunta 2\?"/));
 });
