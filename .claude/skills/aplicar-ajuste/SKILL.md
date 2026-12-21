@@ -113,7 +113,8 @@ git push origin artigo/<slug>
 Push recusado quer dizer que o ramo mudou no GitHub enquanto você trabalhava. Rode `git fetch origin` e confira se `docs/ajustes/<slug>.md` ainda existe em `origin/artigo/<slug>`:
 
 - não existe mais: outra rodada já resolveu o pedido. Desfaça o seu commit local (`git reset --hard origin/artigo/<slug>`) e pare;
-- ainda existe: `git pull --rebase origin artigo/<slug>` (só o seu commit, que ainda não foi para o GitHub, é refeito por cima), `npm run build` de novo e `git push origin artigo/<slug>`. Nunca `--force`. O último commit do ramo precisa continuar sendo o `Ajuste:`, senão o e-mail não sai.
+- ainda existe: `git pull --rebase origin artigo/<slug>` (só o seu commit, que ainda não foi para o GitHub, é refeito por cima), `npm run build` de novo e `git push origin artigo/<slug>`. Nunca `--force`. O último commit do ramo precisa continuar sendo o `Ajuste:`, senão o e-mail não sai;
+- ainda existe, mas nesta rodada você trouxe a `main` para o ramo (passo 2): não use rebase, que espalharia os commits da `main` no ramo. Desfaça tudo (`git reset --hard origin/artigo/<slug>`) e recomece do passo 2.
 
 Volte ao passo 2 para o próximo pedido, se houver.
 
