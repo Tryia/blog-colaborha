@@ -3,7 +3,7 @@
 
 export const REPO = 'Tryia/blog-colaborha';
 export const HOST = 'blog.colaborha.com.br';
-export const PASTAS_PERMITIDAS = ['src/content/blog/', 'src/assets/blog/', 'docs/pautas/'];
+export const PASTAS_PERMITIDAS = ['src/content/blog/', 'src/assets/blog/', 'docs/pautas/', 'docs/ajustes/'];
 
 const PREFIXO = 'artigo/';
 
@@ -65,6 +65,27 @@ export function secaoHtml(bodyHtml, titulo) {
     return secao.replace(/<p\b[^>]*>(?:(?!<\/p>)[\s\S])*prévia do Cloudflare[\s\S]*?<\/p>/gi, '').trim();
   }
   return null;
+}
+
+/** Arquivo do pedido de ajuste no ramo do artigo. Enquanto ele existe, o pedido está pendente. */
+export function caminhoAjuste(branch) {
+  return `docs/ajustes/${branch.slice(PREFIXO.length)}.md`;
+}
+
+/**
+ * Conteúdo do arquivo do pedido: a data num cabeçalho e o texto de quem aprova, como texto puro.
+ * Nada mais vindo da página entra no arquivo. A tarefa de ajuste do Claude lê este arquivo.
+ */
+export function textoDoPedido({ data, texto }) {
+  return `---\ndata: ${data}\n---\n${texto}\n`;
+}
+
+/** Lê o arquivo do pedido de volta para { data, texto }. */
+export function lerPedido(conteudo) {
+  const normal = String(conteudo ?? '').replace(/\r\n/g, '\n');
+  const m = normal.match(/^---\ndata: ([^\n]*)\n---\n([\s\S]*)$/);
+  if (!m) return { data: '', texto: normal.trim() };
+  return { data: m[1].trim(), texto: m[2].replace(/\n$/, '') };
 }
 
 /** Estado do PR do ponto de vista de quem aprova. */

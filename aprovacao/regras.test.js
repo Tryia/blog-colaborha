@@ -9,6 +9,10 @@ import {
   arquivosForaDasPastas,
   secaoHtml,
   estadoDoPr,
+  PASTAS_PERMITIDAS,
+  caminhoAjuste,
+  textoDoPedido,
+  lerPedido,
 } from './regras.js';
 
 test('aliasPrevia segue a regra do Cloudflare', () => {
@@ -65,4 +69,21 @@ test('estadoDoPr', () => {
   assert.equal(estadoDoPr({ state: 'open', merged: false, mergeable: null }), 'calculando');
   assert.equal(estadoDoPr({ state: 'open', merged: false, mergeable: false }), 'conflito');
   assert.equal(estadoDoPr({ state: 'open', merged: false, mergeable: true }), 'pronto');
+});
+
+test('docs/ajustes/ é pasta permitida', () => {
+  assert.ok(PASTAS_PERMITIDAS.includes('docs/ajustes/'));
+  assert.deepEqual(arquivosForaDasPastas(['docs/ajustes/a.md', 'docs/outra/x.md']), ['docs/outra/x.md']);
+});
+
+test('caminhoAjuste usa o slug do ramo', () => {
+  assert.equal(caminhoAjuste('artigo/transferencia-de-carteira'), 'docs/ajustes/transferencia-de-carteira.md');
+});
+
+test('textoDoPedido e lerPedido: ida e volta com data e texto de várias linhas', () => {
+  const pedido = { data: '2026-12-21T17:30:00.000Z', texto: 'Troque "corretora" por "corretor".\n\n---\nE corte o último parágrafo.' };
+  const conteudo = textoDoPedido(pedido);
+  assert.match(conteudo, /Troque "corretora"/);
+  assert.deepEqual(lerPedido(conteudo), pedido);
+  assert.deepEqual(lerPedido(conteudo.replace(/\n/g, '\r\n')), pedido);
 });

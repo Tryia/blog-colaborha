@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { tratarPagina, tratarAcao, tratarWebhook } from './handlers.js';
 import { assinarPr, assinarWebhook } from './token.js';
 import { criarFetchFalso } from './fetch-falso.js';
+import { textoDoPedido, lerPedido } from './regras.js';
 
 const SEGREDO = 'seg';
 const WH = 'wh';
@@ -31,11 +32,28 @@ function prFalso(extra = {}) {
 }
 
 /** GitHub e Resend falsos. `prs` é a sequência devolvida pelas leituras do PR (a última se repete). */
-function cenario({ prs = [prFalso()], arquivos = ['src/content/blog/a.md'], merge = { json: { merged: true } }, resend = { json: { id: 'e1' } }, ghStatus } = {}) {
+/** `pedido` é o conteúdo de docs/ajustes/<slug>.md no ramo (null: não existe). `gravar` responde ao PUT dele. */
+function cenario({
+  prs = [prFalso()],
+  arquivos = ['src/content/blog/a.md'],
+  merge = { json: { merged: true } },
+  resend = { json: { id: 'e1' } },
+  ghStatus,
+  pedido = null,
+  gravar = { status: 201, json: { content: { path: 'docs/ajustes/a.md' } } },
+  commit = 'Artigo: Fim da escala 6x1',
+} = {}) {
   let leituras = 0;
   return criarFetchFalso(({ url, method }) => {
     if (url.startsWith('https://api.resend.com/')) return resend;
     if (ghStatus) return { status: ghStatus, json: { message: 'Bad credentials' } };
+    if (/\/commits\/[^/]+$/.test(url)) return { json: { sha: url.split('/').pop(), commit: { message: commit } } };
+    if (/\/contents\//.test(url) && method === 'PUT') return gravar;
+    if (/\/contents\//.test(url) && pedido !== null) {
+      // O GitHub devolve o conteúdo em base64 quebrado em linhas de 60 caracteres.
+      const content = Buffer.from(pedido, 'utf8').toString('base64').replace(/(.{60})/g, '$1\n');
+      return { json: { type: 'file', encoding: 'base64', content } };
+    }
     if (/\/pulls\/\d+\/files/.test(url)) return { json: arquivos.map((filename) => ({ filename })) };
     if (/\/pulls\/\d+\/merge$/.test(url)) return merge;
     if (/\/pulls\/\d+$/.test(url) && method === 'PATCH') return { json: { state: 'closed' } };
@@ -305,4 +323,194 @@ test('webhook: falha no Resend vira 502 para o GitHub permitir reenvio', async (
   const fetch = cenario({ resend: { status: 500, json: { message: 'erro' } } });
   const r = await webhook('pull_request', { action: 'reopened', number: 4, pull_request: prFalso() }, { fetch });
   assert.equal(r.status, 502);
+});
+
+// ── Pedir ajuste ──────────────────────────────────────────────────────────────────────────────
+const pedidoDe = (texto, data = '2026-12-21T17:30:00.000Z') => textoDoPedido({ data, texto });
+const prA = (extra = {}) => prFalso({ head: { ref: 'artigo/a', sha: 'abc', repo: { full_name: 'Tryia/blog-colaborha' } }, ...extra });
+const camposAjuste = async (pedido) => ({ t: await tk4(), sha: 'abc', acao: 'ajuste', pedido });
+const gravacoes = (fetch) => fetch.chamadas.filter((c) => c.method === 'PUT' && /\/contents\//.test(c.url));
+
+test('página pronta mostra Pedir ajuste e procura o pedido no ramo do artigo', async () => {
+  const fetch = cenario();
+  const html = await (await abrir(`/aprovar/4?t=${await tk4()}`, fetch)).text();
+  assert.match(html, />Pedir ajuste</);
+  assert.ok(
+    fetch.chamadas.some(
+      (c) =>
+        c.method === 'GET' &&
+        c.url.endsWith('/contents/docs/ajustes/fim-da-escala-6x1-beneficios.md?ref=artigo%2Ffim-da-escala-6x1-beneficios'),
+    ),
+  );
+});
+
+test('?ajuste=1 mostra a caixa do pedido', async () => {
+  const fetch = cenario();
+  const html = await (await abrir(`/aprovar/4?t=${await tk4()}&ajuste=1`, fetch)).text();
+  assert.match(html, /name="pedido"/);
+  assert.match(html, /name="acao" value="ajuste"/);
+  assert.match(html, /name="sha" value="abc"/);
+});
+
+test('página com pedido pendente mostra o pedido e esconde Publicar', async () => {
+  const fetch = cenario({ pedido: pedidoDe('Mude o título <script>alert(1)</script>') });
+  for (const extra of ['', '&ajuste=1']) {
+    const html = await (await abrir(`/aprovar/4?t=${await tk4()}${extra}`, fetch)).text();
+    assert.match(html, /Ajuste pedido em/);
+    assert.match(html, /Mude o título &lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+    assert.doesNotMatch(html, /<script>alert/);
+    assert.doesNotMatch(html, /value="publicar"/);
+    assert.doesNotMatch(html, /name="pedido"/);
+  }
+});
+
+test('enviar pedido grava o arquivo no ramo', async () => {
+  const fetch = cenario({ prs: [prA()] });
+  const r = await enviar(4, await camposAjuste('  Troque "corretora" por "corretor" no segundo parágrafo.\r\nE só.  '), fetch);
+  assert.equal(r.status, 200);
+  assert.match(await r.text(), /Pedido enviado\. A versão nova chega por e-mail em alguns minutos\./);
+  const [put, ...outros] = gravacoes(fetch);
+  assert.equal(outros.length, 0);
+  assert.match(put.url, /\/repos\/Tryia\/blog-colaborha\/contents\/docs\/ajustes\/a\.md$/);
+  const corpo = JSON.parse(put.body);
+  assert.equal(corpo.branch, 'artigo/a');
+  assert.equal(corpo.message, 'Pedido de ajuste: a');
+  const pedido = lerPedido(Buffer.from(corpo.content, 'base64').toString('utf8'));
+  assert.equal(pedido.texto, 'Troque "corretora" por "corretor" no segundo parágrafo.\nE só.');
+  assert.ok(!Number.isNaN(Date.parse(pedido.data)));
+  assert.equal(mutacoes(fetch).length, 1);
+});
+
+test('pedido de 10 e de 2.000 caracteres é aceito', async () => {
+  for (const pedido of ['x'.repeat(10), 'x'.repeat(2000)]) {
+    const fetch = cenario({ prs: [prA()] });
+    assert.equal((await enviar(4, await camposAjuste(pedido), fetch)).status, 200);
+    assert.equal(gravacoes(fetch).length, 1);
+  }
+});
+
+test('pedido curto ou longo é recusado', async () => {
+  for (const pedido of ['x'.repeat(9), 'x'.repeat(2001), ' '.repeat(12)]) {
+    const fetch = cenario({ prs: [prA()] });
+    const r = await enviar(4, await camposAjuste(pedido), fetch);
+    assert.equal(r.status, 400);
+    assert.match(await r.text(), /de 10 a 2\.000 caracteres/);
+    assert.equal(mutacoes(fetch).length, 0);
+  }
+});
+
+test('segundo pedido com outro pendente é recusado', async () => {
+  const fetch = cenario({ prs: [prA()], pedido: pedidoDe('Primeiro pedido, ainda pendente.') });
+  const r = await enviar(4, await camposAjuste('Segundo pedido que não pode entrar.'), fetch);
+  assert.equal(r.status, 409);
+  assert.match(await r.text(), /Já existe um pedido de ajuste/);
+  assert.equal(mutacoes(fetch).length, 0);
+});
+
+test('dois pedidos ao mesmo tempo: o GitHub recusa o segundo (422) e a página explica', async () => {
+  const fetch = cenario({ prs: [prA()], gravar: { status: 422, json: { message: '"sha" wasn\'t supplied.' } } });
+  const r = await enviar(4, await camposAjuste('Pedido enviado em duas abas.'), fetch);
+  assert.equal(r.status, 409);
+  assert.match(await r.text(), /Já existe um pedido de ajuste/);
+});
+
+test('pedido com o artigo mudado desde a abertura (sha diferente): recusado sem gravar', async () => {
+  const fetch = cenario({ prs: [prA({ head: { ref: 'artigo/a', sha: 'novo', repo: { full_name: 'Tryia/blog-colaborha' } } })] });
+  const r = await enviar(4, await camposAjuste('Pedido sobre a versão antiga.'), fetch);
+  assert.equal(r.status, 409);
+  assert.match(await r.text(), /O artigo mudou/);
+  assert.equal(mutacoes(fetch).length, 0);
+});
+
+test('publicar com pedido pendente é recusado', async () => {
+  const fetch = cenario({ pedido: pedidoDe('Pedido pendente.') });
+  const r = await enviar(4, { t: await tk4(), sha: 'abc', acao: 'publicar' }, fetch);
+  assert.equal(r.status, 409);
+  assert.match(await r.text(), /pedido de ajuste/);
+  assert.equal(mutacoes(fetch).length, 0);
+});
+
+test('pedido em artigo publicado ou descartado mostra o estado', async () => {
+  for (const [pr, re] of [
+    [prA({ state: 'closed', merged: true }), /Já publicado/],
+    [prA({ state: 'closed' }), /Descartado/],
+  ]) {
+    const fetch = cenario({ prs: [pr] });
+    const r = await enviar(4, await camposAjuste('Pedido tarde demais para valer.'), fetch);
+    assert.match(await r.text(), re);
+    assert.equal(mutacoes(fetch).length, 0);
+  }
+});
+
+// ── E-mail da versão revisada ─────────────────────────────────────────────────────────────────
+const AJUSTE = 'Ajuste: título mais curto e um dado novo\n\nO que mudou\n- Título mais curto\n- Novo parágrafo sobre o <prazo> da ANS';
+
+test('synchronize com commit Ajuste manda e-mail de versão revisada', async () => {
+  const fetch = cenario({ commit: AJUSTE });
+  const r = await webhook('pull_request', { action: 'synchronize', number: 4, pull_request: prFalso() }, { fetch });
+  assert.equal(r.status, 200);
+  assert.ok(fetch.chamadas.some((c) => c.url === 'https://api.github.com/repos/Tryia/blog-colaborha/commits/abc'));
+  const enviados = resendChamadas(fetch);
+  assert.equal(enviados.length, 1);
+  const corpo = JSON.parse(enviados[0].body);
+  assert.deepEqual(corpo.to, ['a@x.com', 'b@x.com']);
+  assert.equal(corpo.from, 'Blog ColaboRHa <onboarding@resend.dev>');
+  assert.equal(corpo.subject, 'Versão revisada para aprovar: Fim da escala 6x1');
+  assert.match(corpo.html, /<li>Título mais curto<\/li>/);
+  assert.match(corpo.html, /o &lt;prazo&gt; da ANS/);
+  assert.doesNotMatch(corpo.html, /<prazo>/);
+  assert.match(corpo.html, /A prévia leva cerca de 1 minuto para atualizar/);
+  assert.ok(corpo.html.includes(`https://blog.colaborha.com.br/aprovar/4?t=${await tk4()}`));
+  assert.match(corpo.text, /- Novo parágrafo sobre o <prazo> da ANS/);
+  assert.equal(corpo.text.match(/O que mudou/g).length, 1, 'o título O que mudou do commit não se repete');
+});
+
+test('synchronize sem Ajuste não manda e-mail', async () => {
+  for (const commit of ['Pedido de ajuste: a', 'Corrige o link da fonte', 'Merge branch main into artigo/a']) {
+    const fetch = cenario({ commit });
+    const r = await webhook('pull_request', { action: 'synchronize', number: 4, pull_request: prFalso() }, { fetch });
+    assert.equal(r.status, 204);
+    assert.equal(resendChamadas(fetch).length, 0);
+  }
+});
+
+test('synchronize em PR que não é de artigo é ignorado', async () => {
+  const fetch = cenario({ commit: AJUSTE });
+  const outro = prFalso({ head: { ref: 'melhoria/x', sha: 'abc', repo: { full_name: 'Tryia/blog-colaborha' } } });
+  const r = await webhook('pull_request', { action: 'synchronize', number: 4, pull_request: outro }, { fetch });
+  assert.equal(r.status, 204);
+  assert.equal(fetch.chamadas.length, 0);
+});
+
+test('erro do Resend no revisado devolve 502', async () => {
+  const fetch = cenario({ commit: AJUSTE, resend: { status: 500, json: { message: 'erro' } } });
+  const r = await webhook('pull_request', { action: 'synchronize', number: 4, pull_request: prFalso() }, { fetch });
+  assert.equal(r.status, 502);
+});
+
+test('erro do GitHub ao ler o commit devolve 502 para o GitHub reenviar', async () => {
+  const fetch = cenario({ ghStatus: 401 });
+  const r = await webhook('pull_request', { action: 'synchronize', number: 4, pull_request: prFalso() }, { fetch });
+  assert.equal(r.status, 502);
+  assert.equal(resendChamadas(fetch).length, 0);
+});
+
+test('e-mail revisado não mostra as linhas de assinatura que a nuvem põe no fim do commit', async () => {
+  const commit = `${AJUSTE}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01X`;
+  const fetch = cenario({ commit });
+  await webhook('pull_request', { action: 'synchronize', number: 4, pull_request: prFalso() }, { fetch });
+  const corpo = JSON.parse(resendChamadas(fetch)[0].body);
+  for (const saida of [corpo.html, corpo.text]) {
+    assert.doesNotMatch(saida, /Co-Authored-By|Claude-Session|noreply@anthropic|claude\.ai\/code/);
+  }
+  assert.match(corpo.html, /<li>Título mais curto<\/li>/);
+});
+
+test('segunda aba envia pedido depois do primeiro (o artigo já mudou com o pedido): diz que o ajuste já foi pedido', async () => {
+  const depoisDoPedido = prA({ head: { ref: 'artigo/a', sha: 'pedido', repo: { full_name: 'Tryia/blog-colaborha' } } });
+  const fetch = cenario({ prs: [depoisDoPedido], pedido: pedidoDe('Primeiro pedido, da outra aba.') });
+  const r = await enviar(4, await camposAjuste('Segundo pedido, da aba antiga.'), fetch);
+  assert.equal(r.status, 409);
+  assert.match(await r.text(), /Já existe um pedido de ajuste/);
+  assert.equal(mutacoes(fetch).length, 0);
 });

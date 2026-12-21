@@ -63,3 +63,39 @@ test('resposta de erro vira ErroGithub com o status', async () => {
   const fetch = criarFetchFalso(() => ({ status: 401, json: { message: 'Bad credentials' } }));
   await assert.rejects(criarGithub({ token: 'tk', fetch }).lerPr(5), (e) => e instanceof ErroGithub && e.status === 401);
 });
+
+test('lerArquivo decodifica o base64 do GitHub (UTF-8, em linhas) e devolve null em 404', async () => {
+  const texto = 'Ajuste: troque "operação" por "operadora" ✓\n'.repeat(4);
+  const content = Buffer.from(texto, 'utf8').toString('base64').replace(/(.{60})/g, '$1\n');
+  const fetch = criarFetchFalso(({ url }) => (url.includes('/contents/docs/ajustes/a.md') ? { json: { encoding: 'base64', content } } : undefined));
+  const gh = criarGithub({ token: 'tk', fetch });
+  assert.equal(await gh.lerArquivo('docs/ajustes/a.md', 'artigo/a'), texto);
+  assert.equal(fetch.chamadas[0].url, `${BASE}/contents/docs/ajustes/a.md?ref=artigo%2Fa`);
+  assert.equal(await gh.lerArquivo('docs/ajustes/b.md', 'artigo/b'), null);
+});
+
+test('lerArquivo repassa erro que não é 404', async () => {
+  const fetch = criarFetchFalso(() => ({ status: 401, json: { message: 'Bad credentials' } }));
+  await assert.rejects(criarGithub({ token: 'tk', fetch }).lerArquivo('docs/ajustes/a.md', 'artigo/a'), ErroGithub);
+});
+
+test('gravarArquivo faz PUT no ramo com o conteúdo em base64 UTF-8', async () => {
+  const fetch = criarFetchFalso(() => ({ status: 201, json: { content: {} } }));
+  await criarGithub({ token: 'tk', fetch }).gravarArquivo({
+    caminho: 'docs/ajustes/a.md',
+    branch: 'artigo/a',
+    conteudo: 'Ação ✓',
+    mensagem: 'Pedido de ajuste: a',
+  });
+  const [c] = fetch.chamadas;
+  assert.equal(c.method, 'PUT');
+  assert.equal(c.url, `${BASE}/contents/docs/ajustes/a.md`);
+  const corpo = JSON.parse(c.body);
+  assert.deepEqual(corpo, { message: 'Pedido de ajuste: a', branch: 'artigo/a', content: Buffer.from('Ação ✓', 'utf8').toString('base64') });
+});
+
+test('lerCommit devolve a mensagem do commit', async () => {
+  const fetch = criarFetchFalso(() => ({ json: { sha: 'abc', commit: { message: 'Ajuste: x\n\nO que mudou' } } }));
+  assert.deepEqual(await criarGithub({ token: 'tk', fetch }).lerCommit('abc'), { message: 'Ajuste: x\n\nO que mudou' });
+  assert.equal(fetch.chamadas[0].url, `${BASE}/commits/abc`);
+});

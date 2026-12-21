@@ -12,6 +12,19 @@ export class ErroGithub extends Error {
   }
 }
 
+// Base64 de texto em UTF-8, nos dois sentidos (atob e btoa só lidam com bytes).
+function deBase64(b64) {
+  const bytes = Uint8Array.from(atob(String(b64).replace(/\s/g, '')), (c) => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+function paraBase64(texto) {
+  let binario = '';
+  for (const byte of new TextEncoder().encode(texto)) binario += String.fromCharCode(byte);
+  return btoa(binario);
+}
+
+const caminhoNaApi = (caminho) => caminho.split('/').map(encodeURIComponent).join('/');
+
 /**
  * @param {{ token: string, fetch: typeof fetch }} opcoes
  */
@@ -55,5 +68,30 @@ export function criarGithub({ token, fetch }) {
     mesclar: (n, sha) => chamar(`/pulls/${n}/merge`, { method: 'PUT', corpo: { merge_method: 'merge', sha } }),
 
     fechar: (n) => chamar(`/pulls/${n}`, { method: 'PATCH', corpo: { state: 'closed' } }),
+
+    /** Mensagem de um commit (primeira linha e corpo). */
+    async lerCommit(sha) {
+      const { commit } = await chamar(`/commits/${encodeURIComponent(sha)}`);
+      return { message: commit?.message ?? '' };
+    },
+
+    /** Texto de um arquivo num ramo; null quando o arquivo não existe. */
+    async lerArquivo(caminho, ref) {
+      try {
+        const arquivo = await chamar(`/contents/${caminhoNaApi(caminho)}?ref=${encodeURIComponent(ref)}`);
+        return deBase64(arquivo.content);
+      } catch (e) {
+        if (e instanceof ErroGithub && e.status === 404) return null;
+        throw e;
+      }
+    },
+
+    /** Cria um arquivo num ramo com um commit. O GitHub recusa (422) se o arquivo já existir. */
+    async gravarArquivo({ caminho, branch, conteudo, mensagem }) {
+      await chamar(`/contents/${caminhoNaApi(caminho)}`, {
+        method: 'PUT',
+        corpo: { message: mensagem, branch, content: paraBase64(conteudo) },
+      });
+    },
   };
 }

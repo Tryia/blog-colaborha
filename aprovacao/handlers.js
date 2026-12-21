@@ -1,15 +1,28 @@
 // Fluxo das requisições da aprovação por e-mail.
 // GET /aprovar/:pr  -> tratarPagina (nunca altera nada)
-// POST /aprovar/:pr -> tratarAcao (publicar ou descartar)
-// POST /aprovar/aviso -> tratarWebhook (GitHub avisa que abriu um PR de artigo; envia o e-mail)
+// POST /aprovar/:pr -> tratarAcao (publicar, pedir ajuste ou descartar)
+// POST /aprovar/aviso -> tratarWebhook (GitHub avisa que abriu um PR de artigo, ou que a tarefa de
+//                        ajuste subiu um commit "Ajuste:"; envia o e-mail de aprovação ou de versão revisada)
 
-import { HOST, ehPrDeArtigo, arquivosForaDasPastas, urlArtigo, urlPreviaArtigo, secaoHtml, estadoDoPr } from './regras.js';
+import {
+  HOST,
+  ehPrDeArtigo,
+  arquivosForaDasPastas,
+  urlArtigo,
+  urlPreviaArtigo,
+  secaoHtml,
+  estadoDoPr,
+  caminhoAjuste,
+  textoDoPedido,
+  lerPedido,
+} from './regras.js';
 import { assinarPr, conferirToken, webhookValido } from './token.js';
 import { criarGithub, ErroGithub } from './github.js';
-import { paginaArtigo, paginaConfirmarDescarte, paginaMensagem, emailAviso } from './paginas.js';
+import { paginaArtigo, paginaConfirmarDescarte, paginaMensagem, paginaPedirAjuste, emailAviso, emailRevisado } from './paginas.js';
 
 const OBRIGATORIAS = ['GITHUB_TOKEN', 'APROVACAO_SECRET', 'GITHUB_WEBHOOK_SECRET', 'RESEND_API_KEY', 'EMAIL_APROVACAO'];
 const REMETENTE_PADRAO = 'Blog ColaboRHa <onboarding@resend.dev>';
+const PEDIDO = { min: 10, max: 2000 };
 
 const CABECALHOS = {
   'Content-Type': 'text/html; charset=utf-8',
@@ -75,6 +88,12 @@ async function prepararPr({ request, env, params, fetch, esperar, token }) {
   return { gh, n, pr };
 }
 
+/** Pedido de ajuste ainda não aplicado ({ data, texto }) ou null. Lido no ramo, que é o estado mais recente. */
+async function pedidoPendente(gh, pr) {
+  const conteudo = await gh.lerArquivo(caminhoAjuste(pr.head.ref), pr.head.ref);
+  return conteudo === null ? null : lerPedido(conteudo);
+}
+
 async function temMudancaTecnica(gh, n) {
   return arquivosForaDasPastas(await gh.listarArquivos(n)).length > 0;
 }
@@ -104,6 +123,10 @@ export async function tratarPagina({ request, env, params, fetch, esperar = espe
     if (resposta) return resposta;
     if (await temMudancaTecnica(gh, n)) return tecnico();
 
+    const pedido = await pedidoPendente(gh, pr);
+    if (url.searchParams.get('ajuste') === '1' && !pedido) {
+      return html(paginaPedirAjuste({ numero: n, titulo: tituloDoPr(pr), token, sha: pr.head.sha }));
+    }
     return html(
       paginaArtigo({
         numero: n,
@@ -113,6 +136,7 @@ export async function tratarPagina({ request, env, params, fetch, esperar = espe
         urlPrevia: urlPreviaArtigo(pr.head.ref),
         token,
         sha: pr.head.sha,
+        pedido,
       }),
     );
   });
@@ -161,18 +185,30 @@ export async function tratarAcao({ request, env, params, fetch, esperar = espera
       await gh.fechar(n);
       return mensagem(200, 'Artigo descartado', 'Artigo descartado. O assunto não volta para a rotina. Se mudar de ideia, peça ao Claude.');
     }
-    if (acao !== 'publicar') return linkInvalido(400);
+    if (acao !== 'publicar' && acao !== 'ajuste') return linkInvalido(400);
 
     const resposta = respostaDoEstado(pr, estado);
     if (resposta) return resposta;
     if (await temMudancaTecnica(gh, n)) return tecnico();
 
+    const abrirDeNovo = { href: `/aprovar/${n}?t=${encodeURIComponent(token)}`, rotulo: 'Abrir de novo' };
     const mudou = () =>
-      mensagem(409, 'O artigo mudou', 'O artigo mudou desde que você abriu a página. Abra de novo para ver a versão atual.', {
-        href: `/aprovar/${n}?t=${encodeURIComponent(token)}`,
-        rotulo: 'Abrir de novo',
-      });
-    if (form.get('sha') !== pr.head.sha) return mudou();
+      mensagem(409, 'O artigo mudou', 'O artigo mudou desde que você abriu a página. Abra de novo para ver a versão atual.', abrirDeNovo);
+    const shaMudou = form.get('sha') !== pr.head.sha;
+
+    // No pedido, o pedido pendente é conferido antes do sha: o próprio pedido de outra aba muda o
+    // sha, e a mensagem certa nesse caso é "Ajuste já pedido", não "O artigo mudou".
+    if (acao === 'ajuste') return enviarPedido({ gh, pr, texto: form.get('pedido'), abrirDeNovo, mudou: shaMudou ? mudou : null });
+    if (shaMudou) return mudou();
+
+    if (await pedidoPendente(gh, pr)) {
+      return mensagem(
+        409,
+        'Ajuste em andamento',
+        'Há um pedido de ajuste em andamento para este artigo. A versão nova chega por e-mail em alguns minutos, e aí você pode publicar.',
+        abrirDeNovo,
+      );
+    }
 
     try {
       await gh.mesclar(n, pr.head.sha);
@@ -185,6 +221,52 @@ export async function tratarAcao({ request, env, params, fetch, esperar = espera
       rotulo: 'Ver o artigo no blog',
     });
   });
+}
+
+/** Grava o pedido de ajuste no ramo do artigo. A tarefa de ajuste do Claude é disparada por esse push. */
+async function enviarPedido({ gh, pr, texto, abrirDeNovo, mudou }) {
+  const pedido = String(texto ?? '').replace(/\r\n?/g, '\n').trim();
+  if (pedido.length < PEDIDO.min || pedido.length > PEDIDO.max) {
+    return mensagem(400, 'Pedido fora do tamanho', 'O pedido precisa ter de 10 a 2.000 caracteres.', {
+      href: `${abrirDeNovo.href}&ajuste=1`,
+      rotulo: 'Escrever de novo',
+    });
+  }
+  const jaPedido = () =>
+    mensagem(409, 'Ajuste já pedido', 'Já existe um pedido de ajuste para este artigo. A versão nova chega por e-mail em alguns minutos.', abrirDeNovo);
+  if (await pedidoPendente(gh, pr)) return jaPedido();
+  if (mudou) return mudou();
+
+  try {
+    await gh.gravarArquivo({
+      caminho: caminhoAjuste(pr.head.ref),
+      branch: pr.head.ref,
+      conteudo: textoDoPedido({ data: new Date().toISOString(), texto: pedido }),
+      mensagem: `Pedido de ajuste: ${pr.head.ref.replace(/^artigo\//, '')}`,
+    });
+  } catch (e) {
+    // 422: o arquivo passou a existir entre a leitura e a gravação (dois envios ao mesmo tempo).
+    if (e instanceof ErroGithub && e.status === 422) return jaPedido();
+    throw e;
+  }
+  return mensagem(200, 'Pedido enviado', 'Pedido enviado. A versão nova chega por e-mail em alguns minutos.');
+}
+
+/**
+ * "O que mudou" de um commit "Ajuste: <resumo>": o corpo, sem a linha de título "O que mudou" e
+ * sem as linhas de assinatura do fim (Co-Authored-By, Claude-Session), que a nuvem do Claude
+ * acrescenta e que não interessam a quem aprova. Sem corpo, fica o resumo da primeira linha.
+ */
+function mudancasDoCommit(message) {
+  const [primeira, ...resto] = message.replace(/\r\n/g, '\n').split('\n');
+  const blocos = resto.join('\n').trim().split(/\n\s*\n/);
+  const ehAssinatura = (bloco) => bloco.split('\n').every((l) => /^[A-Za-z][\w-]*:\s+\S/.test(l.trim()));
+  while (blocos.length && ehAssinatura(blocos.at(-1))) blocos.pop();
+  const corpo = blocos
+    .join('\n\n')
+    .replace(/^\s*O que mudou:?\s*$/im, '')
+    .trim();
+  return corpo || primeira.replace(/^Ajuste:\s*/, '').trim();
 }
 
 const texto = (corpo, status = 200) => new Response(corpo, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
@@ -205,25 +287,37 @@ export async function tratarWebhook({ request, env, fetch }) {
   } catch {
     return texto('corpo inválido', 400);
   }
-  if (!['opened', 'reopened'].includes(payload.action) || !ehPrDeArtigo(payload.pull_request)) {
+  if (!['opened', 'reopened', 'synchronize'].includes(payload.action) || !ehPrDeArtigo(payload.pull_request)) {
     return new Response(null, { status: 204 });
   }
 
   const n = payload.pull_request.number;
+  const gh = criarGithub({ token: env.GITHUB_TOKEN, fetch });
   let pr;
+  let ajuste = null;
   try {
-    pr = await criarGithub({ token: env.GITHUB_TOKEN, fetch }).lerPr(n);
+    // Push no ramo do artigo: só o commit "Ajuste:" da tarefa de ajuste vira e-mail. O commit
+    // "Pedido de ajuste:" da página e qualquer correção manual não avisam ninguém.
+    if (payload.action === 'synchronize') {
+      const { message } = await gh.lerCommit(payload.pull_request.head.sha);
+      if (!/^Ajuste:/.test(message)) return new Response(null, { status: 204 });
+      ajuste = message;
+    }
+    pr = await gh.lerPr(n);
   } catch (e) {
     if (e instanceof ErroGithub) return texto(`GitHub ${e.status}`, 502);
     throw e;
   }
   const token = await assinarPr(env.APROVACAO_SECRET, n);
-  const email = emailAviso({
-    titulo: tituloDoPr(pr),
-    resumoHtml: secaoHtml(pr.body_html, 'Resumo'),
-    atencaoHtml: secaoHtml(pr.body_html, 'Pontos de atenção'),
-    link: `https://${HOST}/aprovar/${n}?t=${token}`,
-  });
+  const link = `https://${HOST}/aprovar/${n}?t=${token}`;
+  const email = ajuste
+    ? emailRevisado({ titulo: tituloDoPr(pr), mudancasTexto: mudancasDoCommit(ajuste), link })
+    : emailAviso({
+        titulo: tituloDoPr(pr),
+        resumoHtml: secaoHtml(pr.body_html, 'Resumo'),
+        atencaoHtml: secaoHtml(pr.body_html, 'Pontos de atenção'),
+        link,
+      });
   const resposta = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },

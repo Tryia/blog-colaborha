@@ -45,6 +45,11 @@ code{font-size:.9em;background:${COR.superficie};padding:0 .25em;border-radius:.
 .revisar td,.revisar th{border:1px solid ${COR.linha};padding:.4rem .5rem;vertical-align:top;text-align:left}
 .acoes{margin-top:2rem;padding-top:1.5rem;border-top:1px solid ${COR.linha};display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
 form{margin:0}
+label{display:block;font-weight:600;margin:1.5rem 0 .5rem}
+textarea{width:100%;min-height:10rem;padding:.75rem;border:1px solid ${COR.linhaForte};border-radius:.75rem;font:inherit;color:${COR.tinta};resize:vertical}
+.pedido{margin-top:2rem;padding:1rem 1.25rem;background:${COR.superficie};border:1px solid ${COR.linha};border-radius:.75rem}
+.pedido h2{margin-top:0}
+.texto-pedido{white-space:pre-wrap;border-left:3px solid ${COR.acento};padding-left:.75rem;margin:.75rem 0}
 `;
 
 function documento(titulo, conteudo) {
@@ -68,25 +73,76 @@ ${conteudo}
 </html>`;
 }
 
-export function paginaArtigo({ numero, titulo, resumoHtml, revisarHtml, urlPrevia, token, sha }) {
+/** Data e hora de Brasília, como "21/12/2026, 14:30". Vazio se a data não for válida. */
+function dataHora(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleString('pt-BR', {
+    timeZone: 'America/Sao_Paulo',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
+/** Com `pedido` ({ data, texto }), mostra o ajuste pendente no lugar de Publicar e Pedir ajuste. */
+export function paginaArtigo({ numero, titulo, resumoHtml, revisarHtml, urlPrevia, token, sha, pedido }) {
   const t = escaparHtml(token);
-  return documento(
-    titulo,
-    `<p class="discreto">Artigo esperando sua aprovação</p>
-<h1>${escaparHtml(titulo)}</h1>
-${resumoHtml || ''}
-<p><a class="botao secundario" href="${escaparHtml(urlPrevia)}" target="_blank" rel="noopener noreferrer">Ler o artigo como vai ficar</a></p>
-${revisarHtml ? `<h2>Pontos para conferir</h2>\n<div class="revisar">${revisarHtml}</div>` : ''}
+  const descartar = `<a class="discreto" href="/aprovar/${numero}?t=${t}&amp;descartar=1">Descartar este artigo</a>`;
+  const quando = pedido && dataHora(pedido.data);
+  const acoes = pedido
+    ? `<div class="pedido">
+<h2>Ajuste pedido${quando ? ` em ${escaparHtml(quando)}` : ''}</h2>
+<div class="texto-pedido">${escaparHtml(pedido.texto)}</div>
+<p>A versão nova chega por e-mail em alguns minutos.</p>
+</div>
 <div class="acoes">
+${descartar}
+</div>`
+    : `<div class="acoes">
 <form method="post" action="/aprovar/${numero}" onsubmit="this.querySelector('button').disabled=true">
 <input type="hidden" name="t" value="${t}">
 <input type="hidden" name="sha" value="${escaparHtml(sha)}">
 <input type="hidden" name="acao" value="publicar">
 <button class="botao" type="submit">Publicar</button>
 </form>
-<a class="discreto" href="/aprovar/${numero}?t=${t}&amp;descartar=1">Descartar este artigo</a>
+<a class="botao secundario" href="/aprovar/${numero}?t=${t}&amp;ajuste=1">Pedir ajuste</a>
+${descartar}
 </div>
-<p class="discreto">Publicar põe o artigo no ar em cerca de 2 minutos.</p>`,
+<p class="discreto">Publicar põe o artigo no ar em cerca de 2 minutos. Pedir ajuste devolve o artigo ao Claude com o que você quer mudar.</p>`;
+  return documento(
+    titulo,
+    `<p class="discreto">${pedido ? 'Ajuste em andamento' : 'Artigo esperando sua aprovação'}</p>
+<h1>${escaparHtml(titulo)}</h1>
+${resumoHtml || ''}
+<p><a class="botao secundario" href="${escaparHtml(urlPrevia)}" target="_blank" rel="noopener noreferrer">Ler o artigo como vai ficar</a></p>
+${revisarHtml ? `<h2>Pontos para conferir</h2>\n<div class="revisar">${revisarHtml}</div>` : ''}
+${acoes}`,
+  );
+}
+
+export function paginaPedirAjuste({ numero, titulo, token, sha }) {
+  const t = escaparHtml(token);
+  return documento(
+    'Pedir ajuste',
+    `<p class="discreto">Pedir ajuste</p>
+<h1>${escaparHtml(titulo)}</h1>
+<p>Escreva o que quer mudar no artigo. Pode ser trocar uma frase ou algumas palavras, acrescentar ou cortar um trecho, ou incluir um dado.</p>
+<p>O Claude refaz o artigo seguindo as regras do blog, e a versão nova chega por e-mail em alguns minutos para você aprovar.</p>
+<form method="post" action="/aprovar/${numero}" onsubmit="this.querySelector('button').disabled=true">
+<input type="hidden" name="t" value="${t}">
+<input type="hidden" name="sha" value="${escaparHtml(sha)}">
+<input type="hidden" name="acao" value="ajuste">
+<label for="pedido">O que mudar</label>
+<textarea id="pedido" name="pedido" rows="8" minlength="10" maxlength="2000" required placeholder="Exemplo. No terceiro parágrafo, troque &quot;cerca de&quot; por &quot;aproximadamente&quot;."></textarea>
+<p class="discreto">De 10 a 2.000 caracteres.</p>
+<div class="acoes">
+<button class="botao" type="submit">Enviar pedido</button>
+<a class="discreto" href="/aprovar/${numero}?t=${t}">Voltar</a>
+</div>
+</form>`,
   );
 }
 
@@ -162,5 +218,47 @@ ${atencaoHtml || `<p>${SEM_ATENCAO}</p>`}
   ]
     .filter(Boolean)
     .join('\n\n');
+  return { subject, html, text };
+}
+
+/** "O que mudou" do commit de ajuste: lista quando todas as linhas começam com "- ", senão parágrafo. */
+function mudancasHtml(texto) {
+  const linhas = String(texto ?? '')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+  if (linhas.length === 0) return '<p>O que mudou está na página.</p>';
+  if (linhas.every((l) => /^[-*]\s/.test(l))) {
+    return `<ul>${linhas.map((l) => `<li>${escaparHtml(l.replace(/^[-*]\s+/, ''))}</li>`).join('')}</ul>`;
+  }
+  return `<p>${linhas.map(escaparHtml).join('<br>')}</p>`;
+}
+
+const NOTA_PREVIA = 'A prévia leva cerca de 1 minuto para atualizar.';
+
+export function emailRevisado({ titulo, mudancasTexto, link }) {
+  const subject = `Versão revisada para aprovar: ${titulo}`;
+  const html = `<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"></head>
+<body style="margin:0;background:${COR.superficie};">
+<div style="max-width:560px;margin:0 auto;padding:24px 16px;font-family:${FONTE};color:${COR.tinta};font-size:16px;line-height:1.55;">
+<div style="background:#ffffff;border:1px solid ${COR.linha};border-radius:16px;padding:24px;">
+<p style="margin:0 0 8px;color:${COR.suave};font-size:14px;">Blog ColaboRHa · versão revisada para aprovar</p>
+<h1 style="margin:0 0 16px;font-size:24px;line-height:1.2;font-weight:400;">${escaparHtml(titulo)}</h1>
+<p>Há uma versão nova deste artigo para você conferir e aprovar.</p>
+<h2 style="margin:24px 0 8px;font-size:16px;font-weight:600;">O que mudou</h2>
+${mudancasHtml(mudancasTexto)}
+<p style="margin:28px 0 8px;"><a href="${escaparHtml(link)}" style="display:inline-block;background:${COR.acento};color:${COR.escuro};text-decoration:none;font-weight:600;border-radius:999px;padding:12px 24px;">Ler e aprovar</a></p>
+<p style="margin:16px 0 0;color:${COR.suave};font-size:14px;">${NOTA_PREVIA} ${RODAPE}</p>
+</div>
+</div>
+</body></html>`;
+  const text = [
+    subject,
+    'Há uma versão nova deste artigo para você conferir e aprovar.',
+    `O que mudou:\n${String(mudancasTexto ?? '').trim() || 'O que mudou está na página.'}`,
+    `Ler e aprovar: ${link}`,
+    `${NOTA_PREVIA} ${RODAPE}`,
+  ].join('\n\n');
   return { subject, html, text };
 }
