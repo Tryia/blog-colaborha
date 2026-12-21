@@ -31,7 +31,7 @@ done
 
 Sem nenhuma linha na saída, **não há pedido**: termine com "Nenhum pedido de ajuste." sem commit e sem push. Isso é o normal na rodada que o seu próprio push dispara ao apagar o pedido, e nas rodadas de segurança das 12h e das 17h.
 
-Ignore o pedido de ramo que já está na `main` (`git merge-base --is-ancestor origin/artigo/<slug> origin/main` dá certo): o artigo já foi publicado. Diga isso no resumo.
+Ignore o pedido de ramo que já está na `main` (`git merge-base --is-ancestor origin/artigo/<slug> origin/main` dá certo): o artigo já foi publicado. Diga isso no resumo. Se o `gh` funcionar, ignore também o pedido de ramo cujo pull request não está aberto (`gh pr view artigo/<slug> --json state -q .state` diferente de `OPEN`): o artigo foi descartado, e o GitHub não manda e-mail de pull request fechado. Sem `gh`, siga.
 
 Com mais de um pedido, comece pelo de data mais antiga (linha `data:` do arquivo).
 
@@ -90,11 +90,11 @@ Depois apague o pedido: `git rm docs/ajustes/<slug>.md`. Enquanto esse arquivo e
 
 Rode `npm run build`. Ele começa pela conferência (`npm run checar`), com as regras da `produzir-artigo`. Se falhar, corrija e rode de novo.
 
-Se o build não passar depois de duas tentativas, desfaça a mudança no artigo e nas imagens (`git restore --source=HEAD -- src/`), registre no histórico que o pedido não foi aplicado, apague o pedido mesmo assim e siga para o commit com o resumo `Ajuste: pedido não aplicado` e o "O que mudou" explicando, em português simples, que o artigo continua como estava e que dá para pedir de novo com outras palavras ou pedir ao Claude numa conversa. Assim quem aprova recebe uma resposta por e-mail em vez de esperar sem notícia.
+Se o build não passar depois de duas tentativas, desfaça a mudança no artigo e nas imagens (`git restore --source=HEAD -- src/` e `git clean -fd -- src/assets/blog/`, para não sobrar imagem baixada nesta rodada), registre no histórico que o pedido não foi aplicado, apague o pedido mesmo assim e siga para o commit com o resumo `Ajuste: pedido não aplicado` e o "O que mudou" explicando, em português simples, que o artigo continua como estava e que dá para pedir de novo com outras palavras ou pedir ao Claude numa conversa. Assim quem aprova recebe uma resposta por e-mail em vez de esperar sem notícia.
 
 ### 6. Commit e push
 
-Adicione só os arquivos permitidos (`git add src/content/blog/<slug>.md src/assets/blog/ docs/pautas/historico/ docs/ajustes/`) e faça **um** commit:
+Adicione só os arquivos permitidos com `git add src/content/blog/<slug>.md src/assets/blog/ docs/pautas/historico/`. Não ponha `docs/ajustes/` nesse comando: o `git rm` do passo 4 já registrou a remoção do pedido, e o `git add` de uma pasta que não existe mais falha sem adicionar nada. Antes do commit, confira com `git status --short` que aparecem o artigo (e as imagens, se mudaram), o histórico e a remoção do pedido (`D  docs/ajustes/<slug>.md`), e nada fora das pastas permitidas. Depois faça **um** commit:
 
 ```
 Ajuste: <resumo do que mudou, até 60 caracteres>

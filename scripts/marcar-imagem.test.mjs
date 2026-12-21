@@ -165,3 +165,18 @@ test('capa 4:3: o logo aparece inteiro em todos os cortes do blog', async () => 
 test('capa do Pixabay (1280 x 853): o logo aparece inteiro em todos os cortes do blog', async () => {
   await logoVisivelEmTodosOsCortes(1280, 853);
 });
+
+test('recusa formato que não guarda a marca (GIF, TIFF) e deixa o arquivo como estava', async () => {
+  for (const formato of ['gif', 'tiff']) {
+    const arquivo = await criar(`foto.${formato}`, { r: 200, g: 200, b: 200 }, formato);
+    const antes = readFileSync(arquivo);
+    await assert.rejects(marcarImagem(arquivo), /formato .* não aceito.*JPEG, PNG ou WebP/);
+    assert.ok(readFileSync(arquivo).equals(antes), `o ${formato} não deveria mudar`);
+  }
+});
+
+test('funciona em PNG', async () => {
+  const arquivo = await criar('foto.png', { r: 235, g: 240, b: 245 }, 'png');
+  await marcarImagem(arquivo);
+  assert.equal(await temMarca(arquivo), true);
+});

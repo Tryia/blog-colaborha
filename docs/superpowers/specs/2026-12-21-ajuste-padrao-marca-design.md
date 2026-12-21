@@ -16,9 +16,15 @@ Data: 2026-12-21. Pedido do Flávio: levar ao Blog ColaboRHa as mesmas mudanças
 
 - **Tamanho e perguntas frequentes.** O ColaboRHa já tinha mínimo de 1.500 palavras, perguntas frequentes obrigatórias, FAQPage e de 2 a 5 links internos, e a skill pede de 4 a 6 perguntas e aceita artigo-guia de 2.500 a 3.500 palavras. O padrão novo confere de 4 a 6 perguntas (com "?" e resposta) e não põe teto de palavras. O Blog Tryia usa 3 a 5 perguntas e teto de 2.500.
 - **Onde vai o logo.** O blog corta a capa de três jeitos, sempre centralizado: 1200 x 630 no topo do artigo e no compartilhamento, 16:9 nos cards e cerca de 3:2 no destaque da página inicial. O logo vai no canto inferior direito da área que aparece em todos eles, com 16% da largura dessa área (o logo da ColaboRHa é mais comprido que o da Tryia) e margem de 4%. Por isso a imagem de compartilhamento continua com corte centralizado (na Tryia ela passou a ser cortada por baixo).
+- **Limite conhecido do logo.** No destaque da página inicial, em telas de computador de 900 a cerca de 1.250 px de largura, a altura da foto acompanha o texto e o card fica quase quadrado: ali o logo pode sair cortado. Em celular e em telas a partir de 1.280 px ele aparece inteiro. Corrigir pede mudar o desenho do card (proporção fixa), o que fica para outra decisão.
+- **Formatos.** `npm run marcar` aceita só JPEG, PNG e WebP, que guardam a marca no EXIF. GIF, TIFF e AVIF são recusados com mensagem clara.
 - **Logo.** `src/assets/marca-colaborha.png`, 800 px, tirado do logo de 1.920 px do site da ColaboRHa. A versão branca usa o canal alfa, e o "h" vazado continua legível.
 - **Textos para quem aprova.** Quem aprova no ColaboRHa fala direto com o Claude, então os textos dizem "peça ao Claude" (na Tryia, "fale com o Flávio").
 - **FAQ compartilhado.** A leitura das perguntas frequentes passa de `src/lib/faq.ts` para `src/lib/faq.mjs`, usada pela página e pela conferência. O FAQPage dos artigos publicados não muda.
+
+## Ordem para pôr no ar
+
+Com o pedido pendente a página não deixa publicar, e só a tarefa de ajuste apaga o pedido. Por isso a tarefa "Blog ColaboRHa: ajuste pedido" e o gatilho do GitHub são criados **antes** do push na `main`.
 
 ## Anti-objetivos (iguais aos da Tryia)
 

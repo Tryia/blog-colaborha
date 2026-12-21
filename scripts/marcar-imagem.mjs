@@ -24,7 +24,9 @@ export const MARGEM = 0.04; // até a borda da área visível, em relação à l
 const OPACIDADE = 0.85;
 const LIMITE_ESCURO = 0.45; // luminância média do canto abaixo disso pede o logo branco
 
-const QUALIDADE = { jpeg: { quality: 88, mozjpeg: true }, webp: { quality: 85 }, avif: { quality: 60 }, png: {} };
+// Só formatos que guardam o EXIF da marca e que o blog usa. GIF e TIFF perdem a marca, e o AVIF
+// aparece no sharp como heif: o script recusa, com mensagem clara, em vez de marcar pela metade.
+const QUALIDADE = { jpeg: { quality: 88, mozjpeg: true }, png: {}, webp: { quality: 85 } };
 
 // Lê do buffer, e não do caminho, porque o sharp guarda em cache o que leu de um arquivo.
 const comMarca = (meta) => Boolean(meta.exif && meta.exif.includes(MARCA));
@@ -66,6 +68,8 @@ export async function marcarImagem(arquivo) {
   const original = readFileSync(arquivo);
   const meta = await sharp(original).metadata();
   if (comMarca(meta)) throw new Error(`${arquivo} já tem a marca da ColaboRHa`);
+  const formato = meta.format === 'jpg' ? 'jpeg' : meta.format;
+  if (!QUALIDADE[formato]) throw new Error(`${arquivo}: formato ${meta.format} não aceito. Salve a imagem em JPEG, PNG ou WebP`);
 
   // Dimensões depois de aplicar a orientação do EXIF (fotos de celular podem vir deitadas).
   const deitada = (meta.orientation ?? 1) >= 5;
@@ -87,12 +91,11 @@ export async function marcarImagem(arquivo) {
   const escuro = soma / (canto.length / 3) / 255 < LIMITE_ESCURO;
 
   const marca = await logo(caixa.width, caixa.height, escuro);
-  const formato = meta.format === 'jpg' ? 'jpeg' : meta.format;
   const saida = await sharp(original)
     .autoOrient()
     .composite([{ input: marca.data, raw: { width: marca.largura, height: marca.altura, channels: 4 }, left: caixa.left, top: caixa.top }])
     .withExif({ IFD0: { ImageDescription: MARCA } })
-    .toFormat(formato, QUALIDADE[formato] ?? {})
+    .toFormat(formato, QUALIDADE[formato])
     .toBuffer();
   writeFileSync(arquivo, saida);
   return { escuro };
