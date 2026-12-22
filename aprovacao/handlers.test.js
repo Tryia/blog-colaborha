@@ -218,10 +218,12 @@ test('PR com arquivo técnico renomeado para a pasta de artigos: Publicar recusa
 test('GitHub recusa o merge (405) e o artigo continua pronto: diz que não deixou, sem pedir para recarregar', async () => {
   const fetch = cenario({ merge: { status: 405, json: { message: 'At least 1 approving review is required' } } });
   const r = await enviar(4, { t: await tk4(), acao: 'publicar', sha: 'abc' }, fetch);
-  assert.equal(r.status, 502);
+  // 200: o Cloudflare troca a página de um 502 pela tela "Bad gateway" dele.
+  assert.equal(r.status, 200);
   const html = await r.text();
   assert.match(html, /O GitHub não deixou publicar este artigo agora\./);
   assert.doesNotMatch(html, /Recarregue/);
+  assert.match(html, /Código para o Claude: GitHub 405 ao publicar\./);
 });
 
 test('Review 3: clique duplo (405 ou 409 porque o primeiro já publicou): já publicado', async () => {
@@ -241,12 +243,41 @@ test('Review 2: GitHub recusa (409) porque o artigo mudou no meio: o artigo mudo
   assert.match(await r.text(), /O artigo mudou desde que você abriu a página\./);
 });
 
-test('Review 5: token do GitHub vencido: 502 com frase amigável', async () => {
+test('Review 5: token do GitHub vencido: frase amigável com o código, num status que o Cloudflare não troca', async () => {
   const r = await abrir(`/aprovar/4?t=${await tk4()}`, cenario({ ghStatus: 401 }));
-  assert.equal(r.status, 502);
+  assert.equal(r.status, 200);
   const html = await r.text();
   assert.match(html, /Não foi possível falar com o GitHub agora\. Tente de novo mais tarde ou avise o Claude\./);
   assert.doesNotMatch(html, /ErroGithub|Bad credentials|at /);
+  assert.match(html, /Código para o Claude: GitHub 401 ao ler o artigo\./);
+});
+
+test('erro do GitHub ao publicar (403): página com o código, nunca 502', async () => {
+  const fetch = cenario({ merge: { status: 403, json: { message: 'Resource not accessible by personal access token' } } });
+  const r = await enviar(4, { t: await tk4(), acao: 'publicar', sha: 'abc' }, fetch);
+  assert.equal(r.status, 200);
+  const html = await r.text();
+  assert.match(html, /Não foi possível falar com o GitHub agora/);
+  assert.match(html, /Código para o Claude: GitHub 403 ao publicar\./);
+  assert.doesNotMatch(html, /Resource not accessible/);
+});
+
+test('erro do GitHub ao gravar o pedido de ajuste (403): página com o código, nunca 502', async () => {
+  const fetch = cenario({ gravar: { status: 403, json: { message: 'Resource not accessible by personal access token' } } });
+  const r = await enviar(4, { t: await tk4(), acao: 'ajuste', sha: 'abc', pedido: 'Troque o título por outro mais curto.' }, fetch);
+  assert.equal(r.status, 200);
+  assert.match(await r.text(), /Código para o Claude: GitHub 403 ao gravar o pedido de ajuste\./);
+});
+
+test('erro do GitHub ao descartar (500): página com o código, nunca 502', async () => {
+  const fetch = criarFetchFalso(({ url, method }) => {
+    if (/\/pulls\/\d+$/.test(url) && method === 'PATCH') return { status: 500, json: { message: 'Server Error' } };
+    if (/\/pulls\/\d+$/.test(url)) return { json: prFalso() };
+    return { json: [] };
+  });
+  const r = await enviar(4, { t: await tk4(), acao: 'descartar' }, fetch);
+  assert.equal(r.status, 200);
+  assert.match(await r.text(), /Código para o Claude: GitHub 500 ao descartar\./);
 });
 
 test('Descartar fecha o PR, inclusive com conflito', async () => {

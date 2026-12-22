@@ -164,12 +164,14 @@ export function paginaConfirmarDescarte({ numero, titulo, token }) {
   );
 }
 
-export function paginaMensagem({ titulo, texto, link }) {
+/** `detalhe` é uma linha discreta para diagnóstico ("Código para o Claude: ..."), sem texto cru do GitHub. */
+export function paginaMensagem({ titulo, texto, link, detalhe }) {
   return documento(
     titulo,
     `<h1>${escaparHtml(titulo)}</h1>
 <p>${escaparHtml(texto)}</p>
-${link ? `<p><a class="botao" href="${escaparHtml(link.href)}">${escaparHtml(link.rotulo)}</a></p>` : ''}`,
+${link ? `<p><a class="botao" href="${escaparHtml(link.href)}">${escaparHtml(link.rotulo)}</a></p>` : ''}${detalhe ? `
+<p class="discreto">${escaparHtml(detalhe)}</p>` : ''}`,
   );
 }
 

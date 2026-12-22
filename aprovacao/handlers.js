@@ -35,14 +35,18 @@ const CABECALHOS = {
 const esperarPadrao = (ms) => new Promise((resolver) => setTimeout(resolver, ms));
 
 const html = (corpo, status = 200) => new Response(corpo, { status, headers: CABECALHOS });
-const mensagem = (status, titulo, texto, link) => html(paginaMensagem({ titulo, texto, link }), status);
+const mensagem = (status, titulo, texto, link, detalhe) => html(paginaMensagem({ titulo, texto, link, detalhe }), status);
 
 const indisponivel = () => mensagem(404, 'Página indisponível', 'Página indisponível neste endereço.');
 const linkInvalido = (status = 403) => mensagem(status, 'Link inválido', 'Link inválido. Use o botão do e-mail mais recente.');
 const tecnico = () =>
   mensagem(200, 'Precisa de revisão técnica', 'Este artigo traz mudanças técnicas. Peça ao Claude para revisar antes de publicar.');
-const semGithub = () =>
-  mensagem(502, 'Não deu certo', 'Não foi possível falar com o GitHub agora. Tente de novo mais tarde ou avise o Claude.');
+// Falha do GitHub nas páginas: status 200, porque o Cloudflare troca a página de uma resposta 502
+// pela tela "Bad gateway" dele, e quem aprova não veria a mensagem nem o código. O código diz o
+// status e o que se tentava fazer; o texto cru do GitHub fica só no registro do Cloudflare.
+const codigoGithub = (e) => `Código para o Claude: GitHub ${e.status} ao ${e.operacao ?? 'falar com o GitHub'}.`;
+const semGithub = (e) =>
+  mensagem(200, 'Não deu certo', 'Não foi possível falar com o GitHub agora. Tente de novo mais tarde ou avise o Claude.', undefined, codigoGithub(e));
 
 const ambienteOk = (request, env) => new URL(request.url).hostname === HOST && OBRIGATORIAS.every((k) => env?.[k]);
 const tituloDoPr = (pr) => String(pr.title ?? '').replace(/^Artigo:\s*/i, '');
@@ -102,7 +106,10 @@ async function comErroGithub(fn) {
   try {
     return await fn();
   } catch (e) {
-    if (e instanceof ErroGithub) return semGithub();
+    if (e instanceof ErroGithub) {
+      console.error(`aprovação: ${e.message} (ao ${e.operacao ?? '?'})`);
+      return semGithub(e);
+    }
     throw e;
   }
 }
@@ -147,7 +154,7 @@ export async function tratarPagina({ request, env, params, fetch, esperar = espe
  * um clique duplo que já publicou, o artigo que mudou, um conflito, ou uma recusa do próprio
  * GitHub (proteção de branch, rascunho, configuração), que precisa ser dita com clareza.
  */
-async function depoisDaRecusa({ gh, n, sha, esperar, mudou }) {
+async function depoisDaRecusa({ gh, n, sha, esperar, mudou, erro }) {
   let atual;
   for (let tentativa = 0; tentativa < 3; tentativa++) {
     if (tentativa > 0) await esperar(1500);
@@ -158,10 +165,13 @@ async function depoisDaRecusa({ gh, n, sha, esperar, mudou }) {
   if (estado === 'publicado' || estado === 'descartado') return respostaDoEstado(atual, estado);
   if (atual.head?.sha !== sha) return mudou();
   if (estado === 'conflito') return respostaDoEstado(atual, estado);
+  console.error(`aprovação: ${erro.message} (ao publicar)`);
   return mensagem(
-    502,
+    200,
     'Não foi possível publicar',
     'O GitHub não deixou publicar este artigo agora. Tente de novo em alguns minutos ou avise o Claude.',
+    undefined,
+    codigoGithub(erro),
   );
 }
 
@@ -214,7 +224,7 @@ export async function tratarAcao({ request, env, params, fetch, esperar = espera
       await gh.mesclar(n, pr.head.sha);
     } catch (e) {
       if (!(e instanceof ErroGithub) || (e.status !== 405 && e.status !== 409)) throw e;
-      return depoisDaRecusa({ gh, n, sha: pr.head.sha, esperar, mudou });
+      return depoisDaRecusa({ gh, n, sha: pr.head.sha, esperar, mudou, erro: e });
     }
     return mensagem(200, 'Pronto!', 'Pronto! Em cerca de 2 minutos o artigo estará no ar.', {
       href: urlArtigo(pr.head.ref),
