@@ -1,0 +1,11 @@
+## 2026-12-22
+- Escolhida: Gestão manual de benefícios: quanto custa e como calcular
+- Fonte: calendário editorial, item 6: Quanto custa operar benefícios manualmente: um método para o RH calcular (artigo original de método; apoio: Lei 8.036/1990, Lei 9.656/1998, Decreto 10.854/2021 e LGPD no Planalto, página da ANS sobre planos coletivos, Súmula 342 do TST)
+- Slug: custo-gestao-manual-de-beneficios
+- Palavras: 2.345
+- Links de volta: o-que-e-bpo-de-beneficios, bpo-de-beneficios-ou-corretora
+- Descartadas:
+  - itens 1 a 5 do calendário: já publicados ou esperando aprovação (item 2, fatura do plano de saúde, aguarda aprovação)
+  - novas propostas de cobertura em debate na ANS (21/12/2026): proposta sem norma publicada, sem fôlego para 1.500 palavras úteis
+  - levantamento do MTE sobre instrumentos coletivos e novas regras de jornada (16/12/2026): mesmo tema do artigo sobre o fim da escala 6x1
+  - notícias de PAT e vale-transporte da semana: nenhuma norma nova encontrada em fonte oficial
