@@ -58,7 +58,7 @@ Um exemplo ilustrativo, com números inventados para mostrar o cálculo: salári
 
 O empregado continua descontado em R$ 150,00, porque 6% do salário segue abaixo do valor do vale. Quem economiza é a empresa.
 
-O cenário inverte em salários mais altos ou trajetos curtos. Se 6% do salário passar do valor das passagens, o desconto fica limitado ao valor do vale. Nesses casos, o colaborador sente a diferença no contracheque, para melhor.
+O cenário inverte em salários mais altos ou trajetos curtos. Se 6% do salário passar do valor das passagens, o desconto fica limitado ao valor do vale. Nesses casos, o colaborador sente a diferença no contracheque, para melhor. O passo a passo do [desconto do vale-transporte em férias, faltas e trabalho híbrido](/blog/vale-transporte-desconto/) mostra outras situações em que a conta muda.
 
 Atenção a dois cuidados. A recarga de dezembro provavelmente já foi feita com a escala antiga, então a primeira quinzena segue o calendário anterior e a segunda já deve seguir o novo. E a declaração de trajeto do empregado continua valendo, mas é uma boa hora para pedir atualização: o decreto exige que o endereço e os meios de transporte estejam corretos ([art. 112](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/decreto/d10854.htm)), e a mudança de escala costuma vir junto com troca de turno e de horário de ônibus.
 
