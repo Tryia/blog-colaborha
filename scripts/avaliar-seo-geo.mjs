@@ -80,8 +80,16 @@ const DADO =
 const FONTE =
   /\bsegundo (?:o|a|os|as|dados|levantamento|pesquisa|relatório)\b|\b(?:de acordo com|conforme|dados d[aoe]s?|levantamento|pesquisa|relatório|painel|panorama|anuário|boletim|estudo|divulg\w*|publicad[oa]s?|publicou|norma|resolução|lei|RN\s?\d+|ANS|IBGE|Susep|IPCA|Ministério|fonte)\b|\]\(https?:/iu;
 // Exemplo de cálculo com números inventados de propósito ("Suponha um contrato..."). Vale do bloco que o
-// anuncia até o próximo subtítulo, e esses números não pedem fonte. "Por exemplo" no meio da frase não conta.
-const EXEMPLO = /(?<!\bpor\s)\bexemplos?\b|\b(?:suponha|suponhamos|imagine|digamos|hipot[eé]tic[oa]s?|simula[çc][aã]o|ilustrativ[oa]s?|fict[ií]ci[oa]s?)\b/iu;
+// anuncia até o próximo subtítulo, e esses números não pedem fonte. "Por exemplo" no meio da frase não conta,
+// e "exemplo" sozinho só abre o exemplo em subtítulo, em bloco com número ou em bloco que termina com dois-pontos
+// ("é um exemplo de como a tecnologia ajuda" não abre).
+const HIPOTESE = /\b(?:suponha|suponhamos|imagine|digamos|hipot[eé]tic[oa]s?|simula[çc][aã]o|ilustrativ[oa]s?|fict[ií]ci[oa]s?)\b/iu;
+const EXEMPLO = /(?<!\bpor\s)\bexemplos?\b/iu;
+function abreExemplo(b) {
+  if (b.tipo === 'titulo') return EXEMPLO.test(b.bruto) || HIPOTESE.test(b.bruto);
+  const texto = textoPuro(b.bruto);
+  return HIPOTESE.test(texto) || (EXEMPLO.test(texto) && (DADO.test(b.bruto) || /:\s*$/.test(texto)));
+}
 // Inclui a lista do Lighthouse para português (clique aqui, ir, mais, mais informação, veja mais).
 const ANCORA_GENERICA = new Set(['aqui', 'clique aqui', 'ir', 'mais', 'mais informacao', 'mais informacoes', 'neste link', 'este link', 'link', 'saiba mais', 'leia mais', 'veja mais', 'acesse', 'neste site', 'site', 'nesta pagina', 'pagina']);
 const AUTORREFERENCIA = /\b(?:como vimos|vimos acima|citad[oa] acima|acima|abaixo|neste artigo|deste artigo|ao longo do texto|mencionad[oa])\b/iu;
@@ -434,8 +442,8 @@ function medirDadosComFonte({ bs, palavras }) {
   let deExemplo = 0;
   bs.forEach((b, i) => {
     // Subtítulo fecha o exemplo anterior, e um subtítulo como "Um exemplo com números" abre outro.
-    if (b.tipo === 'titulo') emExemplo = EXEMPLO.test(b.bruto);
-    else if (EXEMPLO.test(textoPuro(b.bruto))) emExemplo = true;
+    if (b.tipo === 'titulo') emExemplo = abreExemplo(b);
+    else if (abreExemplo(b)) emExemplo = true;
     if (b.tipo !== 'titulo' && emExemplo) {
       if (DADO.test(b.bruto)) deExemplo++;
       return;

@@ -514,3 +514,21 @@ test('dados: "últimos 12 meses" é período, não dado, e "em 30 dias" continua
   const prazo = CORPO_BOM.replace('## O que levar para o RH', '## Prazo\n\nA operadora responde em 30 dias.\n\nO RH tem 15 dias para contestar.\n\nO reembolso sai em 60 dias.\n\n## O que levar para o RH');
   assert.match(medir({ corpo: prazo }).dadosComFonte.melhorar.join(' '), /30 dias/);
 });
+
+test('dados: "um exemplo de como", sem número nem dois-pontos, não tira da conta os dados da seção', () => {
+  const corpo = CORPO_BOM.replace(
+    '## O que levar para o RH',
+    '## Na operação\n\nEsse sistema é um exemplo de como a tecnologia ajuda a equipe.\n\nMetade das empresas paga 40% do plano.\n\nQuase todas reajustam 15% ao ano.\n\nMuitas cobram 20% de coparticipação.\n\n## O que levar para o RH',
+  );
+  const m = medir({ corpo });
+  assert.ok(m.dadosComFonte.nota < 10, JSON.stringify(m.dadosComFonte));
+  assert.match(m.dadosComFonte.melhorar.join(' '), /40%/);
+});
+
+test('dados: "veja um exemplo de cálculo:" abre o exemplo mesmo sem número', () => {
+  const corpo = CORPO_BOM.replace(
+    '## O que levar para o RH',
+    '## A conta\n\nVeja um exemplo de cálculo:\n\n| Item | Valor |\n| --- | --- |\n| Mensalidade | R$ 500 |\n| Coparticipação | 30% |\n\n## O que levar para o RH',
+  );
+  assert.equal(medir({ corpo }).dadosComFonte.nota, 10);
+});
