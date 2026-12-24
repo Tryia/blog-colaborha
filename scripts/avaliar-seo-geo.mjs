@@ -79,16 +79,17 @@ const DADO =
 // "segundo" só vale seguido de artigo ou nome ("segundo semestre" não é fonte).
 const FONTE =
   /\bsegundo (?:o|a|os|as|dados|levantamento|pesquisa|relatório)\b|\b(?:de acordo com|conforme|dados d[aoe]s?|levantamento|pesquisa|relatório|painel|panorama|anuário|boletim|estudo|divulg\w*|publicad[oa]s?|publicou|norma|resolução|lei|RN\s?\d+|ANS|IBGE|Susep|IPCA|Ministério|fonte)\b|\]\(https?:/iu;
-// Exemplo de cálculo com números inventados de propósito ("Suponha um contrato..."). Vale do bloco que o
-// anuncia até o próximo subtítulo, e esses números não pedem fonte. "Por exemplo" no meio da frase não conta,
-// e "exemplo" sozinho só abre o exemplo em subtítulo, em bloco com número ou em bloco que termina com dois-pontos
-// ("é um exemplo de como a tecnologia ajuda" não abre).
-const HIPOTESE = /\b(?:suponha|suponhamos|imagine|digamos|hipot[eé]tic[oa]s?|simula[çc][aã]o|ilustrativ[oa]s?|fict[ií]ci[oa]s?)\b/iu;
-const EXEMPLO = /(?<!\bpor\s)\bexemplos?\b/iu;
+// Exemplo de cálculo com números inventados de propósito ("Suponha um contrato com 30% de coparticipação").
+// Vale do bloco que o anuncia até o próximo subtítulo, e esses números não pedem fonte. O anúncio é um subtítulo
+// com a palavra, ou um bloco com a palavra e com número, com "números" ou "cálculo" ou terminado em dois-pontos.
+// Assim "Por exemplo" no meio da frase, "é um exemplo de como a tecnologia ajuda" e o "Imagine um sistema onde..."
+// retórico não tiram da conta os dados reais da seção.
+const EXEMPLO = /(?<!\bpor\s)\bexemplos?\b|\b(?:suponha|suponhamos|imagine|digamos|hipot[eé]tic[oa]s?|simula[çc][aã]o|ilustrativ[oa]s?|fict[ií]ci[oa]s?)\b/iu;
 function abreExemplo(b) {
-  if (b.tipo === 'titulo') return EXEMPLO.test(b.bruto) || HIPOTESE.test(b.bruto);
+  if (b.tipo === 'titulo') return EXEMPLO.test(b.bruto);
   const texto = textoPuro(b.bruto);
-  return HIPOTESE.test(texto) || (EXEMPLO.test(texto) && (DADO.test(b.bruto) || /:\s*$/.test(texto)));
+  if (!EXEMPLO.test(texto)) return false;
+  return DADO.test(b.bruto) || /\b(?:n[uú]meros?|num[eé]ric[oa]s?|c[aá]lculos?)\b/iu.test(texto) || /:\s*$/.test(texto);
 }
 // Inclui a lista do Lighthouse para português (clique aqui, ir, mais, mais informação, veja mais).
 const ANCORA_GENERICA = new Set(['aqui', 'clique aqui', 'ir', 'mais', 'mais informacao', 'mais informacoes', 'neste link', 'este link', 'link', 'saiba mais', 'leia mais', 'veja mais', 'acesse', 'neste site', 'site', 'nesta pagina', 'pagina']);

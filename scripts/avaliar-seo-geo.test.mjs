@@ -532,3 +532,21 @@ test('dados: "veja um exemplo de cálculo:" abre o exemplo mesmo sem número', (
   );
   assert.equal(medir({ corpo }).dadosComFonte.nota, 10);
 });
+
+test('dados: "os números abaixo são um exemplo." sozinho antes da tabela abre o exemplo', () => {
+  const corpo = CORPO_BOM.replace(
+    '## O que levar para o RH',
+    '## A conta\n\nOs números abaixo são um exemplo.\n\n| Item | Valor |\n| --- | --- |\n| Mensalidade | R$ 500 |\n| Coparticipação | 30% |\n\n## O que levar para o RH',
+  );
+  assert.equal(medir({ corpo }).dadosComFonte.nota, 10);
+});
+
+test('dados: "imagine um sistema onde..." sem número é retórica e não tira da conta os dados da seção', () => {
+  const corpo = CORPO_BOM.replace(
+    '## O que levar para o RH',
+    '## Na operação\n\nImagine um sistema onde o faturamento é automatizado.\n\nMetade das empresas paga 40% do plano.\n\nQuase todas reajustam 15% ao ano.\n\nMuitas cobram 20% de coparticipação.\n\n## O que levar para o RH',
+  );
+  const m = medir({ corpo });
+  assert.ok(m.dadosComFonte.nota < 10, JSON.stringify(m.dadosComFonte));
+  assert.match(m.dadosComFonte.melhorar.join(' '), /40%/);
+});

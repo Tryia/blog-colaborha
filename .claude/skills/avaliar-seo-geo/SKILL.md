@@ -20,7 +20,7 @@ Algumas falhas tiram o artigo da busca ou das respostas de IA de uma vez, e por 
 
 O índice Flesch para o português aparece no relatório só como informação: o Yoast tirou o índice da nota e o Ahrefs não achou relação dele com a posição no Google, então ele tira no máximo 1 ponto, quando o texto fica muito difícil (abaixo de 25).
 
-Números de um exemplo de cálculo anunciado como tal ("Suponha um contrato...", "Os números abaixo são um exemplo", ou um subtítulo como "Um exemplo com números") ficam fora da conta de dados com fonte, do bloco que anuncia o exemplo até o próximo subtítulo. "Por exemplo" no meio da frase não conta. Use isso só para exemplo de verdade, com números inventados para mostrar a conta. Dado real (lei, prazo, valor, pesquisa) continua precisando de fonte, mesmo dentro de um exemplo.
+Números de um exemplo de cálculo anunciado como tal ficam fora da conta de dados com fonte, do anúncio até o próximo subtítulo. O anúncio é um subtítulo como "Um exemplo com números" ou um parágrafo que diz "exemplo", "suponha", "imagine" ou "hipotético" e que já traz um número, fala em números ou cálculo, ou termina com dois-pontos ("Suponha um contrato com 30% de coparticipação.", "Os números abaixo são um exemplo."). "Por exemplo" no meio da frase não conta. Use isso só para exemplo de verdade, com números inventados para mostrar a conta. Dado real (lei, prazo, valor, pesquisa) continua precisando de fonte, mesmo dentro de um exemplo.
 
 A origem de cada critério e de cada limite (Google Search Central, Bing, Yoast, Rank Math, Semrush, o estudo GEO de Princeton e as orientações das IAs de busca) está em `references/criterios.md`. Leia quando precisar explicar ou contestar uma nota.
 
