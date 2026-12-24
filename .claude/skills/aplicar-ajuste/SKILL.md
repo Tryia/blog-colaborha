@@ -90,6 +90,8 @@ Depois apague o pedido: `git rm docs/ajustes/<slug>.md`. Enquanto esse arquivo e
 
 Rode `npm run build`. Ele começa pela conferência (`npm run checar`), com as regras da `produzir-artigo`. Se falhar, corrija e rode de novo.
 
+Com o build passando, avalie o artigo com a skill `avaliar-seo-geo`, **sem a rodada de melhoria**: o ajuste faz só o que foi pedido. A nota vai numa linha do "O que mudou" (passo 6). Se o ramo do artigo é de antes da skill e não tem o `npm run avaliar` (`npm run` não lista `avaliar`), pule a avaliação e a linha da nota. Não traga o script para o ramo, porque a página de aprovação só publica artigo, imagens e histórico da pauta.
+
 Se o build não passar depois de duas tentativas, desfaça a mudança no artigo e nas imagens (`git restore --source=HEAD -- src/` e `git clean -fd -- src/assets/blog/`, para não sobrar imagem baixada nesta rodada), registre no histórico que o pedido não foi aplicado, apague o pedido mesmo assim e siga para o commit com o resumo `Ajuste: pedido não aplicado` e o "O que mudou" explicando, em português simples, que o artigo continua como estava e que dá para pedir de novo com outras palavras ou pedir ao Claude numa conversa. Assim quem aprova recebe uma resposta por e-mail em vez de esperar sem notícia.
 
 ### 6. Commit e push
@@ -102,9 +104,10 @@ Ajuste: <resumo do que mudou, até 60 caracteres>
 O que mudou
 - <linha simples>
 - <até 5 linhas>
+- A nota ficou em <SEO> de SEO e <GEO> de GEO, de 0 a 10.
 ```
 
-A primeira linha começa exatamente com `Ajuste:`: é ela que faz o blog mandar o e-mail. As linhas do "O que mudou" vão no e-mail para quem aprova: português simples, cada uma começando com "- ", sem palavras técnicas (build, commit, arquivo, Markdown, frontmatter, ramo). Exemplo: "- Troquei o título para deixar claro que a regra ainda está em consulta pública."
+A primeira linha começa exatamente com `Ajuste:`: é ela que faz o blog mandar o e-mail. As linhas do "O que mudou" vão no e-mail para quem aprova: português simples, cada uma começando com "- ", sem palavras técnicas (build, commit, arquivo, Markdown, frontmatter, ramo). Exemplo: "- Troquei o título para deixar claro que a regra ainda está em consulta pública." Quando houver nota, ela vai na última linha. Se o pedido fez alguma nota cair abaixo de 8,0, diga numa linha antes dela, em português simples, o que pesou (por exemplo, "- Sem a tabela, o texto ficou um pouco mais difícil de ser citado por IA.").
 
 ```bash
 git push origin artigo/<slug>

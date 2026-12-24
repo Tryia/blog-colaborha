@@ -55,7 +55,7 @@ export function ehPadraoNovo(fm) {
 }
 
 // Para comparar a palavra-chave: sem marcação, sem acento, minúsculas e espaços simples.
-function normalizar(texto) {
+export function normalizar(texto) {
   return texto
     .replace(/\]\([^)]*\)/g, ']')
     .replace(/[*_`[\]]/g, '')
@@ -67,7 +67,7 @@ function normalizar(texto) {
 }
 
 /** Primeiro bloco de texto corrido do corpo (pula subtítulos, imagens, HTML, citações e tabelas). */
-function primeiroParagrafo(corpo) {
+export function primeiroParagrafo(corpo) {
   return (
     corpo
       .replace(/<!--[\s\S]*?-->/g, ' ')

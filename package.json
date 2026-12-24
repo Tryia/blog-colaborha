@@ -10,6 +10,7 @@
     "astro": "astro",
     "checar": "node scripts/checar-artigos.mjs",
     "marcar": "node scripts/marcar-imagem.mjs",
+    "avaliar": "node scripts/avaliar-seo-geo.mjs",
     "test": "node --test \"scripts/*.test.mjs\" \"aprovacao/*.test.js\""
   },
   "dependencies": {
