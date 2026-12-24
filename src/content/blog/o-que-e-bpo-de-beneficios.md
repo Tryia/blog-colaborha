@@ -136,7 +136,7 @@ A dúvida sobre o benefício passa a ter um canal próprio. Em vez de esperar o 
 5. Quem na equipe vê relatórios de coparticipação e pedidos de reembolso, e para quê?
 6. No fim do contrato, como a base e o histórico voltam para a empresa?
 
-Antes de comparar propostas, meça dois números da sua própria operação: quantas horas por mês o RH dedica a benefícios e quanto a empresa pagou indevidamente nos últimos doze meses. Sem eles, não dá para saber se a terceirização se paga. Esse [diagnóstico pode ser feito com a própria ColaboRHa](https://colaborha.com.br/#diagnostico), sem custo.
+Antes de comparar propostas, meça dois números da sua própria operação: quantas horas por mês o RH dedica a benefícios e quanto a empresa pagou indevidamente nos últimos doze meses. Sem eles, não dá para saber se a terceirização se paga. Um método para chegar aos dois está no guia sobre [o custo da gestão manual de benefícios](/blog/custo-gestao-manual-de-beneficios/). Esse [diagnóstico pode ser feito com a própria ColaboRHa](https://colaborha.com.br/#diagnostico), sem custo.
 
 ## Perguntas frequentes
 

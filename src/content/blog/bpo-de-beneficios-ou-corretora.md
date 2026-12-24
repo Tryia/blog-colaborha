@@ -115,7 +115,7 @@ Antes de assinar qualquer um dos três contratos, faça duas perguntas: quem pag
 
 Os problemas aparecem nas fronteiras entre um papel e outro.
 
-A exclusão que fica esperando alguém é o caso mais frequente. O RH avisa o desligamento à corretora por e-mail, a corretora entende que é aviso e não pedido, e a vida continua na fatura. O custo vai para a empresa, que é a contratante. A saída é um único canal de movimentação, com protocolo, e um responsável nomeado no contrato.
+A exclusão que fica esperando alguém é o caso mais frequente. O RH avisa o desligamento à corretora por e-mail, a corretora entende que é aviso e não pedido, e a vida continua na fatura. O custo vai para a empresa, que é a contratante. A saída é um único canal de movimentação, com protocolo, e um responsável nomeado no contrato. Para saber quanto esse tipo de falha já custou à empresa, dá para somar as horas e as cobranças indevidas com o método do guia sobre [o custo da gestão manual de benefícios](/blog/custo-gestao-manual-de-beneficios/).
 
 A carência por inclusão atrasada vem logo depois. No plano de saúde empresarial com 30 ou mais beneficiários, quem entra em até 30 dias do ingresso na empresa não cumpre carência, segundo a [ANS](https://www.gov.br/ans/pt-br/assuntos/contratacao-e-troca-de-plano/dicas-de-como-escolher-um-plano-de-saude-1/formas-de-contratacao-de-planos-de-saude-1/planos-coletivos-por-adesao-e-empresariais). Se o pedido fica parado entre o RH e a corretora, o novo colaborador pode ter de esperar. Os prazos de cada benefício estão em [o que resolver nos primeiros 30 dias da admissão](/blog/beneficios-na-admissao/).
 
