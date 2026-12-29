@@ -124,7 +124,7 @@ Sem autorização escrita, o desconto fica vulnerável a pedido de devolução n
 
 Aqui está o ponto que mais confunde RH e colaborador. A Lei 9.656/1998 garante ao demitido sem justa causa e ao aposentado o direito de continuar no plano, assumindo o pagamento integral, desde que ele **contribuísse** para o plano durante o contrato de trabalho (arts. 30 e 31). E o § 6º do art. 30 diz que, nos planos pagos integralmente pela empresa, a coparticipação em procedimentos não conta como contribuição.
 
-Resultado: se a empresa paga toda a mensalidade e o colaborador só paga coparticipação, ele não tem esse direito de permanência. Se ele paga uma parte da mensalidade, mesmo pequena, tem. Essa diferença precisa estar clara no termo de adesão e na comunicação do desligamento, porque ela muda o que o RH informa à pessoa e à operadora.
+Resultado: se a empresa paga toda a mensalidade e o colaborador só paga coparticipação, ele não tem esse direito de permanência. Se ele paga uma parte da mensalidade, mesmo pequena, tem. Essa diferença precisa estar clara no termo de adesão e na comunicação do desligamento, porque ela muda o que o RH informa à pessoa e à operadora. O rito completo do desligamento, com prazos e cálculo da permanência, está no artigo sobre [plano de saúde na demissão](/blog/plano-de-saude-na-demissao/).
 
 ## Casos que exigem atenção
 
