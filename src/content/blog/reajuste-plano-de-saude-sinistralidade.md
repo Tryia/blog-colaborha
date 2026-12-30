@@ -106,7 +106,7 @@ Dados de saúde dos colaboradores são dados pessoais sensíveis. A empresa não
 
 ## Cronograma da negociação
 
-Uma negociação feita com folga segue mais ou menos este calendário, contado a partir do mês de aniversário do contrato:
+Uma negociação feita com folga segue mais ou menos este calendário, contado a partir do mês de aniversário do contrato. Vale registrá-lo junto com as outras datas fixas do ano, num [calendário de benefícios](/blog/calendario-de-beneficios/) da empresa:
 
 | Quando | O que fazer |
 |---|---|
