@@ -80,7 +80,7 @@ Com as declarações em mãos, o pedido do mês segue uma ordem simples:
 
 A compra é feita antecipadamente e à vista, sem desconto, e limitada à quantidade estritamente necessária ([art. 124](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/decreto/d10854.htm)). Comprar a mais "por segurança" não tem amparo e vira saldo parado no cartão.
 
-Quando a tarifa sobe, o vale antigo pode ser usado no prazo definido pelo poder público local ou trocado sem custo pelo empregador em até 30 dias da mudança ([art. 131](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/decreto/d10854.htm)). Sempre que a tarifa de alguma cidade com filial mudar, o pedido seguinte merece conferência linha a linha.
+Quando a tarifa sobe, o vale antigo pode ser usado no prazo definido pelo poder público local ou trocado sem custo pelo empregador em até 30 dias da mudança ([art. 131](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/decreto/d10854.htm)). Sempre que a tarifa de alguma cidade com filial mudar, o pedido seguinte merece conferência linha a linha. Para o pedido não atropelar o fechamento da folha nem o corte das outras operadoras, ajuda encaixá-lo no [calendário de benefícios do mês](/blog/calendario-de-beneficios/).
 
 Na admissão, o pedido do vale entra no mesmo fluxo da contratação: o [checklist de benefícios na admissão](/blog/beneficios-na-admissao/) mostra em que momento colher a declaração para o empregado não começar pagando a passagem do próprio bolso.
 
