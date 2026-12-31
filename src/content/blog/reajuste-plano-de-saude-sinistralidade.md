@@ -36,7 +36,7 @@ A regra muda conforme o tamanho do contrato. A [cartilha de reajuste da ANS](htt
 
 O agrupamento dos contratos pequenos existe para diluir o risco: um único internamento caro não derruba o preço de uma empresa de 12 pessoas, porque a conta é feita sobre todos os contratos pequenos da operadora juntos. A [página da ANS sobre reajuste coletivo](https://www.gov.br/ans/pt-br/assuntos/consumidor/reajuste-variacao-de-mensalidade/reajuste-anual-de-planos-coletivos) lista as exceções. Ficam fora do agrupamento os contratos exclusivamente odontológicos, os planos exclusivos para ex-empregados demitidos sem justa causa ou aposentados e os contratos com preço pós-estabelecido (aqueles em que a empresa paga depois, conforme o uso).
 
-Este artigo trata do contrato com 30 vidas ou mais, que é onde existe negociação. Se a empresa está no agrupamento, o espaço de conversa é outro: conferir se o índice aplicado é o que a operadora publicou para o período.
+Este artigo trata do contrato com 30 vidas ou mais, que é onde existe negociação. Se a empresa está no agrupamento, o espaço de conversa é outro: conferir se o índice aplicado é o que a operadora publicou para o período. A linha dos 30 beneficiários também muda carência e cobertura de doença preexistente, como mostra a comparação entre [plano empresarial, por adesão e PME](/blog/plano-de-saude-empresarial-adesao-pme/).
 
 Uma regra vale para todos: o reajuste é anual. A [Lei 10.192/2001, art. 2º, § 1º](https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10192.htm), declara nula qualquer cláusula de reajuste com periodicidade inferior a um ano.
 
